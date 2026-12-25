@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pcm binary
+*.ttf binary
+*.png binary
+*.patch -text

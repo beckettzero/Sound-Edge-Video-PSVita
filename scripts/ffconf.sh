@@ -1,0 +1,5 @@
+COMMON="--enable-gpl --enable-version3 --disable-programs --disable-doc --disable-autodetect --disable-network --disable-avdevice --disable-avfilter --disable-postproc --disable-debug --enable-static --disable-shared --enable-pthreads --enable-zlib
+  --enable-libmp3lame --enable-libvorbis --enable-libopus --enable-libx264 --enable-libgme --enable-libopenmpt
+  --disable-encoders --enable-encoder=aac,ac3,eac3,alac,flac,libmp3lame,mp2,libvorbis,libopus,wmav2,wavpack,tta,adpcm_ima_wav,adpcm_ms,adpcm_yamaha,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_u8,pcm_s16be,pcm_s24be,pcm_alaw,pcm_mulaw,mpeg4,mpeg2video,mpeg1video,mjpeg,png,wmv2,flv,h263,h263p,gif,libx264
+  --disable-muxers --enable-muxer=mp3,mp2,ipod,mp4,mov,m4v,tgp,adts,ac3,eac3,flac,ogg,oga,opus,wav,w64,rf64,aiff,au,caf,asf,wv,tta,matroska,webm,avi,mpeg1system,mpeg2vob,mpegts,flv,gif,image2,voc,null
+  --disable-protocols --enable-protocol=file --disable-hwaccels --disable-bsfs --enable-bsf=h264_mp4toannexb,extract_extradata,aac_adtstoasc,null"
