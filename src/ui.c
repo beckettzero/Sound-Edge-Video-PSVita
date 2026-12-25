@@ -8,7 +8,7 @@
 #include <strings.h>
 #include <stdlib.h>
 #include <math.h>
-#define VERSION "1.4"
+#define VERSION "1.5"
 static uint32_t held,down,rep; static int64_t rt; static RawIn in; static int tp,tdn,tap,drag; static float tx0,ty0,dy; static double T; static float dt=1/60.f;
 #define D(k) (down&(k))
 #define R(k) (rep&(k))
@@ -324,7 +324,21 @@ static void draw_menu(int act){rect(0,0,SW,SH,bgc(0xB00C0604));int rh=36;int vis
 static void draw_confirm(int act){rect(0,0,SW,SH,bgc(0xC00C0604));float w=560,h=190,x=(SW-w)/2,y=(SH-h)/2;panel(x,y,w,h,MAG);text(F_TITLE,22,x+26,y+42,MAG,Cf.t);text_clip(F_UI,18,x+26,y+82,w-52,WHITE,Cf.s,T);cut(x+26,y+120,240,44,9,MAG);text_c(F_BOLD,18,x+146,y+149,WHITE,"X  Sí, borrar");cut_line(x+w-266,y+120,240,44,9,1.6f,CYAN);text_c(F_BOLD,18,x+w-146,y+149,CYAN,"O  Cancelar");if(!act)return;if(tapd(x+26,y+120,240,44)){tap=0;down|=K_X;}if(tapd(x+w-266,y+120,240,44)){tap=0;down|=K_O;}if(D(K_X)){modal=MO_NONE;Cf.cb();}else if(D(K_O))modal=MO_NONE;}
 static void draw_info(int act){rect(0,0,SW,SH,bgc(0xC00C0604));float w=720,h=70+Inf.n*32+16,x=(SW-w)/2,y=(SH-h)/2;panel(x,y,w,h,CYAN);text(F_TITLE,20,x+24,y+38,YEL,Inf.t);for(int i=0;i<Inf.n;i++){char b[200];strcpy(b,Inf.l[i]);char*v=strchr(b,'|');*v++=0;text(F_UI,17,x+24,y+76+i*32,DIM,b);text_clip(F_BOLD,17,x+170,y+76+i*32,w-194,WHITE,v,T);}if(act&&(down||tap)){tap=0;modal=MO_NONE;}}
 // ---------- intro
-static double t00;static void intro(void){float t=T-t00;if(t>2.3f)return;float a=t<1.7f?1:1-(t-1.7f)/.6f;rect(0,0,SW,SH,al(bgc(0xFF0C0604),a));float p=t/1.1f;if(p>1)p=1;p=1-powf(1-p,3);gfx_additive(1);static float q[2*121];for(int k=0;k<3;k++){for(int i=0;i<=120;i++){float x=i/120.f;q[i*2]=x*SW;q[i*2+1]=272+sinf(x*14+t*6+k*2)*70*sinf(x*3.14159f)*(1-p*.75f)*(k*.4f+.6f);}ribbon(q,121,2,al(k==0?CYAN:k==1?YEL:MAG,a*.8f),16);}gfx_additive(0);emblem(SW/2,190,78*(.7f+.3f*p),a*p);float s=38,w=word_w(s),x=(SW-w)/2,g=t<.9f?sinf(t*70)*7*(1-t/.9f):0;word(s,x+g+3,338,a*.4f*p,MAG);word(s,x-g,335,a*p,0);if(t<.9f)for(int i=0;i<5;i++)rect(x+(rand()%(int)w),300+rand()%44,40+rand()%120,3,al(i&1?CYAN:YEL,a*(1-t/.9f)));if(t>.6f){float b=fminf(1,(t-.6f)*3)*a;float bw=by(0,0,25,0);by((SW-bw)/2,380,25,b);}}
+// Primero se dibuja a oscuras hasta que letras y sonidos esten cargados y los cuadros vayan fluidos;
+// entonces arrancan juntos. El logo cae en el golpe del sonido y se va cuando el sonido se apaga.
+static int in_st,in_n,in_ok;static int64_t in_t0,in_last;static float in_pk=1.1f,in_te=1.7f,in_m,in_e;
+static void intro_draw(float t){float a=t<in_te?1:1-(t-in_te)/.6f;if(a<=0)return;float ge=in_pk*.82f;in_e+=((in_m>0?sfx_boot_env(t)/in_m:0)-in_e)*.35f;
+  rect(0,0,SW,SH,al(bgc(0xFF0C0604),a));float p=t/in_pk;if(p>1)p=1;p=1-powf(1-p,3);gfx_additive(1);static float q[2*121];
+  for(int k=0;k<3;k++){for(int i=0;i<=120;i++){float x=i/120.f;q[i*2]=x*SW;q[i*2+1]=272+sinf(x*14+t*6+k*2)*70*sinf(x*3.14159f)*((1-p)*.75f+.25f+in_e*.6f)*(k*.4f+.6f);}ribbon(q,121,2,al(k==0?CYAN:k==1?YEL:MAG,a*.8f*fminf(1,t*4)),16);}gfx_additive(0);
+  emblem(SW/2,190,78*(.7f+.3f*p),a*p);float s=38,w=word_w(s),x=(SW-w)/2,g=t<ge?sinf(t*70)*7*(1-t/ge):0;word(s,x+g+3,338,a*.4f*p,MAG);word(s,x-g,335,a*p,0);
+  if(t<ge&&t>0)for(int i=0;i<5;i++)rect(x+(rand()%(int)w),300+rand()%44,40+rand()%120,3,al(i&1?CYAN:YEL,a*(1-t/ge)));
+  float b=fminf(1,(t-in_pk*.55f)*3)*a;if(b>0){float bw=by(0,0,25,0);by((SW-bw)/2,380,25,b);}}
+static void intro(void){if(in_st>1)return;int64_t n=plat_us();
+  if(!in_st){float bw=by(0,0,25,0);by((SW-bw)/2,380,25,1);word(38,(SW-word_w(38))/2,335,1,0);emblem(SW/2,190,78,1);rect(0,0,SW,SH,bgc(0xFF0C0604)); // precarga, tapada por el fondo
+    in_ok=in_n&&n-in_last<24000?in_ok+1:0;in_last=n;if(!in_n++)in_t0=n;if(!((in_ok>=6&&sfx_ready())||n-in_t0>2500000))return;
+    in_m=sfx_boot_shape(&in_pk,&in_te);if(in_m>0){in_pk=in_pk<.7f?.7f:in_pk>1.6f?1.6f:in_pk;in_te=in_te<in_pk+.6f?in_pk+.6f:in_te>3.2f?3.2f:in_te;}else{in_pk=1.1f;in_te=1.7f;}
+    in_st=1;in_t0=plat_us();sfx_play(SX_BOOT);intro_draw(0);return;}
+  float t=(n-in_t0)/1e6f;if(t>in_te+.6f){in_st=2;sfx_load_rest();return;}intro_draw(t);}
 // ---------- sonidos: se compara lo que cambio en el cuadro
 typedef struct{int tab,modal,sel,pick,plo,row;unsigned h;}Snap;
 static Snap snap(void){Snap q={tab,modal,0,pick,plopen,focrow,5381};q.sel=modal==MO_MENU?Mn.s:modal==MO_FORM?sF:tab==TB_EXP?sE:tab==TB_PLAY?foc:tab==TB_LIST?(plopen>=0?sI:sP):tab==TB_JOBS?sJ:sS;for(const char*c=cwd;*c;c++)q.h=q.h*33+*c;return q;}
@@ -335,19 +349,21 @@ int main(int c,char**v){
   plat_init();av_log_set_level(AV_LOG_QUIET);srand((unsigned)plat_us());if(text_init()<0){}char p[PL];snprintf(p,PL,"%s/listas",plat_root());plat_mkdir(p);snprintf(p,PL,"%s/convertidos",plat_root());plat_mkdir(p);
   cfg_load();pal_load();sfx_init();player_init();conv_init();pl_scan();set_build();for(int i=0;i<n_afmts;i++)afn[i]=afmts[i].name;for(int i=0;i<n_vfmts;i++)vfn[i]=vfmts[i].name;
   if(cfg.dir[0]&&plat_exists(cfg.dir))browse(cfg.dir);else{char d[PL];join(d,PL,plat_drives()[0],"music");browse(plat_exists(d)?d:plat_drives()[0]);}
-  int64_t last=plat_us();T=1;t00=T;sfx_play(SX_BOOT);int clk=-1,prevj=0;double clkt=0,keept=0;int laststate=0;
+  int64_t last=plat_us();T=1;int clk=-1,prevj=0;double clkt=0,keept=0,boost=0,darkt=0;int wakef=0;int laststate=0;
   while(plat_running()){
-    Snap s0=snap();int64_t n=plat_us();dt=(n-last)/1e6f;last=n;if(dt>.1f)dt=.1f;T+=dt;ph+=dt*(1.2f+bass*3.5f);input();if(T-t00<2.2&&(down||tap)){t00=T-10;down=0;rep=0;tap=0;}
+    Snap s0=snap();int64_t n=plat_us();dt=(n-last)/1e6f;last=n;if(dt>.1f)dt=.1f;T+=dt;ph+=dt*(1.2f+bass*3.5f);input();if(in_st<2){if(in_st&&(down||tap)){in_st=2;sfx_load_rest();}down=0;rep=0;tap=0;}
     // avance automatico y errores
     if(P.state==PS_END&&!advance_guard){advance_guard=1;int m=P.audio_only;(void)m;lastfail=0;q_step(1,1);} if(P.state==PS_ERROR&&laststate!=PS_ERROR){toast(MAG,"%.180s",P.err);if(nQ>1&&cfg.repeat!=2&&++lastfail<4&&lastfail<nQ)q_step(1,1);}if(P.state==PS_PLAY)lastfail=0;laststate=P.state;
-    if(sleep_at>0&&T>=sleep_at){sleep_at=0;player_pause(1);if(screen_off){screen_off=0;plat_screen(0);}toast(CYAN,"Temporizador: música en pausa");}
+    if(sleep_at>0&&T>=sleep_at){sleep_at=0;player_pause(1);if(screen_off){screen_off=0;plat_screen_sleep();}toast(CYAN,"Temporizador: música en pausa");}
     int playing=P.state==PS_PLAY||P.state==PS_OPENING,vid=playing&&P.has_video&&!P.audio_only;
     {static char ld[PL];static double cs;if(T>cs){cs=T+4;if(strcmp(ld,cfg.dir)){if(ld[0])cfg_save();strcpy(ld,cfg.dir);}}}
-    if(T>keept){keept=T+1;plat_keepalive(playing||conv_busy(),((vid&&tab==TB_PLAY)||bare_on())&&!screen_off);} plat_bgm(playing||P.state==PS_PAUSE);
-    int want=conv_busy()||vid?CLK_MAX:screen_off&&cfg.save_cpu?CLK_LOW:CLK_MID;if(want!=clk||T>clkt){clk=want;clkt=T+5;plat_clock(want);}
+    if(T>keept){keept=T+1;plat_keepalive(playing||conv_busy(),((vid&&tab==TB_PLAY)||bare_on())&&!screen_off);} if(plat_screen_woken()&&screen_off){screen_off=0;boost=T+3;clkt=0;}
+    if(!screen_off||playing||conv_busy())darkt=T;else if(T-darkt>8){screen_off=0;plat_screen_sleep();} // ya no suena nada: que el sistema pueda suspender
+    plat_bgm(playing||P.state==PS_PAUSE);
+    int want=conv_busy()||vid||T<boost||in_st<2?CLK_MAX:screen_off&&cfg.save_cpu?CLK_LOW:CLK_MID;if(want!=clk||T>clkt){clk=want;clkt=T+5;plat_clock(want);}
     for(int i=prevj;i<njobs;i++){} static int st[MAXJ];static int stn;if(stn!=njobs){for(int i=0;i<njobs;i++)st[i]=jobs[i]->state;stn=njobs;}for(int i=0;i<njobs;i++)if(jobs[i]->state!=st[i]){st[i]=jobs[i]->state;if(st[i]==JS_OK){toast(GREEN,jobs[i]->note[0]?jobs[i]->note:"Listo: %.150s",base_of(jobs[i]->out));if(jobs[i]->kind!=JK_TAGS&&!pick&&!nh){char d[PL];dir_of(jobs[i]->out,d,PL);if(!strcmp(d,cwd)){int s=sE;browse(d);sE=s<nE?s:0;}}}if(st[i]==JS_ERR)toast(MAG,"Error: %.150s",jobs[i]->err);}
     if(screen_off){ // pantalla apagada: solo controles, sin dibujar
-      if(D(K_L))q_step(-1,0);else if(D(K_R))q_step(1,0);else if(D(K_START|K_SELECT|K_X|K_O|K_T|K_S)||(in.touch&&tdn&&0)){screen_set(0);}plat_sleep_us(30000);
+      if(D(K_L|K_LEFT)){q_step(-1,0);boost=T+2;}else if(D(K_R|K_RIGHT)){q_step(1,0);boost=T+2;}else if(D(K_START|K_SELECT|K_X|K_O|K_T|K_S)||(in.touch&&tdn&&0)){screen_off=0;wakef=3;boost=T+3;clk=CLK_MAX;clkt=T+5;plat_clock(clk);continue;}plat_sleep_us(12000);
 #ifndef __vita__
       if(0)
 #endif
@@ -362,7 +378,7 @@ int main(int c,char**v){
     if(!video_full()&&!vf&&!bare_on()&&!b0){topbar();mini();static const char*const h0[]={"X","Abrir","O","Atrás","△","Opciones","□","Marcar","L R","Pestañas","START","Pausa",NULL},*const h1[]={"↔","Elegir","X","Aceptar","↕","Barra de tiempo","□","Fondo","△","Opciones","L R","Pestañas",NULL},*const h2[]={"X","Abrir","□","Nueva lista","△","Opciones","O","Atrás",NULL},*const h2b[]={"X","Reproducir","□","Aleatorio","△","Opciones","O","Atrás",NULL},*const h3[]={"X","Reproducir resultado","□","Cancelar","△","Limpiar terminadas",NULL},*const h4[]={"↕","Elegir","↔","Cambiar","X","Aceptar","L R","Pestañas",NULL};hints(tab==TB_EXP?h0:tab==TB_PLAY?h1:tab==TB_LIST?(plopen>=0?h2b:h2):tab==TB_JOBS?h3:h4);}
     act=!kbd&&m0==modal;switch(modal){case MO_MENU:draw_menu(act);break;case MO_FORM:draw_form(act);break;case MO_CONFIRM:draw_confirm(act);break;case MO_INFO:draw_info(act);break;}
     if(T<toastt){float a=fminf(1,(toastt-T)*3);float w=text_w(F_BOLD,18,toastm)+48;if(w>900)w=900;float x=(SW-w)/2,y=6;cut(x,y,w,38,9,al(bgc(0xF0180D08),a));cut_line(x,y,w,38,9,1.6f,al(toastc,a));rect(x+12,y+12,5,14,al(toastc,a));text_clip(F_BOLD,18,x+26,y+26,w-40,al(WHITE,a),toastm,-1);}
-    ui_sound(s0);intro();plat_frame_end();
+    ui_sound(s0);intro();plat_frame_end();if(wakef&&!--wakef)plat_screen(1); // se enciende cuando ya hay cuadros nuevos
   }
   player_stop();cfg_save();plat_exit();return 0;
 }

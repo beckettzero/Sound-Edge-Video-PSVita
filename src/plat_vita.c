@@ -8,6 +8,8 @@
 #include <psp2/io/stat.h>
 #include <psp2/io/devctl.h>
 #include <psp2/ctrl.h>
+#include <psp2/avconfig.h>
+#include <psp2/registrymgr.h>
 #include <psp2/touch.h>
 #include <psp2/audioout.h>
 #include <psp2/power.h>
@@ -32,6 +34,7 @@ static vita2d_texture* dead[64]; static int ndead;
 static int g_bgm;
 static const char* drives[12]={"ux0:","uma0:","imc0:","xmc0:","ur0:","grw0:"}; static int ndrv=6;
 
+static void pw_init(void);
 int plat_init(void){
   sceIoMkdir("ux0:data",0777);
   { SceIoStat st; if(sceIoGetstat("ux0:data/SOUNDEDGE",&st)<0&&sceIoRename("ux0:data/CYBERSOUND","ux0:data/SOUNDEDGE")<0) sceIoRename("ux0:data/NEONWAVE","ux0:data/SOUNDEDGE"); } // conserva listas y ajustes de versiones anteriores
@@ -53,10 +56,11 @@ int plat_init(void){
   sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
   sceTouchSetSamplingState(SCE_TOUCH_PORT_FRONT,SCE_TOUCH_SAMPLING_STATE_START);
   sceShellUtilInitEvents(0);
+  pw_init();
   plat_thread_prio(PR_UI);
   return 0;
 }
-void plat_exit(void){ vita2d_wait_rendering_done(); vita2d_fini(); sceKernelExitProcess(0); }
+void plat_exit(void){ plat_screen(1); vita2d_wait_rendering_done(); vita2d_fini(); sceKernelExitProcess(0); }
 int plat_running(void){ return 1; }
 void plat_frame_begin(void){
   if(ndead){ vita2d_wait_rendering_done(); for(int i=0;i<ndead;i++) vita2d_free_texture(dead[i]); ndead=0; }
@@ -187,10 +191,26 @@ int plat_ime_poll(char*o,int n){
 }
 static int clkmode=-1;
 void plat_clock(int m){ clkmode=m; static const int a[]={222,333,444}; scePowerSetArmClockFrequency(a[m]); scePowerSetBusClockFrequency(222); scePowerSetGpuClockFrequency(m==CLK_MAX?222:166); scePowerSetGpuXbarClockFrequency(166); }
-void plat_screen(int on){ if(on) scePowerRequestDisplayOn(); else scePowerRequestDisplayOff(); }
+// Pantalla apagada = brillo 0. scePowerRequestDisplayOff() deja la app sin botones y tarda en volver.
+// El sistema no recuerda este cambio: el nivel del usuario sigue en el registro y de ahi se restaura.
+static volatile int dark,woken;
+static void bright_user(void){ int v=0; if(sceRegMgrGetKeyInt("/CONFIG/DISPLAY","brightness",&v)<0||v<21||v>65536)v=65536; sceAVConfigSetDisplayBrightness(v); }
+void plat_screen(int on){
+  if(on){ if(dark)bright_user(); scePowerRequestDisplayOn(); dark=0; return; }
+  if(sceAVConfigSetDisplayBrightness(0)<0) scePowerRequestDisplayOff(); // PS TV u otro caso sin control de brillo
+  dark=1;
+}
+void plat_screen_sleep(void){ if(dark)bright_user(); dark=0; scePowerRequestDisplayOff(); } // la apaga el sistema: cualquier boton la enciende y puede suspender
+int plat_screen_woken(void){ if(!woken)return 0; woken=0; return 1; }
+// Al salir con PS o al suspender nadie mas devolveria el brillo: se restaura en cuanto avisa el sistema.
+#define WAKE_EV (SCE_POWER_CB_BUTTON_PS_PRESS|SCE_POWER_CB_BUTTON_PS_HOLD|SCE_POWER_CB_BUTTON_PS_START_PRESS|SCE_POWER_CB_BUTTON_PS_POWER_PRESS|SCE_POWER_CB_BUTTON_POWER_PRESS|SCE_POWER_CB_BUTTON_POWER_HOLD| \
+  SCE_POWER_CB_APP_SUSPEND|SCE_POWER_CB_SYSTEM_SUSPEND|SCE_POWER_CB_APP_RESUME|SCE_POWER_CB_APP_RESUMING|SCE_POWER_CB_SYSTEM_RESUMING|SCE_POWER_CB_SYSTEM_RESUME)
+static int pw_cb(int id,int n,int ev,void*u){ if((ev&WAKE_EV)&&dark){ plat_screen(1); woken=1; } return 0; }
+static int pw_th(SceSize n,void*a){ SceUID c=sceKernelCreateCallback("se_power",0,pw_cb,NULL); if(c<0||scePowerRegisterCallback(c)<0)return 0; for(;;)sceKernelDelayThreadCB(60*1000*1000); return 0; }
+static void pw_init(void){ SceUID t=sceKernelCreateThread("se_power",pw_th,90,0x4000,0,0,NULL); if(t>=0)sceKernelStartThread(t,0,NULL); }
 void plat_keepalive(int playing,int scr){
   if(playing) sceKernelPowerTick(1);               // no auto-suspender
-  if(playing&&scr){ sceKernelPowerTick(4); sceKernelPowerTick(6); } // no apagar/atenuar OLED (video)
+  if(playing&&(scr||dark)){ sceKernelPowerTick(4); sceKernelPowerTick(6); } // no apagar/atenuar OLED (video); a oscuras, que el sistema no quite los botones
 }
 void plat_bgm(int on){ if(on==g_bgm) return; g_bgm=on; if(on) sceAppMgrAcquireBgmPort(); else sceAppMgrReleaseBgmPort(); }
 int plat_battery(int*c){ if(c)*c=scePowerIsBatteryCharging(); return scePowerGetBatteryLifePercent(); }

@@ -30,7 +30,7 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Cinco fondos** que reaccionan a la música y un modo para ver solo el fondo.
 - **Ocho temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
-- Sigue sonando con la pantalla apagada.
+- Sigue sonando con la pantalla apagada, y L / R cambian de pista sin encenderla.
 
 ## Instalar
 
@@ -57,8 +57,8 @@ Se instala encima de las versiones anteriores (NEONWAVE y CYBERSOUND) y conserva
 | Sonando | SELECT | Apagar la pantalla y seguir sonando |
 | Solo fondo | X, Cuadrado, Izq / Der | Pausa, cambiar fondo, cambiar pista |
 | Solo fondo | O | Volver a los controles |
-| Pantalla apagada | L / R | Pista anterior / siguiente |
-| Pantalla apagada | X, O, START o SELECT | Encender la pantalla |
+| Pantalla apagada | L / R o Izq / Der | Pista anterior / siguiente |
+| Pantalla apagada | Cualquier otro botón | Encender la pantalla |
 | Formularios | Izq / Der, L / R | Cambio fino, cambio grande |
 
 También funciona con la pantalla táctil.
@@ -75,6 +75,16 @@ También funciona con la pantalla táctil.
 - El botón de encendido suspende la consola y detiene la música. Para seguir oyendo, usa la opción de apagar pantalla.
 - Convertir o editar video tarda; "MP4 MPEG-4" y una resolución baja van más rápido.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
+
+## Cambios
+
+**1.5**
+- La intro espera a que todo esté cargado; sonido y animación arrancan juntos.
+- Pantalla apagada: L / R cambian de pista a oscuras y la pantalla vuelve sin quedarse congelada.
+- Si la música termina con la pantalla apagada, el sistema ya puede suspender la consola.
+
+**1.4**
+- Ocho temas de sonido, sonido por acción, paletas con nombre y editor de video.
 
 ## Compilar
 

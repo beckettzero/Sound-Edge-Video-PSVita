@@ -6,7 +6,7 @@ project(soundedge C CXX)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "[][SOUND EDGE VIDEO][]")
 set(VITA_TITLEID "NWAV00001")
-set(VITA_VERSION "01.40")
+set(VITA_VERSION "01.50")
 # ATTRIBUTE2=12: modo de memoria ampliada
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1 -d ATTRIBUTE2=12")
 set(FF "$ENV{FFMPEG_VITA}" CACHE PATH "FFmpeg compilado para Vita")
@@ -19,7 +19,7 @@ target_link_libraries(soundedge -Wl,--wrap=pthread_create -Wl,--start-group avfo
   x264 mp3lame openmpt gme mpg123 opus vorbisenc vorbisfile vorbis ogg
   vita2d freetype png jpeg bz2 z m pthread stdc++
   SceShaccCg_stub_weak SceGxm_stub SceDisplay_stub SceCtrl_stub SceTouch_stub SceAudio_stub SceAudiodec_stub SceVideodec_stub SceCodecEngine_stub
-  ScePower_stub SceRtc_stub SceAppMgr_stub SceAppUtil_stub SceSysmodule_stub SceCommonDialog_stub SceIme_stub SceShellSvc_stub ScePgf_stub ScePvf_stub
+  ScePower_stub SceAVConfig_stub SceRegistryMgr_stub SceRtc_stub SceAppMgr_stub SceAppUtil_stub SceSysmodule_stub SceCommonDialog_stub SceIme_stub SceShellSvc_stub ScePgf_stub ScePvf_stub
   SceKernelThreadMgr_stub SceKernelModulemgr_stub SceLibKernel_stub SceNet_stub SceNetCtl_stub)
 # UNSAFE: permisos ampliados; sin esto HENkaku oculta ux0:music y ux0:video
 vita_create_self(eboot.bin soundedge UNSAFE)

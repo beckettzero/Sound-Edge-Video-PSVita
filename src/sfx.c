@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
+static int plat_sfx_ok=-1;
 #define FR 256
 #define NV 6
 static const char*const fn[]={"move1","move2","move3","value","back","select","tab","open","ok","error","boot"};
@@ -21,9 +23,15 @@ static void* th(void*u){ plat_thread_prio(PR_AUDIO); static int16_t o[FR*2]; for
     plat_sfx_out(o); } return NULL; }
 static void load(int i){ if(buf[i])return; char n[64],p[300]; snprintf(n,64,"sfx/%c/%s.pcm",sd[i/NF],fn[i%NF]); PF*f=pf_open(plat_asset(n,p,300),0); if(!f)return; int64_t z=pf_size(f); int16_t*b; if(z>0&&z<4*1024*1024&&(b=malloc(z))){ int r=pf_read(f,b,z); buf[i]=b; __sync_synchronize(); len[i]=r>0?r/4:0; } pf_close(f); }
 static int theme(int id){ int m=sfx_map[id]; if(m==9)return -1; m=m>0?m-1:sfx_style; return m<0||m>=NS?0:m; }
-static void* loader(void*u){ plat_thread_prio(PR_BG); int s=sfx_style<0||sfx_style>=NS?0:sfx_style; for(int i=0;i<NF;i++)load(s*NF+i); for(int i=0;i<NS*NF;i++)load(i); return NULL; }
-void sfx_init(void){ int b=theme(SX_BOOT); if(b>=0)load(b*NF+first[SX_BOOT]); static pthread_t t,l; if(plat_sfx_start(FR)>=0){plat_thread(&t,th,NULL,64*1024);plat_thread(&l,loader,NULL,64*1024);} }
+static volatile int ready,rest;
+static void* loader(void*u){ plat_thread_prio(PR_BG); int s=sfx_style<0||sfx_style>=NS?0:sfx_style; for(int i=0;i<NF;i++)load(s*NF+i); ready=1; while(!rest)plat_sleep_us(50000); for(int i=0;i<NS*NF;i++)load(i); return NULL; }
+void sfx_init(void){ int b=theme(SX_BOOT); if(b>=0)load(b*NF+first[SX_BOOT]); static pthread_t t,l; if((plat_sfx_ok=plat_sfx_start(FR))>=0){plat_thread(&t,th,NULL,64*1024);plat_thread(&l,loader,NULL,64*1024);} }
 void sfx_play(int id){ if(id<=0||id>=SX_N||!sfx_level)return; static unsigned last,seed=7; int f=first[id];
   if(id==SX_MOVE){ seed=seed*1103515245u+12345u; f=(last+1+(seed>>16)%2)%3; last=f; }   // alterna tres variantes para que no suene a maquina
   int k=f; int tm=theme(id); if(tm<0)return; f+=tm*NF; if(!len[f])return; pthread_mutex_lock(&M); int b=-1; for(int i=0;i<NV;i++){ if(v[i].on&&v[i].f%NF<=3&&k<=3&&!v[i].rel)v[i].rel=1920; if(v[i].on&&v[i].f==f&&!v[i].rel)v[i].rel=1920; if(!v[i].on&&b<0)b=i; }
   if(b<0){b=0;for(int i=1;i<NV;i++)if(v[i].pos>v[b].pos)b=i;} v[b].on=1;v[b].f=f;v[b].pos=0;v[b].rel=0; pthread_cond_signal(&C); pthread_mutex_unlock(&M); }
+// Arranque: la intro espera a sfx_ready y se dibuja con los tiempos del propio sonido
+int sfx_ready(void){ return ready||plat_sfx_ok<0; } void sfx_load_rest(void){ rest=1; }
+static int bootk(void){ int t=theme(SX_BOOT); if(t<0||!sfx_level)return -1; t=t*NF+first[SX_BOOT]; return len[t]?t:-1; }
+float sfx_boot_env(float t){ int k=bootk(),p=t*48000; if(k<0||p<0||p+960>len[k])return 0; float s=0; const int16_t*b=buf[k]+p*2; for(int i=0;i<960;i+=8)s+=(float)b[i*2]*b[i*2]+(float)b[i*2+1]*b[i*2+1]; return sqrtf(s/240); }
+float sfx_boot_shape(float*peak,float*tail){ int k=bootk(); if(k<0)return 0; float m=0,tp=0,d=len[k]/48000.f; for(float t=0;t<d;t+=.05f){float e=sfx_boot_env(t);if(e>m){m=e;tp=t;}} float te=tp; for(float t=tp;t<d;t+=.05f)if(sfx_boot_env(t)>m*.28f)te=t; *peak=tp;*tail=te; return m; }

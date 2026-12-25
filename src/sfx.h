@@ -5,3 +5,4 @@ extern volatile int sfx_map[SX_N];  // por accion: 0 tema base, 1..8 tema fijo, 
 extern volatile int sfx_level;      // 0 no, 1 suave, 2 normal
 void sfx_init(void);
 void sfx_play(int id);
+int sfx_ready(void); void sfx_load_rest(void); float sfx_boot_env(float t); float sfx_boot_shape(float*peak,float*tail);

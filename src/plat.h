@@ -68,6 +68,8 @@ int  plat_ime_poll(char*out,int n);  // 0 abierto, 1 ok, -1 cancelado
 enum { CLK_LOW, CLK_MID, CLK_MAX };
 void plat_clock(int mode);
 void plat_screen(int on);
+void plat_screen_sleep(void);         // devuelve el control al sistema con la pantalla apagada
+int  plat_screen_woken(void);         // 1 si el sistema la encendio (PS, encendido, suspension)
 void plat_keepalive(int playing,int screen_on);
 void plat_bgm(int playing);   // puerto BGM: sigue sonando en LiveArea
 int  plat_battery(int*charging);
