@@ -55,7 +55,7 @@ int pf_read(PF*p,void*b,int n){return fread(b,1,n,p->f);} int pf_write(PF*p,cons
 int64_t pf_size(PF*p){struct stat s;fstat(fileno(p->f),&s);return s.st_size;} void pf_close(PF*p){if(p){fclose(p->f);free(p);}}
 int plat_list(const char*d,ListCb cb,void*u){DIR*D=opendir(d);if(!D)return-1;struct dirent*e;while((e=readdir(D))){if(e->d_name[0]=='.')continue;char b[1200];snprintf(b,1200,"%s/%s",d,e->d_name);struct stat s;if(stat(b,&s))continue;cb(u,e->d_name,S_ISDIR(s.st_mode),s.st_size);}closedir(D);return 0;}
 int plat_mkdir(const char*p){return mkdir(p,0777);} int plat_remove(const char*p){return remove(p);} int plat_rename(const char*a,const char*b){return rename(a,b);} int plat_exists(const char*p){return access(p,0)==0;}
-const char*plat_root(void){return "/tmp/sedata";} const char*plat_asset(const char*n,char*b,int s){snprintf(b,s,"/home/claude/nw/data/%s",n);return b;}
+const char*plat_root(void){return "/tmp/sedata";} const char*plat_asset(const char*n,char*b,int s){const char*d=getenv("NW_DATA");snprintf(b,s,"%s/%s",d?d:"data",n);return b;}
 const char*const*plat_drives(void){static const char*const d[]={"/tmp/vita/ux0:","/tmp/vita/uma0:",NULL};return d;} int64_t plat_free_space(const char*p){return 23456789012LL;}
 static int fr; int plat_audio_start(int f){fr=f;return 0;} static int64_t nx; void plat_audio_out(const int16_t*p){ if(pcmf)fwrite(p,4,fr,pcmf); int64_t n=plat_us(); if(nx<n-100000)nx=n; if(nx>n)usleep(nx-n); nx+=fr*1000000LL/48000; } void plat_audio_stop(void){}
 static FILE*sf;static int sfr;int plat_sfx_start(int f){sfr=f;const char*s=getenv("NW_SFX");if(s)sf=fopen(s,"wb");return 0;} void plat_sfx_out(const int16_t*p){if(sf)fwrite(p,4,sfr,sf);usleep(sfr*1000000LL/48000);}
