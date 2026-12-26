@@ -413,3 +413,21 @@ Language
 CHOOSE YOUR LANGUAGE
 You can change it later in SETTINGS
 %.200s. This cannot be undone.
+Own equalizer
+General equalizer
+COPY TO THE GENERAL EQUALIZER
+SONGS WITH THEIR OWN EQUALIZER
+No song has its own equalizer
+Own equalizer: %s
+REMOVE ITS OWN EQUALIZER?
+%.200s will use the general one again.
+Own equalizer removed
+Copied to the general equalizer
+Equalizer for this song
+Change a value and it is saved for this song
+The current song uses its own
+This song only
+Uses the general one
+Play the whole folder
+Add the whole folder to a playlist
+%d new, %d already there

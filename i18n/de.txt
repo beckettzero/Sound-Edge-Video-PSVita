@@ -413,3 +413,21 @@ Sprache
 WÄHLE DEINE SPRACHE
 Du kannst sie später unter OPTIONEN ändern
 %.200s. Nicht rückgängig zu machen.
+Eigener Equalizer
+Allgemeiner Equalizer
+IN ALLGEMEINEN EQUALIZER KOPIEREN
+LIEDER MIT EIGENEM EQUALIZER
+Kein Lied hat einen eigenen Equalizer
+Eigener Equalizer: %s
+EIGENEN EQUALIZER ENTFERNEN?
+%.200s nutzt wieder den allgemeinen.
+Eigener Equalizer entfernt
+In den allgemeinen Equalizer kopiert
+Equalizer für dieses Lied
+Geänderte Werte gelten für dieses Lied
+Das aktuelle Lied nutzt seinen eigenen
+Nur dieses Lied
+Nutzt den allgemeinen
+Ganzen Ordner abspielen
+Ganzen Ordner zu Liste hinzufügen
+%d neu, %d schon vorhanden

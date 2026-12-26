@@ -413,3 +413,21 @@ Idioma
 ELIGE TU IDIOMA
 Puedes cambiarlo después en AJUSTES
 %.200s. No se puede deshacer.
+Ecualizador propio
+Ecualizador general
+COPIAR AL ECUALIZADOR GENERAL
+CANCIONES CON ECUALIZADOR PROPIO
+Ninguna canción tiene ecualizador propio
+Ecualizador propio: %s
+¿QUITAR EL ECUALIZADOR PROPIO?
+%.200s volverá a usar el general.
+Ecualizador propio quitado
+Copiado al ecualizador general
+Ecualizador de esta canción
+Cambia un valor y se guarda para esta canción
+La canción que suena usa el suyo
+Solo esta canción
+Usa el general
+Reproducir toda la carpeta
+Añadir toda la carpeta a una lista
+%d nuevas, %d ya estaban

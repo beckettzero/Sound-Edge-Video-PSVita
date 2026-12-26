@@ -413,3 +413,21 @@ Bahasa
 PILIH BAHASAMU
 Kamu bisa mengubahnya nanti di SETELAN
 %.200s. Tidak dapat dibatalkan.
+Ekualiser sendiri
+Ekualiser umum
+SALIN KE EKUALISER UMUM
+LAGU DENGAN EKUALISER SENDIRI
+Belum ada lagu dengan ekualiser sendiri
+Ekualiser sendiri: %s
+HAPUS EKUALISER SENDIRI?
+%.200s akan kembali memakai yang umum.
+Ekualiser sendiri dihapus
+Disalin ke ekualiser umum
+Ekualiser lagu ini
+Ubah nilai dan akan disimpan untuk lagu ini
+Lagu ini memakai miliknya sendiri
+Hanya lagu ini
+Memakai yang umum
+Putar seluruh folder
+Tambahkan seluruh folder ke daftar
+%d baru, %d sudah ada

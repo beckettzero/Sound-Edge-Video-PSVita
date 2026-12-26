@@ -6,7 +6,7 @@ project(soundedge C CXX)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "[][SOUND EDGE VIDEO][]")
 set(VITA_TITLEID "NWAV00001")
-set(VITA_VERSION "01.60")
+set(VITA_VERSION "01.70")
 # ATTRIBUTE2=12: modo de memoria ampliada
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1 -d ATTRIBUTE2=12")
 set(FF "$ENV{FFMPEG_VITA}" CACHE PATH "FFmpeg compilado para Vita")

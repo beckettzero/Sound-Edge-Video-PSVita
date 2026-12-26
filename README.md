@@ -22,6 +22,8 @@ Reproductor, conversor y editor de música y video para PS Vita.
 
 ![Elegir idioma](docs/idiomas.png)
 
+![Ecualizador por canción](docs/ecualizador.png)
+
 ## Qué hace
 
 - **Reproduce** MP3, FLAC, OGG, Opus, AAC, WMA, APE, WavPack, módulos (MOD, XM, IT, S3M), música de consolas (NSF, SPC, VGM, GBS) y muchos más.
@@ -82,6 +84,12 @@ También funciona con la pantalla táctil.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**1.7**
+- **Ecualizador por canción:** el botón del ecualizador en SONANDO abre su panel. Al cambiar un valor, esa canción guarda el suyo y se aplica solo cada vez que suena; las demás usan el general. Se guardan en `ux0:data/SOUNDEDGE/ecualizador.txt`.
+- **Carpetas completas a una lista:** △ sobre una carpeta, o sobre una canción para toda su carpeta. Incluye subcarpetas, sirve para una lista nueva o existente y no repite canciones.
+- △ sobre una carpeta también permite reproducirla completa.
+- Agregar muchas canciones a una lista es mucho más rápido.
 
 **1.6**
 - Doce idiomas, con pantalla de selección en el primer arranque y "Idioma" como primera opción de AJUSTES.

@@ -413,3 +413,21 @@ Idioma
 ESCOLHA SEU IDIOMA
 Você pode mudar depois em AJUSTES
 %.200s. Não dá para desfazer.
+Equalizador próprio
+Equalizador geral
+COPIAR PARA O EQUALIZADOR GERAL
+MÚSICAS COM EQUALIZADOR PRÓPRIO
+Nenhuma música tem equalizador próprio
+Equalizador próprio: %s
+REMOVER O EQUALIZADOR PRÓPRIO?
+%.200s voltará a usar o geral.
+Equalizador próprio removido
+Copiado para o equalizador geral
+Equalizador desta música
+Mude um valor e ele fica salvo para esta música
+A música atual usa o dela
+Só esta música
+Usa o geral
+Reproduzir a pasta inteira
+Adicionar a pasta inteira a uma lista
+%d novas, %d já estavam

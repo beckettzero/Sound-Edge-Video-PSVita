@@ -413,3 +413,21 @@ Langue
 CHOISISSEZ VOTRE LANGUE
 Vous pourrez la changer dans RÉGLAGES
 %.200s. Action irréversible.
+Égaliseur propre
+Égaliseur général
+COPIER VERS L'ÉGALISEUR GÉNÉRAL
+CHANSONS AVEC ÉGALISEUR PROPRE
+Aucune chanson n'a son propre égaliseur
+Égaliseur propre : %s
+RETIRER L'ÉGALISEUR PROPRE ?
+%.200s utilisera de nouveau l'égaliseur général.
+Égaliseur propre retiré
+Copié vers l'égaliseur général
+Égaliseur de cette chanson
+Changez une valeur, elle est gardée pour cette chanson
+La chanson en cours utilise le sien
+Seulement cette chanson
+Utilise l'égaliseur général
+Lire tout le dossier
+Ajouter tout le dossier à une liste
+%d ajoutées, %d déjà présentes
