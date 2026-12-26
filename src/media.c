@@ -1,4 +1,5 @@
 #include "media.h"
+#include "lang.h"
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
@@ -28,7 +29,7 @@ AVFormatContext* m_open(const char*path,volatile int*ab,char*err,int en){
   AVFormatContext*f=avformat_alloc_context(); f->pb=mkio(p,0); f->flags|=AVFMT_FLAG_CUSTOM_IO|AVFMT_FLAG_GENPTS; f->interrupt_callback.callback=abort_cb; f->interrupt_callback.opaque=(void*)ab;
   f->probesize=2*1024*1024; f->max_analyze_duration=3*AV_TIME_BASE;
   AVIOContext*io=f->pb; int r=avformat_open_input(&f,base_of(path),NULL,NULL);
-  if(r<0){ if(err){char e[96];av_strerror(r,e,96);snprintf(err,en,"Formato no reconocido (%s)",e);} av_freep(&io->buffer); avio_context_free(&io); pf_close(p); return NULL; }
+  if(r<0){ if(err){char e[96];av_strerror(r,e,96);snprintf(err,en,tr("Formato no reconocido (%s)"),e);} av_freep(&io->buffer); avio_context_free(&io); pf_close(p); return NULL; }
   r=avformat_find_stream_info(f,NULL);
   if(r<0&&!f->nb_streams){ if(err)snprintf(err,en,"Archivo dañado o vacío"); m_close(&f); return NULL; }
   return f;

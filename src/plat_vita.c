@@ -1,4 +1,5 @@
 #include "plat.h"
+#include "lang.h"
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
 #include <psp2/kernel/sysmem.h>
@@ -223,3 +224,4 @@ int __wrap_pthread_create(pthread_t*t,const pthread_attr_t*a,void*(*f)(void*),vo
   pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at,512*1024);
   int r=__real_pthread_create(t,&at,f,u); pthread_attr_destroy(&at); return r;
 }
+int plat_syslang(void){ int v=1; sceAppUtilSystemParamGetInt(SCE_SYSTEM_PARAM_ID_LANG,&v); static const char*const m[]={"ja","en","fr","es","de","en","en","pt","ru","ko","zh","zh","en","en","en","en","en","pt","en","en"}; return lang_find(v>=0&&v<20?m[v]:"en"); }

@@ -6,6 +6,8 @@
 
 Reproductor, conversor y editor de música y video para PS Vita.
 
+**Español** · [English](README.en.md)
+
 ![Portada](docs/portada.png)
 
 </div>
@@ -17,6 +19,8 @@ Reproductor, conversor y editor de música y video para PS Vita.
 | ![Ondas](docs/ondas.png) | ![Horizonte](docs/horizonte.png) |
 | **Solo fondo: anillo** | **Colores a tu gusto** |
 | ![Anillo](docs/anillo.png) | ![Colores](docs/colores.png) |
+
+![Elegir idioma](docs/idiomas.png)
 
 ## Qué hace
 
@@ -30,6 +34,7 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Cinco fondos** que reaccionan a la música y un modo para ver solo el fondo.
 - **Ocho temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
+- **12 idiomas:** English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Bahasa Indonesia, Deutsch, 日本語 y 한국어. Se elige al abrir la app por primera vez y se cambia en AJUSTES.
 - Sigue sonando con la pantalla apagada, y L / R cambian de pista sin encenderla.
 
 ## Instalar
@@ -78,6 +83,13 @@ También funciona con la pantalla táctil.
 
 ## Cambios
 
+**1.6**
+- Doce idiomas, con pantalla de selección en el primer arranque y "Idioma" como primera opción de AJUSTES.
+- Los nombres de archivo y etiquetas en árabe y coreano ya se leen bien.
+- Los subtítulos se eligen según el idioma de la app (`video.en.srt`, `video.pt.srt`...).
+- Al entrar a AJUSTES con L / R ya no cambia el valor resaltado.
+- El aviso de archivo borrado ya no sale como error.
+
 **1.5**
 - La intro espera a que todo esté cargado; sonido y animación arrancan juntos.
 - Pantalla apagada: L / R cambian de pista a oscuras y la pantalla vuelve sin quedarse congelada.
@@ -95,10 +107,12 @@ scripts/build_ffmpeg.sh   # x264, GME y FFmpeg para Vita (una sola vez)
 scripts/build_vita.sh     # build/vita/SOUNDEDGEVIDEO.vpk
 ```
 
+Los textos están en `i18n/`, un archivo por idioma y la misma línea en todos; la clave es `es.txt`. Para corregir una traducción edita su archivo y ejecuta `i18n.py` con las fuentes Hind Medium y Noto Sans CJK. Las traducciones las hizo una IA: las correcciones de hablantes nativos son bienvenidas.
+
 `art.py` genera el arte de LiveArea y `sfx.py` los sonidos. `scripts/build_host.sh` crea una versión de prueba para Linux.
 
 ## Licencia y créditos
 
 GPL v3 (ver `LICENSE`), porque incluye x264 y FFmpeg en modo GPL.
 
-Usa FFmpeg, x264, LAME, Opus, Vorbis, libopenmpt, game-music-emu, FreeType y vita2d. El soporte de FFmpeg para Vita viene del parche de [wiliwili](https://github.com/xfangfang/wiliwili). Tipografías: Chakra Petch, Orbitron, Share Tech Mono, Droid Sans Fallback y DejaVu; sus licencias están en `licencias/`.
+Usa FFmpeg, x264, LAME, Opus, Vorbis, libopenmpt, game-music-emu, FreeType y vita2d. El soporte de FFmpeg para Vita viene del parche de [wiliwili](https://github.com/xfangfang/wiliwili). Tipografías: Chakra Petch, Orbitron, Share Tech Mono, Droid Sans Fallback, DejaVu, Hind y Noto Sans CJK; sus licencias están en `licencias/`.

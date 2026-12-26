@@ -23,6 +23,8 @@ void text_frame(void);
 int  text(int f,float sz,float x,float y,uint32_t c,const char*s);         // y = linea base; devuelve ancho
 int  text_w(int f,float sz,const char*s);
 int  text_clip(int f,float sz,float x,float y,float maxw,uint32_t c,const char*s,float t); // marquesina si no cabe
+int  text_fit(int f,float sz,float x,float y,float maxw,uint32_t c,const char*s);   // reduce la letra si no cabe
+void text_cfit(int f,float sz,float cx,float y,float maxw,uint32_t c,const char*s);
 void text_c(int f,float sz,float cx,float y,uint32_t c,const char*s);
 void text_r(int f,float sz,float rx,float y,uint32_t c,const char*s);
 int  textf(int f,float sz,float x,float y,uint32_t c,const char*fmt,...);

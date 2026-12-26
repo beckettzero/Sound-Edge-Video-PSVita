@@ -73,5 +73,6 @@ int  plat_screen_woken(void);         // 1 si el sistema la encendio (PS, encend
 void plat_keepalive(int playing,int screen_on);
 void plat_bgm(int playing);   // puerto BGM: sigue sonando en LiveArea
 int  plat_battery(int*charging);
+int  plat_syslang(void);               // idioma de la consola (indice de lang.h)
 void plat_clocktime(int*h,int*m);
 int  plat_hwdec(void);

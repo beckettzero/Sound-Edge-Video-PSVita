@@ -1,0 +1,415 @@
+Plano
+Graves+
+Eletrônica
+Voz
+Agudos+
+Fones de ouvido
+Personalizado
+Pôr do sol 2049
+Rosa neon
+Fósforo
+Âmbar
+Violeta
+Gelo
+Alerta vermelho
+Monocromático
+Personalizada (não salva)
+Reproduza algo primeiro
+Favoritos
+Não foi possível salvar a lista
+EXPLORAR
+TOCANDO
+LISTAS
+TAREFAS
+AJUSTES
+Original
+Estéreo
+960x544 (nativa do PS Vita)
+Original (máx. 30)
+Automática
+Baixa  500 kbps
+Média  1000 kbps
+Alta  2000 kbps
+Muito alta  3500 kbps
+Pasta convertidos
+Junto ao original
+Não
+Sim
+Ondas neon
+Espectro
+Osciloscópio
+Horizonte
+Anel
+Desligado
+A fila está cheia (64)
+%d arquivos na fila
+Adicionado à fila de tarefas
+Testando o corte (sem efeitos)
+Início definido na posição atual
+Teste o corte primeiro
+Fim definido na posição atual
+CONVERTER %d ARQUIVOS EM ÁUDIO
+CONVERTER EM ÁUDIO
+Formato
+Qualidade (com perdas)
+Frequência
+Canais
+Volume
+Salvar em
+CONVERTER
+CONVERTER VÍDEOS
+CONVERTER VÍDEO
+Resolução máxima
+Quadros por segundo
+Qualidade da imagem
+Qualidade do áudio
+Cortar de
+Cortar até
+Não foi possível ler a duração
+EDITOR DE ÁUDIO
+Início do corte
+Fim do corte
+Silêncio no início
+Silêncio no final
+Inserir silêncio em
+Duração inserida
+Fade de entrada
+Fade de saída
+Formato de saída
+TESTAR O CORTE
+INÍCIO = POSIÇÃO ATUAL
+FIM = POSIÇÃO ATUAL
+SALVAR CÓPIA EDITADA
+OUTRO VÍDEO: %.60s (%s)
+ESCOLHER OUTRO VÍDEO PARA JUNTAR
+OUTRO ÁUDIO: %.60s (%s)
+ESCOLHER OUTRO ÁUDIO
+Falta escolher o outro vídeo
+Falta escolher o outro áudio
+Preto
+Imagem congelada
+Não juntar
+No final
+No início
+No ponto de inserção
+O original
+Substituir por outro
+Misturar os dois
+Não foi possível ler este vídeo
+EDITOR DE VÍDEO
+Estender no início
+Estender no final
+Ponto de inserção
+Estender nesse ponto
+Preencher com
+Onde vai o outro vídeo
+Áudio do resultado
+Volume original
+Volume do outro áudio
+Estender até o áudio acabar
+SALVAR VÍDEO EDITADO
+Não foi possível ler essa imagem
+Escolha uma imagem (O para voltar)
+Escolha o outro áudio (O para voltar)
+Escolha o outro vídeo (O para voltar)
+A fila está cheia
+Salvando etiquetas e capa...
+CAPA E ETIQUETAS
+Título
+Artista
+Álbum
+ESCOLHER IMAGEM DA CAPA
+REMOVER CAPA
+SALVAR NO ARQUIVO
+%d arquivos apagados
+Arquivo apagado
+Não foi possível apagar
+Esse nome tem símbolos não permitidos
+Já existe um arquivo com esse nome
+Renomeado
+Não foi possível renomear
+%d em \"%s\"
+Já estava na lista
+Lista criada
+Nome da lista
+ADICIONAR À LISTA
++  Nova lista...
+INFORMAÇÕES
+Arquivo|%s
+Título|%s
+Artista|%s
+Álbum|%s
+Duração|%s
+Contêiner|%s
+Áudio|%s  ·  %d Hz  ·  %d canais  ·  %d bits
+Áudio|%s  ·  %d Hz  ·  %d canais
+Taxa de bits|%d kbps
+Tamanho|%.2f MB
+Lista apagada
+Essa lista já existe
+Vai parar em %d minutos
+Temporizador desligado
+Adicionado aos Favoritos
+Removido dos Favoritos
+Novo nome
+%d arquivos marcados. Não dá para desfazer.
+APAGAR?
+Fundo: %s
+TEMPORIZADOR
+15 minutos
+30 minutos
+45 minutos
+1 hora
+1 hora e meia
+Faixa de áudio %d de %d
+Ajustar à tela
+Cortar para preencher
+Esticar
+APAGAR LISTA?
+%d ARQUIVOS MARCADOS
+Adicionar à lista de reprodução
+Extrair áudio / converter
+Converter para outro formato de áudio
+Converter para outro formato de vídeo
+Marcar / desmarcar tudo
+Apagar
+Reproduzir
+Reproduzir vídeo como música
+Desligar a tela e continuar tocando
+Ver o vídeo
+Ouvir como música (sem vídeo)
+Ver só o fundo
+Mudar fundo: %s
+Tela: %s
+ajustar
+preencher
+esticar
+Mudar faixa de áudio
+Temporizador para dormir
+Favorito  (pôr / tirar)
+Extrair áudio / converter em música
+Converter para outro formato
+Editar vídeo: cortar, estender, juntar, outro áudio
+Cortar, estender e fades
+Capa e etiquetas
+Informações
+Subir na lista
+Descer na lista
+Tirar da lista
+Marcar tudo
+Renomear
+Esquerda / direita: 10 segundos
+Só música, sem vídeo
+Mudar fundo
+Ocultar controles
+Remover dos Favoritos
+Adicionar aos Favoritos
+Aleatório: sim
+Aleatório: não
+Anterior
+Pausa
+Próxima
+Repetir: não
+Repetir: tudo
+Repetir: esta
+Equalizador: %s
+Equalizador: não
+Mais opções
+ESCOLHA UMA IMAGEM
+ESCOLHA O ÁUDIO
+ESCOLHA O VÍDEO
+Memórias
+%d marcados
+%d itens
+Nada para reproduzir aqui
+Copie sua música para ux0:music e seus vídeos para ux0:video
+MEMÓRIA
+A lista está vazia
+ · acelerado por hardware
+ · por software
+Carregando...
+X Pausa    □ Mudar fundo    ←  → Faixa    O Voltar
+SEM SINAL
+Abra uma música ou um vídeo em EXPLORAR
+FAIXA %02d / %02d%s
+   VÍDEO COMO MÚSICA
+Artista desconhecido
+mono
+estéreo
+%d canais
+DESLIGA EM %d:%02d
+LISTAS DE REPRODUÇÃO
+%d músicas
+%d listas
+Lista vazia
+Em EXPLORAR, aperte triângulo em uma música e escolha Adicionar à lista
+Aleatório
+Nova lista
+Renomear lista
+Apagar lista
+FILA DE CONVERSÃO
+%.1f GB livres
+Sem tarefas
+Converta, corte ou ponha capa em algo com triângulo em EXPLORAR
+EM ESPERA
+%d%%   %.1fx   faltam %s
+PRONTO
+CANCELADO
+Cancelando...
+Tarefas concluídas removidas da fila
+(vazio)
+Pulso
+Cristal
+Ar
+Distopia
+Órbita
+Terminal
+Holograma
+Nebulosa
+O do tema
+Nenhum
+Todas as ações usam o tema base
+Mover
+Mudar valor
+Aceitar
+Voltar
+Mudar de aba
+Abrir menu
+Tarefa concluída
+Erro
+Início
+SONS DO SEU JEITO
+Tema base
+OUVIR O PRÓXIMO
+USAR O TEMA BASE EM TUDO
+Ajustei o brilho para ficar legível
+Digite 6 dígitos, por exemplo 00F0FF
+Código da cor
+Esse nome é de uma paleta incluída
+Já há 30 paletas salvas
+Paleta \"%s\" salva
+Nome da paleta
+Minha paleta
+Paleta apagada
+As paletas incluídas não podem ser apagadas
+Alterações descartadas
+APAGAR PALETA?
+Paleta original
+Principal
+Destaque
+Alerta
+Texto
+Fundo
+CORES DO SEU JEITO
+Cor a editar
+Matiz
+Saturação
+Brilho
+DIGITAR CÓDIGO
+SALVAR COM NOME
+APAGAR OU DESCARTAR
+VOLTAR À ORIGINAL
+Tudo
+Esta música
+Ajustar
+Preencher
+REPRODUÇÃO
+Fundo da música
+Após 15 segundos
+Após 30 segundos
+Após um minuto
+Deixar só o fundo
+Repetir
+Abrir vídeos como música
+Ajuste do vídeo
+TEMPORIZADOR PARA DORMIR
+APARÊNCIA E SOM
+Paleta de cores
+EDITAR CORES
+Suaves
+Normais
+Sons dos menus
+Tema de sons
+SONS POR AÇÃO
+EQUALIZADOR
+Ativar equalizador
+Predefinição
+SISTEMA
+Salvar conversões em
+Poupar bateria com a tela desligada
+Software livre GPL v3
+FIM
+INI
++%.1fs
+Lendo onda %d%%
+Cada mudança soa na hora
+Os mesmos ajustes para todos
+Original %s     Resultado %s
+Escolher
+Mudar
+Mudança grande
+Fechar
+X  Sim, apagar
+O  Cancelar
+Temporizador: música em pausa
+Pronto: %.150s
+Erro: %.150s
+Abrir
+Voltar
+Opções
+Marcar
+Abas
+Barra de tempo
+Reproduzir resultado
+Cancelar
+Limpar concluídas
+Este vídeo não tem áudio
+Não há áudio nem vídeo que possa ser decodificado
+Não foi possível abrir o arquivo
+Formato não reconhecido (%s)
+Arquivo danificado ou vazio
+Falta o codificador
+O codificador recusou os ajustes de áudio
+Capa salva como imagem junto ao áudio
+O arquivo não tem áudio
+O fim do corte está antes do início
+O corte fica fora da música
+Codec de áudio não suportado
+Não foi possível criar o arquivo de saída
+Não foi possível ler a imagem da capa
+O contêiner recusou esta combinação
+Não foi possível salvar a capa
+Erro ao gravar
+Áudio com formato incomum
+Erro ao codificar
+Erro ao gravar (memória cheia?)
+O corte escolhido não gerou áudio
+Erro ao fechar o áudio
+Erro ao fechar o arquivo
+Erro de gravação (memória cheia?)
+Erro ao codificar o áudio
+O arquivo não tem vídeo
+Codec de vídeo não suportado
+Formato de imagem não suportado
+O corte escolhido não gerou nenhuma imagem
+Não foi possível ler o outro vídeo
+Falta o codificador de vídeo
+O codificador recusou os ajustes de vídeo
+Memória insuficiente
+Não foi possível ler o outro áudio
+Erro ao fechar o vídeo
+Não foi possível ler a imagem
+Este formato não aceita etiquetas
+Não foi possível gravar na pasta
+O contêiner não aceitou as alterações
+Leitura interrompida
+Erro ao fechar
+O arquivo está em uso; pare a reprodução
+Não foi possível substituir o original
+WAV 32 bits flutuante
+MP4  MPEG-4 + AAC (rápido)
+GIF animado (sem áudio)
+Idioma
+ESCOLHA SEU IDIOMA
+Você pode mudar depois em AJUSTES
+%.200s. Não dá para desfazer.

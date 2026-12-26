@@ -1,0 +1,415 @@
+Datar
+Bass+
+Elektronik
+Vokal
+Treble+
+Headphone
+Kustom
+Senja 2049
+Pink neon
+Fosfor
+Amber
+Ungu
+Es
+Siaga merah
+Monokrom
+Kustom (belum disimpan)
+Putar sesuatu dulu
+Favorit
+Daftar tidak dapat disimpan
+JELAJAHI
+DIPUTAR
+DAFTAR
+TUGAS
+SETELAN
+Asli
+Stereo
+960x544 (asli PS Vita)
+Asli (maks. 30)
+Otomatis
+Rendah  500 kbps
+Sedang  1000 kbps
+Tinggi  2000 kbps
+Sangat tinggi  3500 kbps
+Folder convertidos
+Di samping file asli
+Tidak
+Ya
+Gelombang neon
+Spektrum
+Osiloskop
+Horizon
+Cincin
+Mati
+Antrean penuh (64)
+%d file masuk antrean
+Ditambahkan ke antrean tugas
+Mencoba potongan (tanpa efek)
+Awal diatur ke posisi saat ini
+Coba potongannya dulu
+Akhir diatur ke posisi saat ini
+KONVERSI %d FILE KE AUDIO
+KONVERSI KE AUDIO
+Format
+Kualitas (lossy)
+Frekuensi
+Kanal
+Volume
+Simpan di
+KONVERSI
+KONVERSI BEBERAPA VIDEO
+KONVERSI VIDEO
+Resolusi maksimum
+Frame per detik
+Kualitas gambar
+Kualitas audio
+Potong dari
+Potong sampai
+Durasi tidak dapat dibaca
+EDITOR AUDIO
+Awal potongan
+Akhir potongan
+Hening di awal
+Hening di akhir
+Sisipkan hening di
+Durasi sisipan
+Fade masuk
+Fade keluar
+Format keluaran
+COBA POTONGAN
+AWAL = POSISI SAAT INI
+AKHIR = POSISI SAAT INI
+SIMPAN SALINAN HASIL EDIT
+VIDEO LAIN: %.60s (%s)
+PILIH VIDEO LAIN UNTUK DIGABUNG
+AUDIO LAIN: %.60s (%s)
+PILIH AUDIO LAIN
+Pilih dulu video lainnya
+Pilih dulu audio lainnya
+Hitam
+Gambar beku
+Jangan gabung
+Di akhir
+Di awal
+Di titik sisipan
+Yang asli
+Ganti dengan yang lain
+Campur keduanya
+Video ini tidak dapat dibaca
+EDITOR VIDEO
+Perpanjang di awal
+Perpanjang di akhir
+Titik sisipan
+Perpanjang di titik itu
+Isi dengan
+Letak video lainnya
+Audio hasil
+Volume asli
+Volume audio lain
+Perpanjang sampai audio habis
+SIMPAN VIDEO HASIL EDIT
+Gambar itu tidak dapat dibaca
+Pilih gambar (O untuk kembali)
+Pilih audio lain (O untuk kembali)
+Pilih video lain (O untuk kembali)
+Antrean penuh
+Menyimpan tag dan sampul...
+SAMPUL DAN TAG
+Judul
+Artis
+Album
+PILIH GAMBAR SAMPUL
+HAPUS SAMPUL
+SIMPAN KE FILE
+%d file dihapus
+File dihapus
+Tidak dapat menghapus
+Nama itu berisi simbol yang tidak diizinkan
+Sudah ada file dengan nama itu
+Nama diganti
+Tidak dapat mengganti nama
+%d di \"%s\"
+Sudah ada di daftar
+Daftar dibuat
+Nama daftar
+TAMBAHKAN KE DAFTAR
++  Daftar baru...
+INFORMASI
+File|%s
+Judul|%s
+Artis|%s
+Album|%s
+Durasi|%s
+Kontainer|%s
+Audio|%s  ·  %d Hz  ·  %d kanal  ·  %d bit
+Audio|%s  ·  %d Hz  ·  %d kanal
+Laju bit|%d kbps
+Ukuran|%.2f MB
+Daftar dihapus
+Daftar itu sudah ada
+Akan berhenti dalam %d menit
+Timer mati
+Ditambahkan ke Favorit
+Dihapus dari Favorit
+Nama baru
+%d file dipilih. Tidak dapat dibatalkan.
+HAPUS?
+Latar: %s
+TIMER
+15 menit
+30 menit
+45 menit
+1 jam
+1,5 jam
+Trek audio %d dari %d
+Paskan ke layar
+Pangkas agar penuh
+Regangkan
+HAPUS DAFTAR?
+%d FILE DIPILIH
+Tambahkan ke daftar putar
+Ekstrak audio / konversi
+Konversi ke format audio lain
+Konversi ke format video lain
+Pilih / batalkan semua
+Hapus
+Putar
+Putar video sebagai musik
+Matikan layar dan tetap memutar
+Tonton video
+Dengarkan sebagai musik (tanpa video)
+Tampilkan latar saja
+Ganti latar: %s
+Layar: %s
+paskan
+penuhi
+regangkan
+Ganti trek audio
+Timer tidur
+Favorit  (tambah / hapus)
+Ekstrak audio / jadikan musik
+Konversi ke format lain
+Edit video: potong, perpanjang, gabung, audio lain
+Potong, perpanjang, dan fade
+Sampul dan tag
+Informasi
+Naik di daftar
+Turun di daftar
+Hapus dari daftar
+Pilih semua
+Ganti nama
+Kiri / kanan: 10 detik
+Musik saja, tanpa video
+Ganti latar
+Sembunyikan kontrol
+Hapus dari Favorit
+Tambahkan ke Favorit
+Acak: ya
+Acak: tidak
+Sebelumnya
+Jeda
+Berikutnya
+Ulangi: tidak
+Ulangi: semua
+Ulangi: yang ini
+Ekualiser: %s
+Ekualiser: tidak
+Opsi lainnya
+PILIH GAMBAR
+PILIH AUDIO
+PILIH VIDEO
+Memori
+%d dipilih
+%d item
+Tidak ada yang bisa diputar di sini
+Salin musik ke ux0:music dan video ke ux0:video
+MEMORI
+Daftar kosong
+ · akselerasi perangkat keras
+ · perangkat lunak
+Memuat...
+X Jeda    □ Ganti latar    ←  → Trek    O Kembali
+TIDAK ADA SINYAL
+Buka lagu atau video dari JELAJAHI
+TREK %02d / %02d%s
+   VIDEO SEBAGAI MUSIK
+Artis tidak dikenal
+mono
+stereo
+%d kanal
+MATI DALAM %d:%02d
+DAFTAR PUTAR
+%d lagu
+%d daftar
+Daftar kosong
+Di JELAJAHI, tekan segitiga pada lagu lalu pilih Tambahkan ke daftar
+Acak
+Daftar baru
+Ganti nama daftar
+Hapus daftar
+ANTREAN KONVERSI
+%.1f GB kosong
+Tidak ada tugas
+Konversi, potong, atau beri sampul dengan segitiga di JELAJAHI
+MENUNGGU
+%d%%   %.1fx   sisa %s
+SELESAI
+DIBATALKAN
+Membatalkan...
+Tugas selesai dihapus dari antrean
+(kosong)
+Pulsa
+Kristal
+Udara
+Distopia
+Orbit
+Terminal
+Hologram
+Nebula
+Ikuti tema
+Tidak ada
+Semua aksi memakai tema dasar
+Bergerak
+Ubah nilai
+Terima
+Kembali
+Ganti tab
+Buka menu
+Tugas selesai
+Galat
+Mulai
+SUARA SESUKAMU
+Tema dasar
+DENGARKAN BERIKUTNYA
+PAKAI TEMA DASAR UNTUK SEMUA
+Kecerahan disesuaikan agar terbaca
+Ketik 6 digit, misalnya 00F0FF
+Kode warna
+Nama itu milik palet bawaan
+Sudah ada 30 palet tersimpan
+Palet \"%s\" disimpan
+Nama palet
+Palet saya
+Palet dihapus
+Palet bawaan tidak dapat dihapus
+Perubahan dibuang
+HAPUS PALET?
+Palet asli
+Utama
+Aksen
+Peringatan
+Teks
+Latar
+WARNA SESUKAMU
+Warna yang diedit
+Rona
+Saturasi
+Kecerahan
+KETIK KODE
+SIMPAN DENGAN NAMA
+HAPUS ATAU BUANG
+KEMBALI KE ASLI
+Semua
+Lagu ini
+Paskan
+Penuhi
+PEMUTARAN
+Latar musik
+Setelah 15 detik
+Setelah 30 detik
+Setelah satu menit
+Sisakan latar saja
+Ulangi
+Buka video sebagai musik
+Ukuran video
+TIMER TIDUR
+TAMPILAN DAN SUARA
+Palet warna
+EDIT WARNA
+Lembut
+Normal
+Suara menu
+Tema suara
+SUARA PER AKSI
+EKUALISER
+Aktifkan ekualiser
+Prasetel
+SISTEM
+Simpan hasil konversi di
+Hemat baterai saat layar mati
+Perangkat lunak bebas GPL v3
+AKH
+AWL
++%.1fs
+Membaca gelombang %d%%
+Setiap perubahan langsung terdengar
+Setelan yang sama untuk semua
+Asli %s     Hasil %s
+Pilih
+Ubah
+Langkah besar
+Tutup
+X  Ya, hapus
+O  Batal
+Timer: musik dijeda
+Selesai: %.150s
+Galat: %.150s
+Buka
+Kembali
+Opsi
+Tandai
+Tab
+Bilah waktu
+Putar hasil
+Batal
+Bersihkan yang selesai
+Video ini tidak punya audio
+Tidak ada audio atau video yang bisa didekode
+File tidak dapat dibuka
+Format tidak dikenal (%s)
+File rusak atau kosong
+Encoder tidak ada
+Encoder menolak setelan audio
+Sampul disimpan sebagai gambar di samping audio
+File ini tidak punya audio
+Akhir potongan sebelum awalnya
+Potongan berada di luar lagu
+Codec audio tidak didukung
+File keluaran tidak dapat dibuat
+Gambar sampul tidak dapat dibaca
+Kontainer menolak kombinasi ini
+Sampul tidak dapat disimpan
+Gagal menulis
+Format audio tidak biasa
+Gagal mengodekan
+Gagal menulis (memori penuh?)
+Potongan tidak menghasilkan audio
+Gagal menutup audio
+Gagal menutup file
+Gagal menulis (memori penuh?)
+Gagal mengodekan audio
+File ini tidak punya video
+Codec video tidak didukung
+Format gambar tidak didukung
+Potongan tidak menghasilkan gambar
+Video lain tidak dapat dibaca
+Encoder video tidak ada
+Encoder menolak setelan video
+Memori tidak cukup
+Audio lain tidak dapat dibaca
+Gagal menutup video
+Gambar tidak dapat dibaca
+Format ini tidak mendukung tag
+Tidak dapat menulis ke folder
+Kontainer tidak menerima perubahan
+Pembacaan terputus
+Gagal menutup
+File sedang dipakai; hentikan pemutaran
+File asli tidak dapat diganti
+WAV 32 bit float
+MP4  MPEG-4 + AAC (cepat)
+GIF animasi (tanpa audio)
+Bahasa
+PILIH BAHASAMU
+Kamu bisa mengubahnya nanti di SETELAN
+%.200s. Tidak dapat dibatalkan.

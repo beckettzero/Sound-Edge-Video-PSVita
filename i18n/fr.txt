@@ -1,0 +1,415 @@
+Plat
+Basses+
+Électronique
+Voix
+Aigus+
+Casque
+Personnalisé
+Crépuscule 2049
+Rose néon
+Phosphore
+Ambre
+Violet
+Glace
+Alerte rouge
+Monochrome
+Personnalisée (non enregistrée)
+Lancez d'abord une lecture
+Favoris
+Impossible d'enregistrer la liste
+EXPLORER
+LECTURE
+LISTES
+TÂCHES
+RÉGLAGES
+Original
+Stéréo
+960x544 (native PS Vita)
+Original (max. 30)
+Automatique
+Basse  500 kbps
+Moyenne  1000 kbps
+Haute  2000 kbps
+Très haute  3500 kbps
+Dossier convertis
+À côté de l'original
+Non
+Oui
+Ondes néon
+Spectre
+Oscilloscope
+Horizon
+Anneau
+Désactivé
+La file est pleine (64)
+%d fichiers dans la file
+Ajouté à la file des tâches
+Essai de la coupe (sans effets)
+Début placé à la position actuelle
+Essayez d'abord la coupe
+Fin placée à la position actuelle
+CONVERTIR %d FICHIERS EN AUDIO
+CONVERTIR EN AUDIO
+Format
+Qualité (avec perte)
+Fréquence
+Canaux
+Volume
+Enregistrer dans
+CONVERTIR
+CONVERTIR LES VIDÉOS
+CONVERTIR LA VIDÉO
+Résolution maximale
+Images par seconde
+Qualité d'image
+Qualité audio
+Couper depuis
+Couper jusqu'à
+Impossible de lire la durée
+ÉDITEUR AUDIO
+Début de la coupe
+Fin de la coupe
+Silence au début
+Silence à la fin
+Insérer un silence à
+Durée insérée
+Fondu d'entrée
+Fondu de sortie
+Format de sortie
+ESSAYER LA COUPE
+DÉBUT = POSITION ACTUELLE
+FIN = POSITION ACTUELLE
+ENREGISTRER LA COPIE MODIFIÉE
+AUTRE VIDÉO : %.60s (%s)
+CHOISIR UNE AUTRE VIDÉO À JOINDRE
+AUTRE AUDIO : %.60s (%s)
+CHOISIR UN AUTRE AUDIO
+Choisissez d'abord l'autre vidéo
+Choisissez d'abord l'autre audio
+Noir
+Image figée
+Ne pas joindre
+À la fin
+Au début
+Au point d'insertion
+L'original
+Remplacer par un autre
+Mixer les deux
+Impossible de lire cette vidéo
+ÉDITEUR VIDÉO
+Allonger au début
+Allonger à la fin
+Point d'insertion
+Allonger à ce point
+Remplir avec
+Où placer l'autre vidéo
+Audio du résultat
+Volume original
+Volume de l'autre audio
+Allonger jusqu'à la fin de l'audio
+ENREGISTRER LA VIDÉO MODIFIÉE
+Impossible de lire cette image
+Choisissez une image (O pour revenir)
+Choisissez l'autre audio (O pour revenir)
+Choisissez l'autre vidéo (O pour revenir)
+La file est pleine
+Enregistrement des tags et de la pochette...
+POCHETTE ET TAGS
+Titre
+Artiste
+Album
+CHOISIR L'IMAGE DE POCHETTE
+RETIRER LA POCHETTE
+ENREGISTRER DANS LE FICHIER
+%d fichiers supprimés
+Fichier supprimé
+Impossible de supprimer
+Ce nom contient des symboles interdits
+Un fichier porte déjà ce nom
+Renommé
+Impossible de renommer
+%d dans \"%s\"
+Déjà dans la liste
+Liste créée
+Nom de la liste
+AJOUTER À UNE LISTE
++  Nouvelle liste...
+INFORMATIONS
+Fichier|%s
+Titre|%s
+Artiste|%s
+Album|%s
+Durée|%s
+Conteneur|%s
+Audio|%s  ·  %d Hz  ·  %d canaux  ·  %d bits
+Audio|%s  ·  %d Hz  ·  %d canaux
+Débit|%d kbps
+Taille|%.2f Mo
+Liste supprimée
+Cette liste existe déjà
+Arrêt dans %d minutes
+Minuterie désactivée
+Ajouté aux Favoris
+Retiré des Favoris
+Nouveau nom
+%d fichiers cochés. Action irréversible.
+SUPPRIMER ?
+Fond : %s
+MINUTERIE
+15 minutes
+30 minutes
+45 minutes
+1 heure
+1 heure et demie
+Piste audio %d sur %d
+Adapter à l'écran
+Rogner pour remplir
+Étirer
+SUPPRIMER LA LISTE ?
+%d FICHIERS COCHÉS
+Ajouter à une liste de lecture
+Extraire l'audio / convertir
+Convertir en un autre format audio
+Convertir en un autre format vidéo
+Tout cocher / décocher
+Supprimer
+Lire
+Lire la vidéo comme musique
+Éteindre l'écran et continuer la lecture
+Voir la vidéo
+Écouter comme musique (sans vidéo)
+Voir seulement le fond
+Changer le fond : %s
+Écran : %s
+adapter
+remplir
+étirer
+Changer de piste audio
+Minuterie de veille
+Favori  (ajouter / retirer)
+Extraire l'audio / convertir en musique
+Convertir en un autre format
+Éditer la vidéo : couper, allonger, joindre, autre audio
+Couper, allonger et fondus
+Pochette et tags
+Informations
+Monter dans la liste
+Descendre dans la liste
+Retirer de la liste
+Tout cocher
+Renommer
+Gauche / droite : 10 secondes
+Musique seule, sans vidéo
+Changer le fond
+Masquer les commandes
+Retirer des Favoris
+Ajouter aux Favoris
+Aléatoire : oui
+Aléatoire : non
+Précédent
+Pause
+Suivant
+Répéter : non
+Répéter : tout
+Répéter : ce titre
+Égaliseur : %s
+Égaliseur : non
+Plus d'options
+CHOISISSEZ UNE IMAGE
+CHOISISSEZ L'AUDIO
+CHOISISSEZ LA VIDÉO
+Mémoires
+%d cochés
+%d éléments
+Rien à lire ici
+Copiez votre musique dans ux0:music et vos vidéos dans ux0:video
+MÉMOIRE
+La liste est vide
+ · accélération matérielle
+ · logiciel
+Chargement...
+X Pause    □ Changer le fond    ←  → Piste    O Retour
+AUCUN SIGNAL
+Ouvrez une chanson ou une vidéo depuis EXPLORER
+PISTE %02d / %02d%s
+   VIDÉO COMME MUSIQUE
+Artiste inconnu
+mono
+stéréo
+%d canaux
+ARRÊT DANS %d:%02d
+LISTES DE LECTURE
+%d chansons
+%d listes
+Liste vide
+Dans EXPLORER, appuyez sur triangle sur une chanson et choisissez Ajouter
+Aléatoire
+Nouvelle liste
+Renommer la liste
+Supprimer la liste
+FILE DE CONVERSION
+%.1f Go libres
+Aucune tâche
+Convertissez, coupez ou ajoutez une pochette avec triangle dans EXPLORER
+EN ATTENTE
+%d%%   %.1fx   reste %s
+TERMINÉ
+ANNULÉ
+Annulation...
+Tâches terminées retirées de la file
+(vide)
+Pulsation
+Cristal
+Air
+Dystopie
+Orbite
+Terminal
+Hologramme
+Nébuleuse
+Celui du thème
+Aucun
+Toutes les actions utilisent le thème de base
+Se déplacer
+Changer une valeur
+Valider
+Retour
+Changer d'onglet
+Ouvrir un menu
+Tâche terminée
+Erreur
+Démarrage
+SONS À VOTRE GOÛT
+Thème de base
+ÉCOUTER LE SUIVANT
+THÈME DE BASE PARTOUT
+Luminosité ajustée pour rester lisible
+Tapez 6 caractères, par exemple 00F0FF
+Code couleur
+Ce nom est celui d'une palette incluse
+Il y a déjà 30 palettes enregistrées
+Palette \"%s\" enregistrée
+Nom de la palette
+Ma palette
+Palette supprimée
+Les palettes incluses ne se suppriment pas
+Modifications annulées
+SUPPRIMER LA PALETTE ?
+Palette d'origine
+Principale
+Accent
+Alerte
+Texte
+Fond
+COULEURS À VOTRE GOÛT
+Couleur à modifier
+Teinte
+Saturation
+Luminosité
+SAISIR UN CODE
+ENREGISTRER SOUS UN NOM
+SUPPRIMER OU ANNULER
+REVENIR À L'ORIGINALE
+Tout
+Ce titre
+Adapter
+Remplir
+LECTURE
+Fond musical
+Après 15 secondes
+Après 30 secondes
+Après une minute
+Laisser seulement le fond
+Répéter
+Ouvrir les vidéos comme musique
+Cadrage de la vidéo
+MINUTERIE DE VEILLE
+APPARENCE ET SON
+Palette de couleurs
+MODIFIER LES COULEURS
+Doux
+Normaux
+Sons des menus
+Thème sonore
+SONS PAR ACTION
+ÉGALISEUR
+Activer l'égaliseur
+Préréglage
+SYSTÈME
+Enregistrer les conversions
+Économiser la batterie écran éteint
+Logiciel libre GPL v3
+FIN
+DÉB
++%.1fs
+Lecture de l'onde %d%%
+Chaque changement s'entend aussitôt
+Mêmes réglages pour tous
+Original %s     Résultat %s
+Choisir
+Changer
+Grand pas
+Fermer
+X  Oui, supprimer
+O  Annuler
+Minuterie : musique en pause
+Terminé : %.150s
+Erreur : %.150s
+Ouvrir
+Retour
+Options
+Cocher
+Onglets
+Barre de temps
+Lire le résultat
+Annuler
+Effacer les terminées
+Cette vidéo n'a pas d'audio
+Aucun audio ni vidéo décodable
+Impossible d'ouvrir le fichier
+Format non reconnu (%s)
+Fichier endommagé ou vide
+Encodeur manquant
+L'encodeur a refusé les réglages audio
+Pochette enregistrée comme image à côté de l'audio
+Le fichier n'a pas d'audio
+La fin de la coupe précède le début
+La coupe est hors de la chanson
+Codec audio non pris en charge
+Impossible de créer le fichier de sortie
+Impossible de lire l'image de pochette
+Le conteneur a refusé cette combinaison
+Impossible d'enregistrer la pochette
+Erreur d'écriture
+Format audio inhabituel
+Erreur d'encodage
+Erreur d'écriture (mémoire pleine ?)
+La coupe choisie n'a produit aucun son
+Erreur à la fermeture de l'audio
+Erreur à la fermeture du fichier
+Erreur d'écriture (mémoire pleine ?)
+Erreur d'encodage de l'audio
+Le fichier n'a pas de vidéo
+Codec vidéo non pris en charge
+Format d'image non pris en charge
+La coupe choisie n'a produit aucune image
+Impossible de lire l'autre vidéo
+Encodeur vidéo manquant
+L'encodeur a refusé les réglages vidéo
+Mémoire insuffisante
+Impossible de lire l'autre audio
+Erreur à la fermeture de la vidéo
+Impossible de lire l'image
+Ce format n'accepte pas les tags
+Impossible d'écrire dans le dossier
+Le conteneur n'a pas accepté les modifications
+Lecture interrompue
+Erreur à la fermeture
+Le fichier est utilisé ; arrêtez la lecture
+Impossible de remplacer l'original
+WAV 32 bits flottant
+MP4  MPEG-4 + AAC (rapide)
+GIF animé (sans audio)
+Langue
+CHOISISSEZ VOTRE LANGUE
+Vous pourrez la changer dans RÉGLAGES
+%.200s. Action irréversible.

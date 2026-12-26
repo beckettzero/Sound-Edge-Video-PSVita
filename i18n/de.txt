@@ -1,0 +1,415 @@
+Neutral
+Bass+
+Elektronisch
+Stimme
+Höhen+
+Kopfhörer
+Eigene
+Abendrot 2049
+Neonrosa
+Phosphor
+Bernstein
+Violett
+Eis
+Roter Alarm
+Monochrom
+Eigene (nicht gespeichert)
+Spiele zuerst etwas ab
+Favoriten
+Liste konnte nicht gespeichert werden
+DATEIEN
+WIEDERGABE
+LISTEN
+AUFGABEN
+OPTIONEN
+Original
+Stereo
+960x544 (PS Vita nativ)
+Original (max. 30)
+Automatisch
+Niedrig  500 kbps
+Mittel  1000 kbps
+Hoch  2000 kbps
+Sehr hoch  3500 kbps
+Ordner „convertidos“
+Neben dem Original
+Nein
+Ja
+Neonwellen
+Spektrum
+Oszilloskop
+Horizont
+Ring
+Aus
+Die Warteschlange ist voll (64)
+%d Dateien in der Warteschlange
+Zur Aufgabenliste hinzugefügt
+Schnitt wird abgespielt (ohne Effekte)
+Anfang auf aktuelle Position gesetzt
+Spiele zuerst den Schnitt ab
+Ende auf aktuelle Position gesetzt
+%d DATEIEN IN AUDIO UMWANDELN
+IN AUDIO UMWANDELN
+Format
+Qualität (verlustbehaftet)
+Abtastrate
+Kanäle
+Lautstärke
+Speichern in
+UMWANDELN
+VIDEOS UMWANDELN
+VIDEO UMWANDELN
+Maximale Auflösung
+Bilder pro Sekunde
+Bildqualität
+Audioqualität
+Schneiden ab
+Schneiden bis
+Dauer konnte nicht gelesen werden
+AUDIO-EDITOR
+Schnittanfang
+Schnittende
+Stille am Anfang
+Stille am Ende
+Stille einfügen bei
+Eingefügte Dauer
+Einblenden
+Ausblenden
+Ausgabeformat
+SCHNITT ANHÖREN
+ANFANG = AKTUELLE POSITION
+ENDE = AKTUELLE POSITION
+BEARBEITETE KOPIE SPEICHERN
+ANDERES VIDEO: %.60s (%s)
+ANDERES VIDEO ZUM ANFÜGEN WÄHLEN
+ANDERES AUDIO: %.60s (%s)
+ANDERES AUDIO WÄHLEN
+Wähle zuerst das andere Video
+Wähle zuerst das andere Audio
+Schwarz
+Standbild
+Nicht anfügen
+Am Ende
+Am Anfang
+Am Einfügepunkt
+Das Original
+Durch anderes ersetzen
+Beide mischen
+Dieses Video ist nicht lesbar
+VIDEO-EDITOR
+Am Anfang verlängern
+Am Ende verlängern
+Einfügepunkt
+Dort verlängern
+Füllen mit
+Position des anderen Videos
+Audio des Ergebnisses
+Lautstärke Original
+Lautstärke anderes Audio
+Bis zum Audioende verlängern
+BEARBEITETES VIDEO SPEICHERN
+Dieses Bild ist nicht lesbar
+Wähle ein Bild (O für zurück)
+Wähle das andere Audio (O für zurück)
+Wähle das andere Video (O für zurück)
+Die Warteschlange ist voll
+Tags und Cover werden gespeichert...
+COVER UND TAGS
+Titel
+Künstler
+Album
+COVERBILD WÄHLEN
+COVER ENTFERNEN
+IN DATEI SPEICHERN
+%d Dateien gelöscht
+Datei gelöscht
+Löschen nicht möglich
+Der Name enthält unerlaubte Zeichen
+Eine Datei mit diesem Namen existiert schon
+Umbenannt
+Umbenennen nicht möglich
+%d in \"%s\"
+Schon in der Liste
+Liste erstellt
+Name der Liste
+ZU LISTE HINZUFÜGEN
++  Neue Liste...
+INFORMATIONEN
+Datei|%s
+Titel|%s
+Künstler|%s
+Album|%s
+Dauer|%s
+Container|%s
+Audio|%s  ·  %d Hz  ·  %d Kanäle  ·  %d Bit
+Audio|%s  ·  %d Hz  ·  %d Kanäle
+Bitrate|%d kbps
+Größe|%.2f MB
+Liste gelöscht
+Diese Liste gibt es schon
+Stoppt in %d Minuten
+Timer aus
+Zu Favoriten hinzugefügt
+Aus Favoriten entfernt
+Neuer Name
+%d Dateien markiert. Nicht rückgängig zu machen.
+LÖSCHEN?
+Hintergrund: %s
+TIMER
+15 Minuten
+30 Minuten
+45 Minuten
+1 Stunde
+1,5 Stunden
+Tonspur %d von %d
+An Bildschirm anpassen
+Zuschneiden zum Füllen
+Strecken
+LISTE LÖSCHEN?
+%d DATEIEN MARKIERT
+Zur Wiedergabeliste hinzufügen
+Audio extrahieren / umwandeln
+In anderes Audioformat umwandeln
+In anderes Videoformat umwandeln
+Alle markieren / aufheben
+Löschen
+Abspielen
+Video als Musik abspielen
+Bildschirm aus, Musik läuft weiter
+Video ansehen
+Als Musik hören (ohne Video)
+Nur Hintergrund zeigen
+Hintergrund ändern: %s
+Bild: %s
+anpassen
+füllen
+strecken
+Tonspur wechseln
+Einschlaftimer
+Favorit  (setzen / entfernen)
+Audio extrahieren / in Musik umwandeln
+In anderes Format umwandeln
+Video bearbeiten: schneiden, verlängern, anfügen
+Schneiden, verlängern, blenden
+Cover und Tags
+Informationen
+In der Liste nach oben
+In der Liste nach unten
+Aus der Liste entfernen
+Alle markieren
+Umbenennen
+Links / rechts: 10 Sekunden
+Nur Musik, kein Video
+Hintergrund ändern
+Bedienelemente ausblenden
+Aus Favoriten entfernen
+Zu Favoriten hinzufügen
+Zufall: an
+Zufall: aus
+Zurück
+Pause
+Weiter
+Wiederholen: aus
+Wiederholen: alle
+Wiederholen: dieses
+Equalizer: %s
+Equalizer: aus
+Mehr Optionen
+BILD WÄHLEN
+AUDIO WÄHLEN
+VIDEO WÄHLEN
+Speicher
+%d markiert
+%d Elemente
+Hier gibt es nichts abzuspielen
+Kopiere Musik nach ux0:music und Videos nach ux0:video
+SPEICHER
+Die Liste ist leer
+ · Hardwarebeschleunigt
+ · Software
+Lädt...
+X Pause    □ Hintergrund    ←  → Titel    O Zurück
+KEIN SIGNAL
+Öffne ein Lied oder Video unter DATEIEN
+TITEL %02d / %02d%s
+   VIDEO ALS MUSIK
+Unbekannter Künstler
+mono
+stereo
+%d Kanäle
+STOPPT IN %d:%02d
+WIEDERGABELISTEN
+%d Lieder
+%d Listen
+Leere Liste
+Drücke unter DATEIEN Dreieck auf einem Lied und füge es zur Liste hinzu
+Zufall
+Neue Liste
+Liste umbenennen
+Liste löschen
+UMWANDLUNGEN
+%.1f GB frei
+Keine Aufgaben
+Umwandeln, schneiden oder Cover setzen: Dreieck unter DATEIEN
+WARTET
+%d%%   %.1fx   noch %s
+FERTIG
+ABGEBROCHEN
+Wird abgebrochen...
+Fertige Aufgaben entfernt
+(leer)
+Puls
+Kristall
+Luft
+Dystopie
+Orbit
+Terminal
+Hologramm
+Nebel
+Wie im Thema
+Keiner
+Alle Aktionen nutzen das Grundthema
+Bewegen
+Wert ändern
+Bestätigen
+Zurück
+Tab wechseln
+Menü öffnen
+Aufgabe fertig
+Fehler
+Start
+EIGENE KLÄNGE
+Grundthema
+NÄCHSTEN ANHÖREN
+GRUNDTHEMA FÜR ALLES
+Helligkeit angepasst, damit es lesbar bleibt
+Gib 6 Zeichen ein, zum Beispiel 00F0FF
+Farbcode
+Dieser Name gehört zu einer festen Palette
+Es sind schon 30 Paletten gespeichert
+Palette \"%s\" gespeichert
+Name der Palette
+Meine Palette
+Palette gelöscht
+Feste Paletten sind nicht löschbar
+Änderungen verworfen
+PALETTE LÖSCHEN?
+Originalpalette
+Hauptfarbe
+Akzent
+Warnung
+Text
+Hintergrund
+EIGENE FARBEN
+Farbe zum Bearbeiten
+Farbton
+Sättigung
+Helligkeit
+CODE EINGEBEN
+MIT NAMEN SPEICHERN
+LÖSCHEN ODER VERWERFEN
+ZURÜCK ZUM ORIGINAL
+Alle
+Dieses Lied
+Anpassen
+Füllen
+WIEDERGABE
+Musikhintergrund
+Nach 15 Sekunden
+Nach 30 Sekunden
+Nach einer Minute
+Nur Hintergrund lassen
+Wiederholen
+Videos als Musik öffnen
+Videoanpassung
+EINSCHLAFTIMER
+AUSSEHEN UND KLANG
+Farbpalette
+FARBEN BEARBEITEN
+Leise
+Normal
+Menüklänge
+Klangthema
+KLÄNGE JE AKTION
+EQUALIZER
+Equalizer aktivieren
+Voreinstellung
+SYSTEM
+Umwandlungen speichern in
+Akku sparen bei Bildschirm aus
+Freie Software GPL v3
+ENDE
+ANF
++%.1fs
+Wellenform wird gelesen %d%%
+Jede Änderung ist sofort hörbar
+Gleiche Einstellungen für alle
+Original %s     Ergebnis %s
+Wählen
+Ändern
+Großer Schritt
+Schließen
+X  Ja, löschen
+O  Abbrechen
+Timer: Musik pausiert
+Fertig: %.150s
+Fehler: %.150s
+Öffnen
+Zurück
+Optionen
+Markieren
+Tabs
+Zeitleiste
+Ergebnis abspielen
+Abbrechen
+Fertige entfernen
+Dieses Video hat keinen Ton
+Kein Audio oder Video, das dekodiert werden kann
+Datei konnte nicht geöffnet werden
+Unbekanntes Format (%s)
+Datei beschädigt oder leer
+Encoder fehlt
+Der Encoder hat die Audioeinstellungen abgelehnt
+Cover als Bild neben der Audiodatei gespeichert
+Die Datei hat keinen Ton
+Das Schnittende liegt vor dem Anfang
+Der Schnitt liegt außerhalb des Lieds
+Audiocodec nicht unterstützt
+Ausgabedatei konnte nicht erstellt werden
+Coverbild konnte nicht gelesen werden
+Der Container hat diese Kombination abgelehnt
+Cover konnte nicht gespeichert werden
+Schreibfehler
+Ungewöhnliches Audioformat
+Fehler beim Kodieren
+Schreibfehler (Speicher voll?)
+Der Schnitt ergab keinen Ton
+Fehler beim Schließen des Audios
+Fehler beim Schließen der Datei
+Schreibfehler (Speicher voll?)
+Fehler beim Kodieren des Audios
+Die Datei hat kein Video
+Videocodec nicht unterstützt
+Bildformat nicht unterstützt
+Der Schnitt ergab kein Bild
+Das andere Video ist nicht lesbar
+Videoencoder fehlt
+Der Encoder hat die Videoeinstellungen abgelehnt
+Nicht genug Arbeitsspeicher
+Das andere Audio ist nicht lesbar
+Fehler beim Schließen des Videos
+Bild konnte nicht gelesen werden
+Dieses Format unterstützt keine Tags
+In den Ordner kann nicht geschrieben werden
+Der Container hat die Änderungen nicht angenommen
+Lesen unterbrochen
+Fehler beim Schließen
+Die Datei wird benutzt; stoppe die Wiedergabe
+Das Original konnte nicht ersetzt werden
+WAV 32 Bit Gleitkomma
+MP4  MPEG-4 + AAC (schnell)
+Animiertes GIF (ohne Ton)
+Sprache
+WÄHLE DEINE SPRACHE
+Du kannst sie später unter OPTIONEN ändern
+%.200s. Nicht rückgängig zu machen.

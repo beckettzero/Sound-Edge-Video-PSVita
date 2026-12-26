@@ -1,0 +1,43 @@
+<div align="center">
+
+# [][SOUND EDGE VIDEO][]
+
+**BY [][BECKETT][][ELL][]**
+
+Music and video player, converter and editor for PS Vita.
+
+[Español](README.md) · **English**
+
+![Cover](docs/portada.png)
+
+</div>
+
+![Choose your language](docs/idiomas.png)
+
+## What it does
+
+- **Plays** MP3, FLAC, OGG, Opus, AAC, WMA, APE, WavPack, modules (MOD, XM, IT, S3M), console music (NSF, SPC, VGM, GBS) and many more.
+- **Video:** MP4, MKV, AVI, WEBM, MOV and others, with subtitles. H.264 uses the console decoder and falls back to software.
+- **Video as music:** drops the picture and keeps the audio.
+- **Converts** to 23 audio and 12 video options, never above 960x544.
+- **Edits audio:** trim on the waveform, insert silence, fades and volume.
+- **Edits video:** cut, extend with black or a frozen picture, join another video, replace or mix the audio.
+- **Covers and tags**, M3U8 playlists, favorites, 10-band equalizer and sleep timer.
+- **Five backgrounds** that react to the music, eight sound themes and ten color palettes plus your own.
+- **12 languages**, chosen on first launch and changed in SETTINGS.
+- Keeps playing with the screen off; L / R change tracks without turning it on.
+
+## Install
+
+1. Download `SOUNDEDGEVIDEO.vpk` from **Releases**.
+2. Turn on "Enable unsafe homebrew" in HENkaku Settings; it is needed to read `ux0:music` and `ux0:video`.
+3. Copy the file to the Vita and install it with VitaShell.
+4. Copy your music to `ux0:music` and your videos to `ux0:video`.
+
+It installs over previous versions and keeps playlists and settings.
+
+## Notes
+
+- The power button suspends the console and stops the music. To keep listening, use the screen-off option.
+- Texts live in `i18n/`, one file per language, same line in every file. The translations were made by an AI, so corrections from native speakers are welcome.
+- Controls, build steps and credits are in the [Spanish README](README.md). License: GPL v3.

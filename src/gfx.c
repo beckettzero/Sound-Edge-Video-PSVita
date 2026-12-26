@@ -9,7 +9,7 @@
 #define AT 1024
 #define HN 4096
 typedef struct{uint32_t key;int16_t x,y,w,h,l,t;float adv;}G;
-static G gt[HN]; static FT_Library ft; static FT_Face face[6]; static int fsz[6]; static Tex*atlas; static int ax,ay,ah,full;
+static G gt[HN]; static FT_Library ft; static FT_Face face[8]; static int fsz[8]; static Tex*atlas; static int ax,ay,ah,full;
 uint32_t PC[5],PX[7];
 static const uint32_t D0[5]={0xFFFFF000u,0xFF0AEEFCu,0xFF6A2AFFu,0xFFFFF7EEu,0xFF0C0604u};
 uint32_t bgc(uint32_t o){ if(PC[4]==D0[4]&&PC[0]==D0[0])return o; int d=0; for(int s=0;s<24;s+=8){int k=(int)(o>>s&255)-(int)(D0[4]>>s&255);if(k>d)d=k;} float k=d/255.f*1.15f; uint32_t r=o&0xFF000000u; for(int s=0;s<24;s+=8){int v=(PC[4]>>s&255)+(int)((PC[0]>>s&255)*k*.8f+255*k*.12f);r|=(uint32_t)(v>255?255:v)<<s;} return r; }
@@ -18,17 +18,17 @@ static uint32_t ink(uint32_t c){return lum(c)>115?(PC[4]|0xFF000000u):0xFFFFFFFF
 void pal_set(const uint32_t c[5]){ for(int i=0;i<5;i++)PC[i]=c[i]|0xFF000000u; int def=PC[3]==D0[3]&&PC[4]==D0[4]; PX[0]=def?0xFFB59E86u:mix(PC[4],PC[3],.66f);PX[1]=def?0xFF6E5A48u:mix(PC[4],PC[3],.38f);PX[2]=bgc(0xE61A0F0Au);PX[3]=PC[4];PX[4]=ink(PC[1]);PX[5]=ink(PC[0]); }
 uint32_t mix(uint32_t a,uint32_t b,float t){ uint32_t o=0; if(t<0)t=0;if(t>1)t=1; for(int s=0;s<32;s+=8){int p=a>>s&255,q=b>>s&255;o|=(uint32_t)(p+(q-p)*t)<<s;} return o; }
 int text_init(void){
-  static const char*fn[]={"ui.ttf","bold.ttf","title.ttf","mono.ttf","dejavu.ttf","cjk.ttf"}; char b[256];
+  static const char*fn[]={"ui.ttf","bold.ttf","title.ttf","mono.ttf","dejavu.ttf","cjk.ttf","hindi.ttf","korean.otf"}; char b[256];
   if(FT_Init_FreeType(&ft))return -1;
-  for(int i=0;i<6;i++) if(FT_New_Face(ft,plat_asset(fn[i],b,256),0,&face[i])) face[i]=NULL;
+  for(int i=0;i<8;i++) if(FT_New_Face(ft,plat_asset(fn[i],b,256),0,&face[i])) face[i]=NULL;
   atlas=tex_new(AT,AT,TF_A8); memset(tex_data(atlas),0,tex_stride(atlas)*AT); ax=ay=1; return face[0]?0:-1;
 }
 void text_frame(void){ if(full){ memset(gt,0,sizeof gt); ax=ay=1; ah=0; full=0; } }
 static G* glyph(int f,int sz,uint32_t cp){
   uint32_t k=(cp<<10)|(sz&127)<<3|(f+1); uint32_t h=(k*2654435761u)>>20; 
   for(int i=0;i<HN;i++,h=(h+1)&(HN-1)){ if(gt[h].key==k)return &gt[h]; if(!gt[h].key)break; }
-  int ff=f; FT_UInt gi=0; int ord[3]={f,4,5};
-  for(int i=0;i<3&&!gi;i++) if(face[ord[i]]){ gi=FT_Get_Char_Index(face[ord[i]],cp); if(gi)ff=ord[i]; }
+  int ff=f; FT_UInt gi=0; int ord[5]={cp>=0xF0000?6:f,4,5,6,7};
+  for(int i=0;i<5&&!gi;i++) if(face[ord[i]]){ gi=FT_Get_Char_Index(face[ord[i]],cp); if(gi)ff=ord[i]; }
   FT_Face F=face[ff]; if(!F)return NULL; if(fsz[ff]!=sz){FT_Set_Pixel_Sizes(F,0,sz);fsz[ff]=sz;}
   if(FT_Load_Glyph(F,gi,FT_LOAD_RENDER|FT_LOAD_TARGET_LIGHT))return NULL;
   FT_Bitmap*b=&F->glyph->bitmap; if(ax+(int)b->width+1>=AT){ax=1;ay+=ah+1;ah=0;} if(ay+(int)b->rows+1>=AT){full=1;return NULL;}
@@ -37,9 +37,11 @@ static G* glyph(int f,int sz,uint32_t cp){
   ax+=b->width+1; if((int)b->rows>ah)ah=b->rows; return g;
 }
 static uint32_t u8n(const char**s){ const uint8_t*p=(const uint8_t*)*s; uint32_t c=*p++; int n=c>=0xF0?3:c>=0xE0?2:c>=0xC0?1:0; if(n)c&=0x3F>>n; else if(c>=0x80)c=0xFFFD; while(n--){if((*p&0xC0)!=0x80){c=0xFFFD;break;}c=c<<6|(*p++&63);} *s=(const char*)p; return c; }
+#include "bidi.h"
 static int run_(int f,float sz,float x,float y,uint32_t c,const char*s,int draw){
   static VT v[256*6]; int n=0; float x0=x; x=floorf(x);y=floorf(y); x0=x; const float q=1.f/AT;
-  while(s&&*s){ uint32_t cp=u8n(&s); if(cp<32)cp=' '; G*g=glyph(f,(int)sz,cp); if(!g)continue;
+  static uint32_t vis[1024]; int vn=0,vi=0; if(s)for(const char*p=s;*p;p++)if((uint8_t)*p>=0xD8&&(uint8_t)*p<=0xDB){ while(*s&&vn<1000)vis[vn++]=u8n(&s); vn=bidi(vis,vn); s=NULL; break; }
+  while(vi<vn||(s&&*s)){ uint32_t cp=vi<vn?vis[vi++]:u8n(&s); if(cp<32)cp=' '; G*g=glyph(f,(int)sz,cp); if(!g)continue;
     if(draw&&g->w){ float X=x+g->l,Y=y-g->t,X1=X+g->w,Y1=Y+g->h,u=g->x*q,w=g->y*q,u1=(g->x+g->w)*q,w1=(g->y+g->h)*q;
       VT a={X,Y,u,w},b={X1,Y,u1,w},d={X,Y1,u,w1},e={X1,Y1,u1,w1}; v[n++]=a;v[n++]=b;v[n++]=d;v[n++]=b;v[n++]=e;v[n++]=d; if(n>=256*6){gfx_tex(atlas,v,n,c);n=0;} }
     x+=g->adv; }
@@ -80,3 +82,7 @@ void disc(float x,float y,float r,uint32_t c){VC v[96];int n=0;for(int i=0;i<32;
 void ring(float x,float y,float r,float w,uint32_t c){float p[66*2];for(int i=0;i<65;i++){float a=i*6.28318f/64;p[i*2]=x+cosf(a)*r;p[i*2+1]=y+sinf(a)*r;}ribbon(p,65,w,c,0);}
 void image_uv(Tex*t,float x,float y,float w,float h,float u,float v,uint32_t c){VT q[6]={{x,y,0,0},{x+w,y,u,0},{x,y+h,0,v},{x+w,y,u,0},{x+w,y+h,u,v},{x,y+h,0,v}};gfx_tex(t,q,6,c);}
 void image(Tex*t,float x,float y,float w,float h,uint32_t c){image_uv(t,x,y,w,h,1,1,c);}
+// Encoge la letra hasta que quepa; si aun asi no cabe, corta con puntos suspensivos
+static float fit(int f,float sz,float mw,const char*s){ float z=sz; while(z>sz*.66f&&text_w(f,z,s)>mw)z-=1; return z; }
+int text_fit(int f,float sz,float x,float y,float mw,uint32_t c,const char*s){ return text_clip(f,fit(f,sz,mw,s),x,y,mw,c,s,-1); }
+void text_cfit(int f,float sz,float cx,float y,float mw,uint32_t c,const char*s){ float z=fit(f,sz,mw,s); int w=text_w(f,z,s); if(w>mw)w=mw; text_clip(f,z,cx-w/2.f,y,mw,c,s,-1); }

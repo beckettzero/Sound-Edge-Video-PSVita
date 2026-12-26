@@ -1,0 +1,415 @@
+Plano
+Bajos+
+Electrónica
+Voz
+Agudos+
+Audífonos
+Personal
+Atardecer 2049
+Rosa neón
+Fósforo
+Ámbar
+Violeta
+Hielo
+Rojo alerta
+Monocromo
+Personalizada (sin guardar)
+Pon algo a sonar primero
+Favoritos
+No se pudo guardar la lista
+EXPLORAR
+SONANDO
+LISTAS
+TAREAS
+AJUSTES
+Original
+Estéreo
+960x544 (nativa PS Vita)
+Original (máx. 30)
+Automática
+Baja  500 kbps
+Media  1000 kbps
+Alta  2000 kbps
+Muy alta  3500 kbps
+Carpeta convertidos
+Junto al original
+No
+Sí
+Ondas neón
+Espectro
+Osciloscopio
+Horizonte
+Anillo
+Apagado
+La cola está llena (64)
+%d archivos a la cola
+Añadido a la cola de tareas
+Probando el corte (sin efectos)
+Inicio puesto en la posición actual
+Primero prueba el corte
+Fin puesto en la posición actual
+CONVERTIR %d ARCHIVOS A AUDIO
+CONVERTIR A AUDIO
+Formato
+Calidad (con pérdida)
+Frecuencia
+Canales
+Volumen
+Guardar en
+CONVERTIR
+CONVERTIR VIDEOS
+CONVERTIR VIDEO
+Resolución máxima
+Cuadros por segundo
+Calidad de imagen
+Calidad de audio
+Recortar desde
+Recortar hasta
+No se pudo leer la duración
+EDITOR DE AUDIO
+Inicio del corte
+Fin del corte
+Silencio al principio
+Silencio al final
+Insertar silencio en
+Duración insertada
+Fundido de entrada
+Fundido de salida
+Formato de salida
+PROBAR EL CORTE
+INICIO = LO QUE SUENA
+FIN = LO QUE SUENA
+GUARDAR COPIA EDITADA
+OTRO VIDEO: %.60s (%s)
+ELEGIR OTRO VIDEO PARA UNIR
+OTRO AUDIO: %.60s (%s)
+ELEGIR OTRO AUDIO
+Falta elegir el otro video
+Falta elegir el otro audio
+Negro
+Imagen congelada
+No unir
+Al final
+Al principio
+En el punto de inserción
+El original
+Reemplazar por otro
+Mezclar los dos
+No se pudo leer este video
+EDITOR DE VIDEO
+Alargar al principio
+Alargar al final
+Punto de inserción
+Alargar en ese punto
+Rellenar con
+Dónde va el otro video
+Audio del resultado
+Volumen original
+Volumen del otro audio
+Alargar hasta que acabe el audio
+GUARDAR VIDEO EDITADO
+No se pudo leer esa imagen
+Elige una imagen (O para volver)
+Elige el otro audio (O para volver)
+Elige el otro video (O para volver)
+La cola está llena
+Guardando etiquetas y portada...
+PORTADA Y ETIQUETAS
+Título
+Artista
+Álbum
+ELEGIR IMAGEN DE PORTADA
+QUITAR PORTADA
+GUARDAR EN EL ARCHIVO
+%d archivos borrados
+Archivo borrado
+No se pudo borrar
+Ese nombre tiene símbolos no permitidos
+Ya existe un archivo con ese nombre
+Renombrado
+No se pudo renombrar
+%d en \"%s\"
+Ya estaba en la lista
+Lista creada
+Nombre de la lista
+AÑADIR A LISTA
++  Nueva lista...
+INFORMACIÓN
+Archivo|%s
+Título|%s
+Artista|%s
+Álbum|%s
+Duración|%s
+Contenedor|%s
+Audio|%s  ·  %d Hz  ·  %d canales  ·  %d bits
+Audio|%s  ·  %d Hz  ·  %d canales
+Tasa de bits|%d kbps
+Tamaño|%.2f MB
+Lista borrada
+Ya existe esa lista
+Se detendrá en %d minutos
+Temporizador apagado
+Añadido a Favoritos
+Quitado de Favoritos
+Nuevo nombre
+%d archivos marcados. No se puede deshacer.
+¿BORRAR?
+Fondo: %s
+TEMPORIZADOR
+15 minutos
+30 minutos
+45 minutos
+1 hora
+1 hora y media
+Pista de audio %d de %d
+Ajustar a pantalla
+Recortar para llenar
+Estirar
+¿BORRAR LISTA?
+%d ARCHIVOS MARCADOS
+Añadir a lista de reproducción
+Extraer audio / convertir
+Convertir a otro formato de audio
+Convertir a otro formato de video
+Marcar / desmarcar todo
+Borrar
+Reproducir
+Reproducir video como música
+Apagar pantalla y seguir sonando
+Ver el video
+Escuchar como música (sin video)
+Ver solo el fondo
+Cambiar fondo: %s
+Pantalla: %s
+ajustar
+llenar
+estirar
+Cambiar pista de audio
+Temporizador para dormir
+Favorito  (poner / quitar)
+Extraer audio / convertir a música
+Convertir a otro formato
+Editar video: cortar, alargar, unir, otro audio
+Recortar, alargar y fundidos
+Portada y etiquetas
+Información
+Subir en la lista
+Bajar en la lista
+Quitar de la lista
+Marcar todo
+Renombrar
+Izquierda / derecha: 10 segundos
+Solo música, sin video
+Cambiar fondo
+Ocultar controles
+Quitar de Favoritos
+Añadir a Favoritos
+Aleatorio: sí
+Aleatorio: no
+Anterior
+Pausa
+Siguiente
+Repetir: no
+Repetir: todo
+Repetir: esta
+Ecualizador: %s
+Ecualizador: no
+Más opciones
+ELIGE UNA IMAGEN
+ELIGE EL AUDIO
+ELIGE EL VIDEO
+Memorias
+%d marcados
+%d elementos
+Nada que reproducir aquí
+Copia tu música a ux0:music y tus videos a ux0:video
+MEMORIA
+La lista está vacía
+ · acelerado por hardware
+ · por software
+Cargando...
+X Pausa    □ Cambiar fondo    ←  → Pista    O Volver
+SIN SEÑAL
+Abre una canción o un video desde EXPLORAR
+PISTA %02d / %02d%s
+   VIDEO COMO MÚSICA
+Artista desconocido
+mono
+estéreo
+%d canales
+SE APAGA EN %d:%02d
+LISTAS DE REPRODUCCIÓN
+%d canciones
+%d listas
+Lista vacía
+En EXPLORAR pulsa triángulo sobre una canción y elige Añadir a lista
+Aleatorio
+Nueva lista
+Renombrar lista
+Borrar lista
+COLA DE CONVERSIÓN
+%.1f GB libres
+Sin tareas
+Convierte, recorta o ponle portada a algo con triángulo en EXPLORAR
+EN ESPERA
+%d%%   %.1fx   faltan %s
+LISTO
+CANCELADO
+Cancelando...
+Terminadas quitadas de la cola
+(vacío)
+Pulso
+Cristal
+Aire
+Distopía
+Órbita
+Terminal
+Holograma
+Nébula
+El del tema
+Ninguno
+Todas las acciones usan el tema base
+Moverse
+Cambiar valor
+Aceptar
+Volver
+Cambiar de pestaña
+Abrir menú
+Tarea lista
+Error
+Arranque
+SONIDOS A TU GUSTO
+Tema base
+ESCUCHAR EL SIGUIENTE
+USAR EL TEMA BASE EN TODO
+Ajusté el brillo para que se lea bien
+Escribe 6 dígitos, por ejemplo 00F0FF
+Código de color
+Ese nombre es de una paleta incluida
+Ya hay 30 paletas guardadas
+Paleta \"%s\" guardada
+Nombre de la paleta
+Mi paleta
+Paleta borrada
+Las paletas incluidas no se borran
+Cambios descartados
+¿BORRAR PALETA?
+Paleta original
+Principal
+Acento
+Alerta
+Texto
+Fondo
+COLORES A TU GUSTO
+Color a editar
+Tono
+Saturación
+Brillo
+ESCRIBIR CÓDIGO
+GUARDAR CON NOMBRE
+BORRAR O DESCARTAR
+VOLVER A LA ORIGINAL
+Todo
+Esta canción
+Ajustar
+Llenar
+REPRODUCCIÓN
+Fondo de música
+A los 15 segundos
+A los 30 segundos
+Al minuto
+Dejar solo el fondo
+Repetir
+Abrir videos como música
+Ajuste del video
+TEMPORIZADOR PARA DORMIR
+APARIENCIA Y SONIDO
+Paleta de colores
+EDITAR COLORES
+Suaves
+Normales
+Sonidos de los menús
+Tema de sonidos
+SONIDOS POR ACCIÓN
+ECUALIZADOR
+Activar ecualizador
+Preajuste
+SISTEMA
+Guardar conversiones en
+Ahorrar batería con pantalla apagada
+Software libre GPL v3
+FIN
+INI
++%.1fs
+Leyendo onda %d%%
+Cada cambio suena al momento
+Los mismos ajustes para todos
+Original %s     Resultado %s
+Elegir
+Cambiar
+Cambio grande
+Cerrar
+X  Sí, borrar
+O  Cancelar
+Temporizador: música en pausa
+Listo: %.150s
+Error: %.150s
+Abrir
+Atrás
+Opciones
+Marcar
+Pestañas
+Barra de tiempo
+Reproducir resultado
+Cancelar
+Limpiar terminadas
+Este video no tiene audio
+No hay audio ni video que se pueda decodificar
+No se pudo abrir el archivo
+Formato no reconocido (%s)
+Archivo dañado o vacío
+Falta el codificador
+El codificador rechazó los ajustes de audio
+Portada guardada como imagen junto al audio
+El archivo no tiene audio
+El fin del corte está antes del inicio
+El corte queda fuera de la canción
+Códec de audio no soportado
+No se pudo crear el archivo de salida
+No se pudo leer la imagen de portada
+El contenedor rechazó esta combinación
+No se pudo guardar la portada
+Error al escribir
+Audio con formato extraño
+Error al codificar
+Error al escribir (¿memoria llena?)
+No salió audio del corte elegido
+Error al cerrar el audio
+Error al cerrar el archivo
+Error de escritura (¿memoria llena?)
+Error al codificar el audio
+El archivo no tiene video
+Códec de video no soportado
+Formato de imagen no soportado
+No salió ninguna imagen del corte elegido
+No se pudo leer el otro video
+Falta el codificador de video
+El codificador rechazó los ajustes de video
+Memoria insuficiente
+No se pudo leer el otro audio
+Error al cerrar el video
+No se pudo leer la imagen
+Este formato no admite etiquetas
+No se pudo escribir en la carpeta
+El contenedor no aceptó los cambios
+Lectura interrumpida
+Error al cerrar
+El archivo está en uso; detén la reproducción
+No se pudo reemplazar el original
+WAV 32 bits flotante
+MP4  MPEG-4 + AAC (rápido)
+GIF animado (sin audio)
+Idioma
+ELIGE TU IDIOMA
+Puedes cambiarlo después en AJUSTES
+%.200s. No se puede deshacer.

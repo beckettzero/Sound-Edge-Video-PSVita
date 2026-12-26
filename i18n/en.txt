@@ -1,0 +1,415 @@
+Flat
+Bass+
+Electronic
+Voice
+Treble+
+Headphones
+Custom
+Sunset 2049
+Neon pink
+Phosphor
+Amber
+Violet
+Ice
+Red alert
+Monochrome
+Custom (unsaved)
+Play something first
+Favorites
+Could not save the playlist
+BROWSE
+PLAYING
+PLAYLISTS
+TASKS
+SETTINGS
+Original
+Stereo
+960x544 (PS Vita native)
+Original (max. 30)
+Automatic
+Low  500 kbps
+Medium  1000 kbps
+High  2000 kbps
+Very high  3500 kbps
+Converted folder
+Next to the original
+No
+Yes
+Neon waves
+Spectrum
+Oscilloscope
+Horizon
+Ring
+Off
+The queue is full (64)
+%d files queued
+Added to the task queue
+Previewing the cut (no effects)
+Start set to the current position
+Preview the cut first
+End set to the current position
+CONVERT %d FILES TO AUDIO
+CONVERT TO AUDIO
+Format
+Quality (lossy)
+Sample rate
+Channels
+Volume
+Save to
+CONVERT
+CONVERT VIDEOS
+CONVERT VIDEO
+Maximum resolution
+Frames per second
+Picture quality
+Audio quality
+Trim from
+Trim to
+Could not read the duration
+AUDIO EDITOR
+Cut start
+Cut end
+Silence at the start
+Silence at the end
+Insert silence at
+Inserted length
+Fade in
+Fade out
+Output format
+PREVIEW THE CUT
+START = CURRENT POSITION
+END = CURRENT POSITION
+SAVE EDITED COPY
+OTHER VIDEO: %.60s (%s)
+CHOOSE ANOTHER VIDEO TO JOIN
+OTHER AUDIO: %.60s (%s)
+CHOOSE OTHER AUDIO
+Choose the other video first
+Choose the other audio first
+Black
+Frozen picture
+Do not join
+At the end
+At the start
+At the insertion point
+The original
+Replace with another
+Mix both
+Could not read this video
+VIDEO EDITOR
+Extend at the start
+Extend at the end
+Insertion point
+Extend at that point
+Fill with
+Where the other video goes
+Audio of the result
+Original volume
+Other audio volume
+Extend until the audio ends
+SAVE EDITED VIDEO
+Could not read that image
+Choose an image (O to go back)
+Choose the other audio (O to go back)
+Choose the other video (O to go back)
+The queue is full
+Saving tags and cover...
+COVER AND TAGS
+Title
+Artist
+Album
+CHOOSE COVER IMAGE
+REMOVE COVER
+SAVE TO THE FILE
+%d files deleted
+File deleted
+Could not delete
+That name has symbols that are not allowed
+A file with that name already exists
+Renamed
+Could not rename
+%d in \"%s\"
+Already in the playlist
+Playlist created
+Playlist name
+ADD TO PLAYLIST
++  New playlist...
+INFORMATION
+File|%s
+Title|%s
+Artist|%s
+Album|%s
+Duration|%s
+Container|%s
+Audio|%s  ·  %d Hz  ·  %d channels  ·  %d bits
+Audio|%s  ·  %d Hz  ·  %d channels
+Bit rate|%d kbps
+Size|%.2f MB
+Playlist deleted
+That playlist already exists
+It will stop in %d minutes
+Timer off
+Added to Favorites
+Removed from Favorites
+New name
+%d files selected. This cannot be undone.
+DELETE?
+Background: %s
+TIMER
+15 minutes
+30 minutes
+45 minutes
+1 hour
+1 hour and a half
+Audio track %d of %d
+Fit to screen
+Crop to fill
+Stretch
+DELETE PLAYLIST?
+%d FILES SELECTED
+Add to playlist
+Extract audio / convert
+Convert to another audio format
+Convert to another video format
+Select / deselect all
+Delete
+Play
+Play video as music
+Turn the screen off and keep playing
+Watch the video
+Listen as music (no video)
+Show only the background
+Change background: %s
+Screen: %s
+fit
+fill
+stretch
+Change audio track
+Sleep timer
+Favorite  (add / remove)
+Extract audio / convert to music
+Convert to another format
+Edit video: cut, extend, join, other audio
+Trim, extend and fades
+Cover and tags
+Information
+Move up in the playlist
+Move down in the playlist
+Remove from the playlist
+Select all
+Rename
+Left / right: 10 seconds
+Music only, no video
+Change background
+Hide controls
+Remove from Favorites
+Add to Favorites
+Shuffle: on
+Shuffle: off
+Previous
+Pause
+Next
+Repeat: off
+Repeat: all
+Repeat: this one
+Equalizer: %s
+Equalizer: off
+More options
+CHOOSE AN IMAGE
+CHOOSE THE AUDIO
+CHOOSE THE VIDEO
+Storage
+%d selected
+%d items
+Nothing to play here
+Copy your music to ux0:music and your videos to ux0:video
+STORAGE
+The playlist is empty
+ · hardware accelerated
+ · software
+Loading...
+X Pause    □ Change background    ←  → Track    O Back
+NO SIGNAL
+Open a song or a video from BROWSE
+TRACK %02d / %02d%s
+   VIDEO AS MUSIC
+Unknown artist
+mono
+stereo
+%d channels
+TURNS OFF IN %d:%02d
+PLAYLISTS
+%d songs
+%d playlists
+Empty playlist
+In BROWSE, press triangle on a song and choose Add to playlist
+Shuffle
+New playlist
+Rename playlist
+Delete playlist
+CONVERSION QUEUE
+%.1f GB free
+No tasks
+Convert, trim or add a cover to something with triangle in BROWSE
+WAITING
+%d%%   %.1fx   %s left
+DONE
+CANCELED
+Canceling...
+Finished tasks removed from the queue
+(empty)
+Pulse
+Crystal
+Air
+Dystopia
+Orbit
+Terminal
+Hologram
+Nebula
+Same as theme
+None
+All actions use the base theme
+Move
+Change value
+Accept
+Back
+Change tab
+Open menu
+Task finished
+Error
+Startup
+YOUR OWN SOUNDS
+Base theme
+HEAR THE NEXT ONE
+USE THE BASE THEME FOR ALL
+Brightness adjusted so it stays readable
+Type 6 digits, for example 00F0FF
+Color code
+That name belongs to a built-in palette
+There are already 30 saved palettes
+Palette \"%s\" saved
+Palette name
+My palette
+Palette deleted
+Built-in palettes cannot be deleted
+Changes discarded
+DELETE PALETTE?
+Original palette
+Main
+Accent
+Alert
+Text
+Background
+YOUR OWN COLORS
+Color to edit
+Hue
+Saturation
+Brightness
+TYPE A CODE
+SAVE WITH A NAME
+DELETE OR DISCARD
+BACK TO THE ORIGINAL
+All
+This song
+Fit
+Fill
+PLAYBACK
+Music background
+After 15 seconds
+After 30 seconds
+After one minute
+Show only the background
+Repeat
+Open videos as music
+Video fit
+SLEEP TIMER
+LOOK AND SOUND
+Color palette
+EDIT COLORS
+Soft
+Normal
+Menu sounds
+Sound theme
+SOUNDS PER ACTION
+EQUALIZER
+Enable equalizer
+Preset
+SYSTEM
+Save conversions to
+Save battery with the screen off
+Free software GPL v3
+END
+IN
++%.1fs
+Reading waveform %d%%
+Every change plays right away
+Same settings for all
+Original %s     Result %s
+Choose
+Change
+Big step
+Close
+X  Yes, delete
+O  Cancel
+Timer: music paused
+Done: %.150s
+Error: %.150s
+Open
+Back
+Options
+Select
+Tabs
+Time bar
+Play result
+Cancel
+Clear finished
+This video has no audio
+There is no audio or video that can be decoded
+Could not open the file
+Unrecognized format (%s)
+Damaged or empty file
+Encoder missing
+The encoder rejected the audio settings
+Cover saved as an image next to the audio
+The file has no audio
+The cut ends before it starts
+The cut is outside the song
+Unsupported audio codec
+Could not create the output file
+Could not read the cover image
+The container rejected this combination
+Could not save the cover
+Write error
+Unusual audio format
+Encoding error
+Write error (storage full?)
+The chosen cut produced no audio
+Error closing the audio
+Error closing the file
+Write error (storage full?)
+Error encoding the audio
+The file has no video
+Unsupported video codec
+Unsupported picture format
+The chosen cut produced no picture
+Could not read the other video
+Video encoder missing
+The encoder rejected the video settings
+Not enough memory
+Could not read the other audio
+Error closing the video
+Could not read the image
+This format does not support tags
+Could not write to the folder
+The container did not accept the changes
+Reading was interrupted
+Error on closing
+The file is in use; stop playback
+Could not replace the original
+WAV 32-bit float
+MP4  MPEG-4 + AAC (fast)
+Animated GIF (no audio)
+Language
+CHOOSE YOUR LANGUAGE
+You can change it later in SETTINGS
+%.200s. This cannot be undone.

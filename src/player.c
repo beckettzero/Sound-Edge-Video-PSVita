@@ -1,4 +1,5 @@
 #include "player.h"
+#include "lang.h"
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
@@ -27,7 +28,7 @@ static int scmp(const void*a,const void*b){double x=((Sub*)a)->t0,y=((Sub*)b)->t
 static void sub_clean(char*s){char*o=s;for(char*p=s;*p;){ if(*p=='{'&&(p[1]=='\\'||p[1]=='*')){while(*p&&*p!='}')p++;if(*p)p++;} else if(*p=='<'){char*e=strchr(p,'>');if(e&&e-p<40)p=e+1;else *o++=*p++;} else if(*p=='\\'&&(p[1]=='N'||p[1]=='n')){*o++='\n';p+=2;} else if(*p=='\\'&&p[1]=='h'){*o++=' ';p+=2;} else if(*p=='\r')p++; else *o++=*p++; } while(o>s&&(o[-1]=='\n'||o[-1]==' '))o--; *o=0;}
 static void sub_add(double a,double b,const char*t){ lk(); if(nsub==csub){csub=csub?csub*2:128;subs=realloc(subs,csub*sizeof(Sub));} Sub*s=&subs[nsub]; s->t0=a;s->t1=b;snprintf(s->s,256,"%s",t);sub_clean(s->s);if(s->s[0])nsub++; int bad=nsub>1&&subs[nsub-2].t0>a; if(bad)qsort(subs,nsub,sizeof(Sub),scmp); ul(); }
 static double srt_t(const char*s){int h,m,x,z;return sscanf(s,"%d:%d:%d%*[,.]%d",&h,&m,&x,&z)==4?h*3600+m*60+x+z/1000.:-1;}
-static void srt_load(const char*path){ char d[PL],st[256],p[PL+300],n[300]; dir_of(path,d,PL);stem_of(path,st,256); static const char*sx[]={".srt",".es.srt",".spa.srt",".SRT",".vtt"}; PF*f=NULL; for(int i=0;i<5&&!f;i++){snprintf(n,300,"%s%s",st,sx[i]);join(p,sizeof p,d,n);if(plat_exists(p))f=pf_open(p,0);} if(!f)return;
+static void srt_load(const char*path){ char d[PL],st[256],p[PL+300],n[300]; dir_of(path,d,PL);stem_of(path,st,256); char sl[2][16];snprintf(sl[0],16,".%s.srt",lang2);snprintf(sl[1],16,".%s.srt",lang3); const char*sx[]={sl[0],sl[1],".srt",".SRT",".vtt"}; PF*f=NULL; for(int i=0;i<5&&!f;i++){snprintf(n,300,"%s%s",st,sx[i]);join(p,sizeof p,d,n);if(plat_exists(p))f=pf_open(p,0);} if(!f)return;
   int64_t z=pf_size(f); if(z>4*1024*1024||z<=0){pf_close(f);return;} char*b=malloc(z+1);z=pf_read(f,b,z);pf_close(f);if(z<0)z=0;b[z]=0;
   int bad=0;for(uint8_t*q=(uint8_t*)b;*q;q++)if(*q>=0xC0){ if((q[1]&0xC0)!=0x80){bad=1;break;} q++; while((q[1]&0xC0)==0x80)q++; } else if(*q>=0x80){bad=1;break;}
   if(bad){char*n2=malloc(z*2+1),*o=n2;for(uint8_t*q=(uint8_t*)b;*q;q++){if(*q<0x80)*o++=*q;else{*o++=0xC0|*q>>6;*o++=0x80|(*q&63);}}*o=0;free(b);b=n2;}
@@ -97,7 +98,7 @@ static void* th_demux(void*u){
   if(iv<0||P.audio_only){uint8_t*c=m_cover(F,P.path,256);lk();av_free(P.cover);P.cover=c;P.cover_sz=256;P.cover_new=1;ul();} else {lk();av_freep(&P.cover);P.cover_new=1;ul();}
   if(ia>=0){da=m_decoder(F->streams[ia],1,0);if(!da)ia=-1;}
   if(iv>=0){ dv=NULL; P.hw=0; if(hw_acquire()){dv=m_decoder(F->streams[iv],1,1);if(dv)P.hw=1;else hw_release();} if(!dv)dv=m_decoder(F->streams[iv],3,0); if(!dv)iv=-1; }
-  is_=-1; if(iv>=0){ srt_load(P.path); if(!nsub){ int b=-1; for(unsigned i=0;i<F->nb_streams;i++)if(F->streams[i]->codecpar->codec_type==AVMEDIA_TYPE_SUBTITLE){const AVCodecDescriptor*d=avcodec_descriptor_get(F->streams[i]->codecpar->codec_id);if(!d||!(d->props&AV_CODEC_PROP_TEXT_SUB))continue;AVDictionaryEntry*l=av_dict_get(F->streams[i]->metadata,"language",NULL,0);if(b<0||(l&&!strncmp(l->value,"spa",3)))b=i;} if(b>=0){ds=m_decoder(F->streams[b],1,0);if(ds)is_=b;} } }
+  is_=-1; if(iv>=0){ srt_load(P.path); if(!nsub){ int b=-1; for(unsigned i=0;i<F->nb_streams;i++)if(F->streams[i]->codecpar->codec_type==AVMEDIA_TYPE_SUBTITLE){const AVCodecDescriptor*d=avcodec_descriptor_get(F->streams[i]->codecpar->codec_id);if(!d||!(d->props&AV_CODEC_PROP_TEXT_SUB))continue;AVDictionaryEntry*l=av_dict_get(F->streams[i]->metadata,"language",NULL,0);if(b<0||(l&&(!strncmp(l->value,lang3,3)||!strncmp(l->value,lang3b,3))))b=i;} if(b>=0){ds=m_decoder(F->streams[b],1,0);if(ds)is_=b;} } }
   if(ia<0&&iv<0){ if(!ab){snprintf(P.err,sizeof P.err,P.has_video?"Este video no tiene audio":"No hay audio ni video que se pueda decodificar");P.state=PS_ERROR;} return NULL; }
   for(unsigned i=0;i<F->nb_streams;i++)if((int)i!=ia&&(int)i!=iv&&(int)i!=is_)F->streams[i]->discard=AVDISCARD_ALL;
   if(startt>.1){int64_t t=(startt+t_off)*AV_TIME_BASE;if(avformat_seek_file(F,-1,INT64_MIN,t,t,0)<0){av_seek_frame(F,-1,t,AVSEEK_FLAG_BACKWARD);}} else startt=0;
