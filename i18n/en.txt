@@ -435,3 +435,4 @@ Keep playing outside the app
 No MP3, M4A, AAC or WAV songs from here on
 Could not leave the music playing outside the app
 Wait for the tasks to finish
+Outside the app, volume + + / − − changes song

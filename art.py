@@ -1,4 +1,4 @@
-# Arte de LiveArea de SOUND EDGE VIDEO: ciudad nocturna, emblema de anillo y suelo mojado
+# Arte de LiveArea de SOUND EDGE VIDEO: ciudad nocturna, emblema [][ onda ][] y suelo mojado
 import math,random,os
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 R=os.path.dirname(os.path.abspath(__file__)); D=R+'/data/'; O=R+'/sce_sys/'
@@ -15,19 +15,17 @@ def grad(W,H,stops):
             if a<=t<=b: u=(t-a)/(b-a or 1); im.putpixel((0,y),tuple(int(p+(q-p)*u) for p,q in zip(ca,cb))); break
     return im.resize((W,H))
 def emblem(W,H,x,y,r):
-    g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g); b=lambda q:[x-q,y-q,x+q,y+q]; w=max(2,int(r*.10))
-    d.arc(b(r),112,248,C,w); d.arc(b(r),-68,68,Y,w)
-    for a in range(0,360,6): # marcas finas
-        q0,q1=r*1.13,r*(1.2 if a%30 else 1.27); t=math.radians(a); c=C if 90<a<270 else Y
-        d.line([x+math.cos(t)*q0,y+math.sin(t)*q0,x+math.cos(t)*q1,y+math.sin(t)*q1],fill=sc(c,.55),width=max(1,int(r*.018)))
-    for i in range(3): d.arc(b(r*.80),20+i*120,95+i*120,sc([C,M,Y][i],.8),max(1,int(r*.025)))
+    g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g)
     h=[.22,.46,.80,.40,1,.52,.74,.38,.20]; bw=r*.105; st=r*.155
     for i,v in enumerate(h):
         q=r*.56*v; X=x+(i-4)*st; c=C if i<4 else Y if i>4 else (255,255,255); k=bw*.35
         d.polygon([(X-bw/2+k,y-q),(X+bw/2,y-q),(X+bw/2,y+q-k),(X+bw/2-k,y+q),(X-bw/2,y+q),(X-bw/2,y-q+k)],fill=c)
-    for e,c in((-1,C),(1,Y)): # corchetes laterales [ ]
-        X=x+e*r*1.42; q=r*.34; t=max(2,int(r*.07)); d.line([(X-e*r*.14,y-q),(X,y-q),(X,y+q),(X-e*r*.14,y+q)],fill=c,width=t,joint='curve')
+    for e,c in((-1,C),(1,Y)): brackets(d,x,y,e,c,r*.90,r*.62,r*.20,r*.17,r*.36,max(2,int(r*.085)))
     return g
+def brackets(d,x,y,e,c,x0,q,arm,gap,box,t): # e=-1: "[][" hacia afuera; e=1: "][]"
+    X=x+e*x0; d.line([(X-e*arm,y-q),(X,y-q),(X,y+q),(X-e*arm,y+q)],fill=c,width=t,joint='curve')
+    c=sc(c,.72); A=X+e*gap; B=A+e*box; k=box*.36
+    d.line([(A+e*k,y-q),(A,y-q),(A,y+q),(A+e*k,y+q)],fill=c,width=t,joint='curve'); d.line([(B-e*k,y-q),(B,y-q),(B,y+q),(B-e*k,y+q)],fill=c,width=t,joint='curve')
 def city(W,H,hz,S,seed):
     rnd=random.Random(seed); im=Image.new('RGB',(W,H)); mask=Image.new('L',(W,H)); d=ImageDraw.Draw(im); m=ImageDraw.Draw(mask); g=Image.new('RGB',(W,H)); gd=ImageDraw.Draw(g)
     for layer,(hmin,hmax,wmin,wmax,base,lit) in enumerate([(.26,.60,22,46,(13,24,44),.16),(.14,.46,30,64,(9,15,30),.24),(.05,.26,40,92,(5,8,17),.30)]):
@@ -91,17 +89,13 @@ def scene(w,h,er,ey,ts,ty,sub,seed=11,S=2,hz=.72,fl=0):
     v=Image.new('L',(W,H),0); ImageDraw.Draw(v).ellipse([-W*.12,-H*.2,W*1.12,H*1.2],fill=255); v=v.filter(ImageFilter.GaussianBlur(70*S)); im=Image.composite(im,Image.eval(im,lambda p:int(p*.45)),v)
     return im.resize((w,h),Image.LANCZOS)
 def flank(W,H,x,y,r,S): # emblema abierto alrededor del boton
-    g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g); b=lambda q:[x-q,y-q,x+q,y+q]; w=int(13*S)
-    d.arc(b(r),152,208,C,w); d.arc(b(r),-28,28,Y,w)
-    d.arc(b(r-20*S),158,202,sc(M,.8),2*S); d.arc(b(r-20*S),-22,22,sc(C,.8),2*S)
-    for a in range(-28,29,4):
-        for e,c in((1,Y),(-1,C)):
-            t=math.radians(a); q0=r+13*S; q1=r+(26 if a%16==0 else 20)*S; d.line([x+e*math.cos(t)*q0,y+math.sin(t)*q0,x+e*math.cos(t)*q1,y+math.sin(t)*q1],fill=sc(c,.6),width=S)
+    g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g)
+    for e,c in((-1,C),(1,Y)): brackets(d,x,y,e,c,r-30*S,84*S,26*S,20*S,44*S,10*S)
     h=[.50,.86,.42,1,.62,.34,.72,.26,.14]; bw=9*S; k=3*S
     for i,v in enumerate(h):
         q=52*S*v
         for e,c in((1,Y),(-1,C)):
-            X=x+e*(r+44*S+i*15*S); d.polygon([(X-bw/2+k,y-q),(X+bw/2,y-q),(X+bw/2,y+q-k),(X+bw/2-k,y+q),(X-bw/2,y+q),(X-bw/2,y-q+k)],fill=sc(c,1-.06*i))
+            X=x+e*(r+58*S+i*15*S); d.polygon([(X-bw/2+k,y-q),(X+bw/2,y-q),(X+bw/2,y+q-k),(X+bw/2-k,y+q),(X-bw/2,y+q),(X-bw/2,y-q+k)],fill=sc(c,1-.06*i))
     return g
 def save(im,p):
     import subprocess
@@ -110,8 +104,8 @@ if __name__=='__main__':
     # icono: la burbuja recorta en circulo, todo queda dentro
     S=8; W=128*S; im=grad(W,W,[(0,(8,16,40)),(.6,(12,26,56)),(1,(4,6,14))]); c,m,g=city(W,W,int(W*.90),3,4); dim=Image.eval(c,lambda v:int(v*1.0)); im=Image.composite(dim,im,m); im=add(im,Image.eval(g,lambda v:int(v*.45)))
     k=Image.new('L',(W,W),0); ImageDraw.Draw(k).ellipse([W*.17,W*.17,W*.83,W*.83],fill=235); im=Image.composite(Image.new('RGB',(W,W),BK),im,k.filter(ImageFilter.GaussianBlur(20)))
-    e=emblem(W,W,W/2,W/2,W*.315); im=add(add(im,glow(e,34,1.25)),e); im=Image.composite(e,im,e.convert('L').point(lambda v:255 if v>150 else 0)); save(im.resize((128,128),Image.LANCZOS),'icon0.png')
+    e=emblem(W,W,W/2,W/2,W*.29); im=add(add(im,glow(e,34,1.25)),e); im=Image.composite(e,im,e.convert('L').point(lambda v:255 if v>150 else 0)); save(im.resize((128,128),Image.LANCZOS),'icon0.png')
     save(scene(960,544,104,170,49,352,23),'pic0.png')
     save(scene(840,500,190,218,46,382,23,seed=21,hz=.80,fl=1),'livearea/contents/bg.png')
     # miniatura: el sistema dibuja su boton Iniciar en la franja inferior; el emblema va arriba, libre
-    im=scene(280,158,38,56,0,0,0,seed=8,S=4,hz=.86); v=Image.linear_gradient('L').resize((280,158)).point(lambda p:int(max(0,p-150)*1.6)); im=Image.composite(Image.new('RGB',(280,158),BK),im,v); save(im,'livearea/contents/startup.png')
+    im=scene(280,158,42,54,0,0,0,seed=8,S=4,hz=.86); v=Image.linear_gradient('L').resize((280,158)).point(lambda p:int(max(0,p-150)*1.6)); im=Image.composite(Image.new('RGB',(280,158),BK),im,v); save(im,'livearea/contents/startup.png')

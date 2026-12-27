@@ -435,3 +435,4 @@ Tetap putar di luar aplikasi
 Mulai dari sini tidak ada lagu MP3, M4A, AAC, atau WAV
 Musik tidak bisa diputar di luar aplikasi
 Tunggu sampai tugas selesai
+Di luar aplikasi, volume + + / − − ganti lagu

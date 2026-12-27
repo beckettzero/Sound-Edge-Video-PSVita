@@ -2,6 +2,7 @@
 // La app le deja una cola y se cierra; la musica sigue en LiveArea y con juegos. No tiene interfaz, ni red,
 // ni modifica funciones del sistema: solo pide al servicio de musica de la consola que toque cada archivo.
 // Las llamadas a ese servicio siguen a playstation-shell-companion (Breezyslasher, GPL-3.0) y libShellAudio (GrapheneCt, MIT).
+#include <psp2/avconfig.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/kernel/clib.h>
 #include <psp2/kernel/modulemgr.h>
@@ -72,6 +73,20 @@ static void tick(void){
     if(replays<8&&T-treplay>600000){ treplay=T; replays++; m_event(EV_PLAY); if(replays==1||replays==8)logl(0,"se detuvo; reanudar",st,(int)t); }
   } else { if(replays&&!back)back=T; held=0; if(back&&T-back>=10000000)back=0,replays=0; }
 }
+static void prevs(void){ for(int i=0;i<5;i++){ int n=k-1; if(n<0)n=H.repeat?(int)H.count-1:0; if(play(n,0)>=0){ fails=0; return; } k=n; if(!n&&!H.repeat)break; } next(0); }
+// Volumen + + siguiente, - - anterior: dos pasos seguidos y nada mas en medio segundo; el volumen vuelve a donde estaba.
+// Uno solo, tres o mas, o dejarlo presionado, cambian el volumen como siempre.
+enum { V_QUIET=500000, V_GAP=700000 };
+static int vbase=-1,vlast,vup,vdn; static uint64_t vt;
+static void vol(void){
+  int v; if(!H.res[0]||sceAVConfigGetSystemVol(&v)<0)return; uint64_t T=now(); if(vbase<0){ vbase=vlast=v; vup=vdn=0; return; }
+  if(v!=vlast){ if(T-vt>V_GAP&&(vup||vdn)){ vup=vdn=0; vbase=vlast; } if(v>vlast)vup+=v-vlast; else vdn+=vlast-v; vlast=v; vt=T; return; }
+  if((!vup&&!vdn)||T-vt<V_QUIET)return;
+  int up=vup,dn=vdn; vup=vdn=0; logl(0,"volumen",up,-dn);
+  if((up==2&&!dn)||(dn==2&&!up)){ sceAVConfigSetSystemVol(vbase); if(sceAVConfigGetSystemVol(&v)>=0)vlast=v;
+    if(dn)prevs(); else if(k+1>=(int)H.count&&!H.repeat)play(0,0); else next(0); }
+  vbase=vlast;
+}
 static void start(void){
   if(on)end("cola nueva",0,0);
   SceUID f=sceIoOpen(FU_QUEUE,SCE_O_RDONLY,0); int r=f<0?f:sceIoRead(f,&H,sizeof H); if(f>=0)sceIoClose(f);
@@ -80,13 +95,13 @@ static void start(void){
   if(freeb()<KEEP_FREE){ load(H.start); state(0,H.posMs,-2); logl(0,"poca memoria: no se toca",0,0); return; }
   if(!find()){ load(H.start); state(0,H.posMs,-3); logl(0,"sin servicio de musica",0,0); return; }
   r=m_track(0x30000); logl(0,"servicio",r,H.count); if(r<0){ load(H.start); state(0,H.posMs,r); return; }
-  on=1; fails=0; if(play(H.start,H.posMs)<0){ fails=1; next(0); }
+  on=1; fails=0; vbase=-1; if(play(H.start,H.posMs)<0){ fails=1; next(0); }
 }
 static int th(SceSize n,void*a){
   logl(0,"listo",0,0);
-  for(;;){ uint32_t cmd=0; SceUInt to=250000; int r=sceKernelReceiveMsgPipe(pipe_,&cmd,sizeof cmd,1,NULL,on?&to:NULL);
+  uint64_t tt=0; for(;;){ uint32_t cmd=0; SceUInt to=H.res[0]?50000:250000; int r=sceKernelReceiveMsgPipe(pipe_,&cmd,sizeof cmd,1,NULL,on?&to:NULL);
     if(r>=0){ if(cmd==FU_PLAY)start(); else if(cmd==FU_STOP){ int st=0; uint32_t t=0; if(on){ m_status(&st,&t); if(!started&&want)t=want; end("la app retoma",1,t); } else state(0,S.posMs,S.rc); } }
-    else if(on)tick(); else sceKernelDelayThread(250000); }
+    else if(on){ vol(); if(on&&now()-tt>=250000){ tt=now(); tick(); } } else sceKernelDelayThread(250000); }
   return 0;
 }
 int module_start(SceSize n,const void*a){

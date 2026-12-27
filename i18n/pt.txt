@@ -435,3 +435,4 @@ Continuar tocando fora do app
 Daqui em diante não há músicas MP3, M4A, AAC ou WAV
 Não foi possível deixar a música fora do app
 Espere as tarefas terminarem
+Fora do app, volume + + / − − troca de música

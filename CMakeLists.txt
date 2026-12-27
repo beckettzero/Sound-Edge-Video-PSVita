@@ -6,7 +6,7 @@ project(soundedge C CXX ASM)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "[][SOUND EDGE VIDEO][]")
 set(VITA_TITLEID "NWAV00001")
-set(VITA_VERSION "01.80")
+set(VITA_VERSION "01.90")
 # ATTRIBUTE2=12: modo de memoria ampliada
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1")
 set(FF "$ENV{FFMPEG_VITA}" CACHE PATH "FFmpeg compilado para Vita")
@@ -25,6 +25,7 @@ target_link_libraries(soundedge -Wl,--wrap=pthread_create -Wl,--start-group avfo
 vita_create_self(eboot.bin soundedge UNSAFE)
 vita_create_vpk(SOUNDEDGEVIDEO.vpk ${VITA_TITLEID} eboot.bin VERSION ${VITA_VERSION} NAME ${VITA_APP_NAME}
   FILE ${CMAKE_SOURCE_DIR}/build/plugin/fuera.suprx module/fuera.suprx
+  FILE sce_sys/manual/001.png sce_sys/manual/001.png FILE sce_sys/manual/002.png sce_sys/manual/002.png FILE sce_sys/manual/003.png sce_sys/manual/003.png FILE sce_sys/manual/004.png sce_sys/manual/004.png FILE sce_sys/manual/005.png sce_sys/manual/005.png FILE sce_sys/manual/006.png sce_sys/manual/006.png FILE sce_sys/manual/007.png sce_sys/manual/007.png FILE sce_sys/manual/008.png sce_sys/manual/008.png FILE sce_sys/manual/009.png sce_sys/manual/009.png FILE sce_sys/manual/010.png sce_sys/manual/010.png FILE sce_sys/manual/011.png sce_sys/manual/011.png FILE sce_sys/manual/012.png sce_sys/manual/012.png FILE sce_sys/manual/013.png sce_sys/manual/013.png FILE sce_sys/manual/014.png sce_sys/manual/014.png FILE sce_sys/manual/015.png sce_sys/manual/015.png
   FILE sce_sys/icon0.png sce_sys/icon0.png FILE sce_sys/pic0.png sce_sys/pic0.png
   FILE sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png FILE sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
   FILE sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml

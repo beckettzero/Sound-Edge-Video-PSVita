@@ -37,6 +37,7 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Ocho temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
 - **12 idiomas:** English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Bahasa Indonesia, Deutsch, 日本語 y 한국어. Se elige al abrir la app por primera vez y se cambia en AJUSTES.
+- **Música fuera de la app:** la lista sigue en LiveArea o con un juego abierto.
 - Sigue sonando con la pantalla apagada, y L / R cambian de pista sin encenderla.
 
 ## Instalar
@@ -49,6 +50,9 @@ Reproductor, conversor y editor de música y video para PS Vita.
 Se instala encima de las versiones anteriores (NEONWAVE y CYBERSOUND) y conserva listas y ajustes.
 
 ## Controles
+
+El instructivo completo está en el librito de LiveArea.
+
 | Dónde | Botón | Acción |
 |---|---|---|
 | Todo | L / R | Cambiar de pestaña |
@@ -65,6 +69,7 @@ Se instala encima de las versiones anteriores (NEONWAVE y CYBERSOUND) y conserva
 | Solo fondo | X, Cuadrado, Izq / Der | Pausa, cambiar fondo, cambiar pista |
 | Solo fondo | O | Volver a los controles |
 | Pantalla apagada | L / R o Izq / Der | Pista anterior / siguiente |
+| Fuera de la app | Volumen + + / - - | Pista siguiente / anterior |
 | Pantalla apagada | Cualquier otro botón | Encender la pantalla |
 | Formularios | Izq / Der, L / R | Cambio fino, cambio grande |
 
@@ -79,11 +84,17 @@ También funciona con la pantalla táctil.
 
 ## Limitaciones
 
+- Fuera de la app, con el volumen al máximo + + no cambia de canción, y al mínimo tampoco - -.
 - El botón de encendido suspende la consola y detiene la música. Para seguir oyendo, usa la opción de apagar pantalla.
 - Convertir o editar video tarda; "MP4 MPEG-4" y una resolución baja van más rápido.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**1.9**
+- **Volumen para cambiar de canción** con la música fuera de la app: + + pasa a la siguiente y - - a la anterior. Un toque, tres o más, o dejarlo presionado cambian el volumen como siempre. Se apaga en AJUSTES > SISTEMA.
+- **Instructivo en el librito de LiveArea**, en español e inglés.
+- **Logo nuevo:** `[][ onda ][]` en el ícono, LiveArea, la portada y dentro de la app.
 
 **1.8**
 - **Música fuera de la app:** en SONANDO, △ y "Seguir sonando fuera de la app". La app se cierra y la lista sigue en LiveArea o con un juego abierto. Al abrirla de nuevo continúa en la misma canción y minuto.
@@ -123,7 +134,7 @@ scripts/build_vita.sh     # build/vita/SOUNDEDGEVIDEO.vpk
 
 Los textos están en `i18n/`, un archivo por idioma y la misma línea en todos; la clave es `es.txt`. Para corregir una traducción edita su archivo y ejecuta `i18n.py` con las fuentes Hind Medium y Noto Sans CJK. Las traducciones las hizo una IA: las correcciones de hablantes nativos son bienvenidas.
 
-`art.py` genera el arte de LiveArea y `sfx.py` los sonidos. `scripts/build_host.sh` crea una versión de prueba para Linux.
+`art.py` genera el arte de LiveArea, `manual.py` el instructivo y `sfx.py` los sonidos. `scripts/build_host.sh` crea una versión de prueba para Linux.
 
 ## Licencia y créditos
 
