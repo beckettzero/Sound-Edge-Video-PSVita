@@ -25,6 +25,7 @@ Music and video player, converter and editor for PS Vita.
 - **Covers and tags**, M3U8 playlists, favorites, 10-band equalizer and sleep timer.
 - **Equalizer per song:** each song can remember its own; the rest use the general one.
 - **Whole folders to a playlist**, new or existing, subfolders included and without duplicates.
+- **Music outside the app:** △ in NOW PLAYING, then "Keep playing outside the app". The app closes and the list goes on in LiveArea or during games (MP3, M4A, AAC and WAV, no equalizer).
 - **Five backgrounds** that react to the music, eight sound themes and ten color palettes plus your own.
 - **12 languages**, chosen on first launch and changed in SETTINGS.
 - Keeps playing with the screen off; L / R change tracks without turning it on.

@@ -431,3 +431,7 @@ Memakai yang umum
 Putar seluruh folder
 Tambahkan seluruh folder ke daftar
 %d baru, %d sudah ada
+Tetap putar di luar aplikasi
+Mulai dari sini tidak ada lagu MP3, M4A, AAC, atau WAV
+Musik tidak bisa diputar di luar aplikasi
+Tunggu sampai tugas selesai

@@ -431,3 +431,7 @@ Uses the general one
 Play the whole folder
 Add the whole folder to a playlist
 %d new, %d already there
+Keep playing outside the app
+No MP3, M4A, AAC or WAV songs from here on
+Could not leave the music playing outside the app
+Wait for the tasks to finish

@@ -1,6 +1,7 @@
 // SOUND EDGE VIDEO - interfaz
 #include "gfx.h"
 #include "player.h"
+#include "bg.h"
 #include "convert.h"
 #include "sfx.h"
 #include "lang.h"
@@ -9,7 +10,7 @@
 #include <strings.h>
 #include <stdlib.h>
 #include <math.h>
-#define VERSION "1.7"
+#define VERSION "1.8"
 static uint32_t held,down,rep; static int64_t rt; static RawIn in; static int tp,tdn,tap,drag; static float tx0,ty0,dy; static double T; static float dt=1/60.f;
 #define D(k) (down&(k))
 #define R(k) (rep&(k))
@@ -153,7 +154,20 @@ static void act_nocover(void){J.cover_mode=2;set_edt(NULL);}
 static void act_tags(void){J.settags=1;int same=!strcmp(P.path,J.in)&&P.state!=PS_IDLE;if(same)player_stop();if(conv_add(&J)<0){toast(MAG,tr("La cola está llena"));return;}toast(GREEN,tr("Guardando etiquetas y portada..."));modal=MO_NONE;tab=TB_JOBS;}
 static void form_tags(const char*p){nmulti=0;jinit(p,JK_TAGS);AVFormatContext*f=m_open(p,NULL,NULL,0);set_edt(f?m_cover(f,p,256):NULL);m_close(&f);form_new(tr("PORTADA Y ETIQUETAS"));fld(tr("Título"),FT_TXT,J.title);fld(tr("Artista"),FT_TXT,J.artist);fld(tr("Álbum"),FT_TXT,J.album);fbtn(tr("ELEGIR IMAGEN DE PORTADA"),act_cover);fbtn(tr("QUITAR PORTADA"),act_nocover);fbtn(tr("GUARDAR EN EL ARCHIVO"),act_tags);}
 // ---------- menu contextual
-enum{A_PLAY=1,A_MUSIC,A_ADDPL,A_FAV,A_CAUD,A_CVID,A_EDIT,A_TAGS,A_INFO,A_REN,A_DEL,A_MARKALL,A_PLFOLDER,A_SCREEN,A_VIZ,A_SLEEP,A_ATRACK,A_AVIDEO,A_ASPECT,A_UP,A_DOWN,A_RMPL,A_DELPL,A_NEWPL,A_RENPL,A_SUFFLE,A_REPEAT,A_BARE,A_VEDIT,A_EQ,A_DIRPLAY,A_ADDDIR,A_ADDCWD};
+// ---------- relevo con el sistema: la cola pasa al reproductor de la consola y la app se cierra
+static int leave;static double pendpos;static int pendk=-1;
+static void outside_path(char*p){snprintf(p,PL,"%s/fuera.m3u8",plat_root());}
+static void go_out(void){
+  if(conv_busy()){toast(YEL,"%s",tr("Espera a que terminen las tareas"));return;}
+  if(!nQ||iQ<0)return;int lo=oi>100?oi-100:0,n=0,st=-1;BgTrack*t=calloc(1000,sizeof*t);if(!t)return;
+  for(int i=lo;i<nQ&&n<1000;i++){const char*f=Q[ord[i]];if(!bg_plays(f))continue;if(st<0&&i>=oi)st=n;t[n].id=ord[i];t[n].path=f;n++;}
+  if(st<0){toast(MAG,"%s",tr("Desde aquí no hay canciones MP3, M4A, AAC o WAV"));free(t);return;}
+  double pos=0;if(t[st].id==iQ){pos=player_pos();t[st].dur=P.info.dur;}
+  char p[PL];outside_path(p);SL l={0};for(int i=0;i<nQ;i++)sl_add(&l,Q[i]);m3u_save(p,&l);sl_clear(&l);free(l.a);
+  int was=P.state==PS_PLAY;player_pause(1);plat_bgm(0);if(bg_hand(t,n,st,pos,cfg.repeat)<0){if(was)player_pause(0);toast(MAG,"%s",tr("No se pudo dejar la música fuera de la app"));}else leave=1;free(t);}
+// Al abrir: si el sistema tenia nuestra cola, la detiene y seguimos donde iba
+static void come_back(void){int id=0;double pos=0;if(!bg_take(&id,&pos))return;char p[PL];outside_path(p);SL l={0};m3u_load(p,&l);if(id>=0&&id<l.n){q_clear();for(int i=0;i<l.n;i++)q_add(l.a[i]);iQ=id;q_order();pendk=id;pendpos=pos;}sl_clear(&l);free(l.a);}
+enum{A_PLAY=1,A_MUSIC,A_ADDPL,A_FAV,A_CAUD,A_CVID,A_EDIT,A_TAGS,A_INFO,A_REN,A_DEL,A_MARKALL,A_PLFOLDER,A_SCREEN,A_VIZ,A_SLEEP,A_ATRACK,A_AVIDEO,A_ASPECT,A_UP,A_DOWN,A_RMPL,A_DELPL,A_NEWPL,A_RENPL,A_SUFFLE,A_REPEAT,A_BARE,A_VEDIT,A_EQ,A_DIRPLAY,A_ADDDIR,A_ADDCWD,A_OUT};
 static int m_from;
 static void collect(void){free(multi);multi=NULL;nmulti=0;if(tab==TB_EXP){int c=0;for(int i=0;i<nE;i++)c+=E_[i].mark;if(c){multi=malloc(c*PL);for(int i=0;i<nE;i++)if(E_[i].mark&&!E_[i].dir)epath(i,multi[nmulti++]);}}}
 static void do_del(void){char p[PL];if(nmulti>1){int k=0;for(int i=0;i<nmulti;i++){int z=plat_remove(multi[i])>=0;k+=z;if(z)eq_del(eq_find(multi[i]));}toast(GREEN,tr("%d archivos borrados"),k);}else{strcpy(p,tgt);if(!strcmp(P.path,p))player_stop();int ok=plat_remove(p)>=0||!plat_exists(p);if(ok)eq_del(eq_find(p));toast(ok?GREEN:MAG,"%s",ok?tr("Archivo borrado"):tr("No se pudo borrar"));}int s=sE;char d[PL];strcpy(d,cwd);browse(d);sE=s<nE?s:nE?nE-1:0;}
@@ -187,14 +201,14 @@ static void ctx_cb(int id){switch(id){
   case A_CAUD:form_audio(nmulti>1?multi[0]:tgt);break;case A_CVID:form_video(nmulti>1?multi[0]:tgt);break;case A_EDIT:form_edit(tgt);break;case A_VEDIT:form_vedit(tgt);break;case A_TAGS:form_tags(tgt);break;case A_INFO:show_info(tgt);break;
   case A_REN:{char s[256];stem_of(tgt,s,256);ime(trk("Nuevo nombre"),s,do_ren);break;} case A_DEL:{char s[420];if(nmulti>1)snprintf(s,420,tr("%d archivos marcados. No se puede deshacer."),nmulti);else snprintf(s,420,tr("%.200s. No se puede deshacer."),base_of(tgt));confirm(tr("¿BORRAR?"),s,do_del);break;}
   case A_MARKALL:{int all=1;for(int i=0;i<nE;i++)if(!E_[i].dir&&!E_[i].mark)all=0;for(int i=0;i<nE;i++)if(!E_[i].dir)E_[i].mark=!all;break;}
-  case A_EQ:form_eq();break;case A_ADDCWD:snprintf(tgt,PL,"%s",cwd);ctx_cb(A_ADDDIR);break;case A_DIRPLAY:case A_ADDDIR:collect_dir(tgt);if(!nmulti){toast(YEL,"%s",tr("Nada que reproducir aquí"));break;}if(id==A_ADDDIR)menu_addpl();else{SL l={0};for(int i=0;i<nmulti;i++)sl_add(&l,multi[i]);play_sl(&l,0,0);tab=TB_PLAY;sl_clear(&l);free(l.a);}break;case A_SCREEN:screen_set(1);break;case A_BARE:bare_set(1);break;case A_VIZ:cfg.viz=(cfg.viz+1)%6;toast(CYAN,tr("Fondo: %s"),tr(vzn[cfg.viz]));cfg_save();break; case A_SLEEP:menu_new(tr("TEMPORIZADOR"),sleep_cb);menu_it(0,tr("Apagado"));menu_it(15,tr("15 minutos"));menu_it(30,tr("30 minutos"));menu_it(45,tr("45 minutos"));menu_it(60,tr("1 hora"));menu_it(90,tr("1 hora y media"));break;
+  case A_EQ:form_eq();break;case A_OUT:go_out();break;case A_ADDCWD:snprintf(tgt,PL,"%s",cwd);ctx_cb(A_ADDDIR);break;case A_DIRPLAY:case A_ADDDIR:collect_dir(tgt);if(!nmulti){toast(YEL,"%s",tr("Nada que reproducir aquí"));break;}if(id==A_ADDDIR)menu_addpl();else{SL l={0};for(int i=0;i<nmulti;i++)sl_add(&l,multi[i]);play_sl(&l,0,0);tab=TB_PLAY;sl_clear(&l);free(l.a);}break;case A_SCREEN:screen_set(1);break;case A_BARE:bare_set(1);break;case A_VIZ:cfg.viz=(cfg.viz+1)%6;toast(CYAN,tr("Fondo: %s"),tr(vzn[cfg.viz]));cfg_save();break; case A_SLEEP:menu_new(tr("TEMPORIZADOR"),sleep_cb);menu_it(0,tr("Apagado"));menu_it(15,tr("15 minutos"));menu_it(30,tr("30 minutos"));menu_it(45,tr("45 minutos"));menu_it(60,tr("1 hora"));menu_it(90,tr("1 hora y media"));break;
   case A_ATRACK:{int n=P.info.natr;if(n>1){double t=player_pos();int k=(P.atrack<0?0:P.atrack)+1;k%=n;int ao=P.audio_only;player_open(P.path,t,ao,k);toast(CYAN,tr("Pista de audio %d de %d"),k+1,n);}break;} case A_AVIDEO:player_set_audio_only(!P.audio_only);break; case A_ASPECT:cfg.aspect=(cfg.aspect+1)%3;toast(CYAN,cfg.aspect==0?tr("Ajustar a pantalla"):cfg.aspect==1?tr("Recortar para llenar"):tr("Estirar"));cfg_save();break;
   case A_UP:case A_DOWN:{int k=sI+(id==A_UP?-1:1);if(k>=0&&k<PI.n){char*t=PI.a[k];PI.a[k]=PI.a[sI];PI.a[sI]=t;sI=k;pl_savei();}break;} case A_RMPL:if(sI<PI.n){free(PI.a[sI]);memmove(PI.a+sI,PI.a+sI+1,(PI.n-sI-1)*sizeof(char*));PI.n--;if(sI>=PI.n&&sI)sI--;pl_savei();}break;
   case A_NEWPL:ime(trk("Nombre de la lista"),"",newpl_empty);break;case A_DELPL:confirm(tr("¿BORRAR LISTA?"),plname,delpl);break;case A_RENPL:ime(trk("Nuevo nombre"),plname,renpl);break; } (void)act_mode;}
 static void ctx_file(const char*p){snprintf(tgt,PL,"%s",p);collect();m_from=tab;int v=is_video(p),a=is_audio(p);char t[160];if(nmulti>1)snprintf(t,160,tr("%d ARCHIVOS MARCADOS"),nmulti);else snprintf(t,150,"%.140s",base_of(p));if(nmulti==1){strcpy(tgt,multi[0]);v=is_video(tgt);a=is_audio(tgt);nmulti=0;snprintf(t,150,"%.140s",base_of(tgt));}menu_new(t,ctx_cb);
   if(nmulti>1){int av=1;for(int i=0;i<nmulti;i++)if(!is_video(multi[i]))av=0;menu_it(A_ADDPL,tr("Añadir a lista de reproducción"));menu_it(A_CAUD,av?tr("Extraer audio / convertir"):tr("Convertir a otro formato de audio"));if(av)menu_it(A_CVID,tr("Convertir a otro formato de video"));menu_it(A_MARKALL,tr("Marcar / desmarcar todo"));menu_it(A_DEL,tr("Borrar"));return;}
   if(tab!=TB_PLAY&&(v||a))menu_it(A_PLAY,tr("Reproducir")); if(v&&tab!=TB_PLAY)menu_it(A_MUSIC,tr("Reproducir video como música"));
-  if(tab==TB_PLAY){menu_it(A_SCREEN,tr("Apagar pantalla y seguir sonando"));if(P.has_video)menu_it(A_AVIDEO,P.audio_only?tr("Ver el video"):tr("Escuchar como música (sin video)"));if(!P.has_video||P.audio_only)menu_it(A_BARE,tr("Ver solo el fondo"));if(!P.has_video||P.audio_only)menu_it(A_VIZ,tr("Cambiar fondo: %s"),tr(vzn[cfg.viz]));else menu_it(A_ASPECT,tr("Pantalla: %s"),cfg.aspect==0?tr("ajustar"):cfg.aspect==1?tr("llenar"):tr("estirar"));if(P.info.natr>1)menu_it(A_ATRACK,tr("Cambiar pista de audio"));menu_it(A_EQ,tr("Ecualizador de esta canción"));menu_it(A_SLEEP,tr("Temporizador para dormir"));}
+  if(tab==TB_PLAY){menu_it(A_OUT,tr("Seguir sonando fuera de la app"));menu_it(A_SCREEN,tr("Apagar pantalla y seguir sonando"));if(P.has_video)menu_it(A_AVIDEO,P.audio_only?tr("Ver el video"):tr("Escuchar como música (sin video)"));if(!P.has_video||P.audio_only)menu_it(A_BARE,tr("Ver solo el fondo"));if(!P.has_video||P.audio_only)menu_it(A_VIZ,tr("Cambiar fondo: %s"),tr(vzn[cfg.viz]));else menu_it(A_ASPECT,tr("Pantalla: %s"),cfg.aspect==0?tr("ajustar"):cfg.aspect==1?tr("llenar"):tr("estirar"));if(P.info.natr>1)menu_it(A_ATRACK,tr("Cambiar pista de audio"));menu_it(A_EQ,tr("Ecualizador de esta canción"));menu_it(A_SLEEP,tr("Temporizador para dormir"));}
   if(a||v){menu_it(A_FAV,tr("Favorito  (poner / quitar)"));menu_it(A_ADDPL,tr("Añadir a lista de reproducción"));menu_it(A_CAUD,v?tr("Extraer audio / convertir a música"):tr("Convertir a otro formato"));} if(v)menu_it(A_CVID,tr("Convertir a otro formato de video")); if(v)menu_it(A_VEDIT,tr("Editar video: cortar, alargar, unir, otro audio")); if(a)menu_it(A_EDIT,tr("Recortar, alargar y fundidos")); if(a)menu_it(A_TAGS,tr("Portada y etiquetas")); if(a||v)menu_it(A_INFO,tr("Información"));
   if(tab==TB_LIST){menu_it(A_UP,tr("Subir en la lista"));menu_it(A_DOWN,tr("Bajar en la lista"));menu_it(A_RMPL,tr("Quitar de la lista"));} if(tab==TB_EXP){menu_it(A_MARKALL,tr("Marcar todo"));menu_it(A_ADDCWD,tr("Añadir toda la carpeta a una lista"));menu_it(A_REN,tr("Renombrar"));menu_it(A_DEL,tr("Borrar"));}}
 static void ctx_dir(const char*p){snprintf(tgt,PL,"%s",p);m_from=tab;nmulti=0;menu_new(base_of(p),ctx_cb);menu_it(A_DIRPLAY,tr("Reproducir toda la carpeta"));menu_it(A_ADDDIR,tr("Añadir toda la carpeta a una lista"));}
@@ -393,8 +407,9 @@ int main(int c,char**v){
   plat_init();av_log_set_level(AV_LOG_QUIET);srand((unsigned)plat_us());if(text_init()<0){}char p[PL];snprintf(p,PL,"%s/listas",plat_root());plat_mkdir(p);snprintf(p,PL,"%s/convertidos",plat_root());plat_mkdir(p);
   lang_set(plat_syslang());cfg_load();langix=lang;eq_load();pal_load();sfx_init();player_init();conv_init();pl_scan();set_build();for(int i=0;i<n_afmts;i++)afn[i]=afmts[i].name;for(int i=0;i<n_vfmts;i++)vfn[i]=vfmts[i].name;
   if(cfg.dir[0]&&plat_exists(cfg.dir))browse(cfg.dir);else{char d[PL];join(d,PL,plat_drives()[0],"music");browse(plat_exists(d)?d:plat_drives()[0]);}
-  if(langpend)modal=MO_LANG;int64_t last=plat_us();T=1;int clk=-1,prevj=0;double clkt=0,keept=0,boost=0,darkt=0;int wakef=0;int laststate=0;
-  while(plat_running()){
+  come_back();if(langpend)modal=MO_LANG;int64_t last=plat_us();T=1;int clk=-1,prevj=0;double clkt=0,keept=0,boost=0,darkt=0;int wakef=0;int laststate=0;
+  while(plat_running()&&!leave){
+    if(pendk>=0&&in_st>1){int k=pendk;pendk=-1;player_open(Q[k],pendpos,0,-1);eq_track();tab=TB_PLAY;}
     Snap s0=snap();int64_t n=plat_us();dt=(n-last)/1e6f;last=n;if(dt>.1f)dt=.1f;T+=dt;ph+=dt*(1.2f+bass*3.5f);input();if(in_st<2){if(in_st&&(down||tap)){in_st=2;sfx_load_rest();}down=0;rep=0;tap=0;}
     // avance automatico y errores
     if(P.state==PS_END&&!advance_guard){advance_guard=1;int m=P.audio_only;(void)m;lastfail=0;q_step(1,1);} if(P.state==PS_ERROR&&laststate!=PS_ERROR){toast(MAG,"%.300s",tr(P.err));if(nQ>1&&cfg.repeat!=2&&++lastfail<4&&lastfail<nQ)q_step(1,1);}if(P.state==PS_PLAY)lastfail=0;laststate=P.state;

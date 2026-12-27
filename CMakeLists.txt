@@ -2,16 +2,16 @@ cmake_minimum_required(VERSION 3.10)
 if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
   set(CMAKE_TOOLCHAIN_FILE "$ENV{VITASDK}/share/vita.toolchain.cmake" CACHE PATH "toolchain")
 endif()
-project(soundedge C CXX)
+project(soundedge C CXX ASM)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "[][SOUND EDGE VIDEO][]")
 set(VITA_TITLEID "NWAV00001")
-set(VITA_VERSION "01.70")
+set(VITA_VERSION "01.80")
 # ATTRIBUTE2=12: modo de memoria ampliada
-set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1 -d ATTRIBUTE2=12")
+set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1")
 set(FF "$ENV{FFMPEG_VITA}" CACHE PATH "FFmpeg compilado para Vita")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -std=gnu11 -mcpu=cortex-a9 -mfpu=neon -ffast-math -fno-finite-math-only -Wall -Wno-misleading-indentation -Wno-unused-function -Wno-format-truncation -Wno-stringop-truncation -Wl,-q")
-add_executable(soundedge src/ui.c src/gfx.c src/media.c src/player.c src/convert.c src/sfx.c src/lang.c src/plat_vita.c)
+add_executable(soundedge src/ui.c src/gfx.c src/media.c src/player.c src/convert.c src/sfx.c src/lang.c src/bg.c src/plat_vita.c plugin/link_stub.S)
 target_include_directories(soundedge PRIVATE ${FF}/include ${VITASDK}/arm-vita-eabi/include/freetype2)
 target_link_directories(soundedge PRIVATE ${FF}/lib)
 set_target_properties(soundedge PROPERTIES LINKER_LANGUAGE CXX)
@@ -24,6 +24,7 @@ target_link_libraries(soundedge -Wl,--wrap=pthread_create -Wl,--start-group avfo
 # UNSAFE: permisos ampliados; sin esto HENkaku oculta ux0:music y ux0:video
 vita_create_self(eboot.bin soundedge UNSAFE)
 vita_create_vpk(SOUNDEDGEVIDEO.vpk ${VITA_TITLEID} eboot.bin VERSION ${VITA_VERSION} NAME ${VITA_APP_NAME}
+  FILE ${CMAKE_SOURCE_DIR}/build/plugin/fuera.suprx module/fuera.suprx
   FILE sce_sys/icon0.png sce_sys/icon0.png FILE sce_sys/pic0.png sce_sys/pic0.png
   FILE sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png FILE sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
   FILE sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml

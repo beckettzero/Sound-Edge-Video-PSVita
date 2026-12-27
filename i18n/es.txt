@@ -431,3 +431,7 @@ Usa el general
 Reproducir toda la carpeta
 Añadir toda la carpeta a una lista
 %d nuevas, %d ya estaban
+Seguir sonando fuera de la app
+Desde aquí no hay canciones MP3, M4A, AAC o WAV
+No se pudo dejar la música fuera de la app
+Espera a que terminen las tareas

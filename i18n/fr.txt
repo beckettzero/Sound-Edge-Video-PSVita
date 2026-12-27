@@ -431,3 +431,7 @@ Utilise l'égaliseur général
 Lire tout le dossier
 Ajouter tout le dossier à une liste
 %d ajoutées, %d déjà présentes
+Continuer hors de l’application
+Aucune chanson MP3, M4A, AAC ou WAV à partir d'ici
+Impossible de laisser la musique hors de l’application
+Attendez la fin des tâches

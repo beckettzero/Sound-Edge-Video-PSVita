@@ -85,6 +85,12 @@ También funciona con la pantalla táctil.
 
 ## Cambios
 
+**1.8**
+- **Música fuera de la app:** en SONANDO, △ y "Seguir sonando fuera de la app". La app se cierra y la lista sigue en LiveArea o con un juego abierto. Al abrirla de nuevo continúa en la misma canción y minuto.
+- Fuera de la app suenan MP3, M4A, AAC y WAV, sin ecualizador. Algunos juegos pueden silenciar la música.
+- Usa un reproductor mínimo (`plugin/`, unos 30 KB en memoria) que solo se carga al pedirlo, no toca `config.txt` y desaparece al reiniciar.
+- La app ya no pide memoria extendida a la consola.
+
 **1.7**
 - **Ecualizador por canción:** el botón del ecualizador en SONANDO abre su panel. Al cambiar un valor, esa canción guarda el suyo y se aplica solo cada vez que suena; las demás usan el general. Se guardan en `ux0:data/SOUNDEDGE/ecualizador.txt`.
 - **Carpetas completas a una lista:** △ sobre una carpeta, o sobre una canción para toda su carpeta. Incluye subcarpetas, sirve para una lista nueva o existente y no repite canciones.
@@ -122,5 +128,7 @@ Los textos están en `i18n/`, un archivo por idioma y la misma línea en todos; 
 ## Licencia y créditos
 
 GPL v3 (ver `LICENSE`), porque incluye x264 y FFmpeg en modo GPL.
+
+El uso del servicio de música de la consola sigue a [playstation-shell-companion](https://github.com/Breezyslasher/playstation-shell-companion) (GPL v3) y libShellAudio.
 
 Usa FFmpeg, x264, LAME, Opus, Vorbis, libopenmpt, game-music-emu, FreeType y vita2d. El soporte de FFmpeg para Vita viene del parche de [wiliwili](https://github.com/xfangfang/wiliwili). Tipografías: Chakra Petch, Orbitron, Share Tech Mono, Droid Sans Fallback, DejaVu, Hind y Noto Sans CJK; sus licencias están en `licencias/`.

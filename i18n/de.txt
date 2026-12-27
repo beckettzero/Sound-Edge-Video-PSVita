@@ -431,3 +431,7 @@ Nutzt den allgemeinen
 Ganzen Ordner abspielen
 Ganzen Ordner zu Liste hinzufügen
 %d neu, %d schon vorhanden
+Außerhalb der App weiterspielen
+Ab hier keine Lieder in MP3, M4A, AAC oder WAV
+Musik konnte nicht außerhalb der App weiterlaufen
+Warte, bis die Aufgaben fertig sind
