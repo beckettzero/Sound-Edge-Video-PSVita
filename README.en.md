@@ -25,7 +25,10 @@ Music and video player, converter and editor for PS Vita.
 - **Covers and tags**, M3U8 playlists, favorites, 10-band equalizer and sleep timer.
 - **Equalizer per song:** each song can remember its own; the rest use the general one.
 - **Whole folders to a playlist**, new or existing, subfolders included and without duplicates.
-- **Music outside the app:** △ in PLAYING, then "Keep playing outside the app". The app closes and the list goes on in LiveArea or during games (MP3, M4A, AAC and WAV, no equalizer). Volume + + / - - changes song.
+- **Music outside the app:** △ in PLAYING, then "Keep playing outside the app". The app closes and the list goes on in LiveArea or during games (MP3, M4A, AAC and WAV, no equalizer). It can start by itself when you press PS. O + right / left changes song.
+- **Music over Wi-Fi (FTP):** play what is on your PC without copying it, or turn the Vita into an FTP server. Others can read, add and replace files, never delete. Only inside the app.
+- **Video color:** nine filters plus brightness, contrast, saturation, temperature and tint.
+- **Covers for many files:** one image for a whole folder, the selected files or a single one.
 - **Manual** in the LiveArea booklet, in Spanish and English.
 - **Five backgrounds** that react to the music, eight sound themes and ten color palettes plus your own.
 - **12 languages**, chosen on first launch and changed in SETTINGS.
@@ -42,6 +45,7 @@ It installs over previous versions and keeps playlists and settings.
 
 ## Notes
 
-- The power button suspends the console and stops the music. To keep listening, use the screen-off option.
+- To listen with the screen off, use the screen-off option instead of the power button.
+- FTP is not encrypted. Use it on your home network.
 - Texts live in `i18n/`, one file per language, same line in every file. The translations were made by an AI, so corrections from native speakers are welcome.
 - Controls, build steps and credits are in the [Spanish README](README.md). License: GPL v3.

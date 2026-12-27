@@ -435,4 +435,101 @@ Continuer hors de l’application
 Aucune chanson MP3, M4A, AAC ou WAV à partir d'ici
 Impossible de laisser la musique hors de l’application
 Attendez la fin des tâches
-Hors de l'application, volume + + / − − change de chanson
+Hors de l'application, O + ← / → change de chanson
+En quittant, continuer hors de l'application
+Annulé
+Mot de passe
+Connectez la Vita au Wi-Fi
+Se connecter à un serveur FTP...
+Connexions : %d
+Faire de la Vita un serveur FTP...
+Adresse ou IP
+Le serveur ne permet pas d'avancer
+Le serveur ne répond pas
+Activé
+Envoi :
+Ce serveur n'est plus enregistré
+Il manque l'adresse
+Le PC, le téléphone ou le serveur doit être sur le même Wi-Fi. Le mot de passe est enregistré sans chiffrement.
+La Vita était un serveur FTP
+La musique par FTP ne joue que dans l'application
+Terminé :
+Adresse introuvable
+Impossible d'ouvrir ce dossier
+Impossible d'activer le serveur
+Nom à enregistrer
+Port
+Réception :
+Serveur activé
+Serveur retiré
+Lecture par FTP : %.150s
+Utilisateur
+Utilisateur ou mot de passe incorrect
+X  Reprendre
+O  Non
+Il y a déjà 12 serveurs enregistrés
+Connexion impossible
+WI-FI ET FTP
+SE CONNECTER À UN FTP
+FAIRE DE LA VITA UN FTP
+LA VITA COMME SERVEUR FTP
+SE CONNECTER
+SUPPRIMER CE SERVEUR
+REPRENDRE LA CONNEXION ?
+Connexion...
+Sur votre PC ou téléphone, ouvrez :
+Écoutez la musique d'un autre appareil
+Copiez de la musique sur la Vita ou écoutez-la d'un autre appareil
+On peut écouter, envoyer ou remplacer, pas supprimer
+DOSSIER : %.200s
+Dossier hôte : %.150s
+Ouvrez le dossier et appuyez sur □
+CHOISISSEZ LE DOSSIER HÔTE
+Choisissez un dossier dans la mémoire
+Utiliser ce dossier
+Ce dossier n'existe plus
+Chargement de la musique...
+Musique en lecture
+Masquer ?
+Impossible de charger la musique
+COULEUR DE LA VIDÉO
+Couleur de la vidéo
+Couleur de la vidéo : %s
+Filtre
+Cinéma
+Vif
+Film sombre
+Chaud
+Froid
+Nuit
+Noir et blanc
+Sépia
+Néon
+Contraste
+Température
+Teinte
+REVENIR À L'ORIGINAL
+Pochette dans %d fichiers, %d échecs
+Pochette enregistrée dans %d fichiers
+ENREGISTRER DANS %d FICHIERS
+Image trop petite : minimum 120x120
+Enregistrement des pochettes...
+Choisissez d'abord l'image
+Aucun fichier de ce type
+Sera enregistrée dans %d fichiers et remplace la pochette actuelle.
+CHANGER LA POCHETTE ?
+X  Changer
+Musique
+Vidéos
+Musique et vidéos
+%d fichiers
+CHANGER LA POCHETTE
+CHOISIR L'IMAGE
+Appliquer à
+Inclure les sous-dossiers
+Changer la pochette de tout le dossier
+Changer la pochette
+JPG, PNG, WEBP ou BMP
+Recadrée au centre, 600x600
+Enregistrée dans chaque chanson (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+Pour les vidéos et autres formats, elle reste comme image à côté du fichier.

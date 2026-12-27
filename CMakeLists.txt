@@ -6,12 +6,12 @@ project(soundedge C CXX ASM)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 set(VITA_APP_NAME "[][SOUND EDGE VIDEO][]")
 set(VITA_TITLEID "NWAV00001")
-set(VITA_VERSION "01.90")
+set(VITA_VERSION "02.00")
 # ATTRIBUTE2=12: modo de memoria ampliada
-set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1")
+set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1 -d ATTRIBUTE=0x88008")
 set(FF "$ENV{FFMPEG_VITA}" CACHE PATH "FFmpeg compilado para Vita")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -std=gnu11 -mcpu=cortex-a9 -mfpu=neon -ffast-math -fno-finite-math-only -Wall -Wno-misleading-indentation -Wno-unused-function -Wno-format-truncation -Wno-stringop-truncation -Wl,-q")
-add_executable(soundedge src/ui.c src/gfx.c src/media.c src/player.c src/convert.c src/sfx.c src/lang.c src/bg.c src/plat_vita.c plugin/link_stub.S)
+add_executable(soundedge src/ui.c src/gfx.c src/media.c src/player.c src/convert.c src/sfx.c src/lang.c src/bg.c src/net.c src/vcolor.c src/plat_vita.c plugin/link_stub.S)
 target_include_directories(soundedge PRIVATE ${FF}/include ${VITASDK}/arm-vita-eabi/include/freetype2)
 target_link_directories(soundedge PRIVATE ${FF}/lib)
 set_target_properties(soundedge PROPERTIES LINKER_LANGUAGE CXX)
@@ -20,12 +20,12 @@ target_link_libraries(soundedge -Wl,--wrap=pthread_create -Wl,--start-group avfo
   vita2d freetype png jpeg bz2 z m pthread stdc++
   SceShaccCg_stub_weak SceGxm_stub SceDisplay_stub SceCtrl_stub SceTouch_stub SceAudio_stub SceAudiodec_stub SceVideodec_stub SceCodecEngine_stub
   ScePower_stub SceAVConfig_stub SceRegistryMgr_stub SceRtc_stub SceAppMgr_stub SceAppUtil_stub SceSysmodule_stub SceCommonDialog_stub SceIme_stub SceShellSvc_stub ScePgf_stub ScePvf_stub
-  SceKernelThreadMgr_stub SceKernelModulemgr_stub SceLibKernel_stub SceNet_stub SceNetCtl_stub)
+  SceKernelThreadMgr_stub SceKernelModulemgr_stub SceLibKernel_stub SceNet_stub SceNetCtl_stub SceNotificationUtil_stub)
 # UNSAFE: permisos ampliados; sin esto HENkaku oculta ux0:music y ux0:video
 vita_create_self(eboot.bin soundedge UNSAFE)
 vita_create_vpk(SOUNDEDGEVIDEO.vpk ${VITA_TITLEID} eboot.bin VERSION ${VITA_VERSION} NAME ${VITA_APP_NAME}
   FILE ${CMAKE_SOURCE_DIR}/build/plugin/fuera.suprx module/fuera.suprx
-  FILE sce_sys/manual/001.png sce_sys/manual/001.png FILE sce_sys/manual/002.png sce_sys/manual/002.png FILE sce_sys/manual/003.png sce_sys/manual/003.png FILE sce_sys/manual/004.png sce_sys/manual/004.png FILE sce_sys/manual/005.png sce_sys/manual/005.png FILE sce_sys/manual/006.png sce_sys/manual/006.png FILE sce_sys/manual/007.png sce_sys/manual/007.png FILE sce_sys/manual/008.png sce_sys/manual/008.png FILE sce_sys/manual/009.png sce_sys/manual/009.png FILE sce_sys/manual/010.png sce_sys/manual/010.png FILE sce_sys/manual/011.png sce_sys/manual/011.png FILE sce_sys/manual/012.png sce_sys/manual/012.png FILE sce_sys/manual/013.png sce_sys/manual/013.png FILE sce_sys/manual/014.png sce_sys/manual/014.png FILE sce_sys/manual/015.png sce_sys/manual/015.png
+  FILE sce_sys/manual/001.png sce_sys/manual/001.png FILE sce_sys/manual/002.png sce_sys/manual/002.png FILE sce_sys/manual/003.png sce_sys/manual/003.png FILE sce_sys/manual/004.png sce_sys/manual/004.png FILE sce_sys/manual/005.png sce_sys/manual/005.png FILE sce_sys/manual/006.png sce_sys/manual/006.png FILE sce_sys/manual/007.png sce_sys/manual/007.png FILE sce_sys/manual/008.png sce_sys/manual/008.png FILE sce_sys/manual/009.png sce_sys/manual/009.png FILE sce_sys/manual/010.png sce_sys/manual/010.png FILE sce_sys/manual/011.png sce_sys/manual/011.png FILE sce_sys/manual/012.png sce_sys/manual/012.png FILE sce_sys/manual/013.png sce_sys/manual/013.png FILE sce_sys/manual/014.png sce_sys/manual/014.png FILE sce_sys/manual/015.png sce_sys/manual/015.png FILE sce_sys/manual/016.png sce_sys/manual/016.png FILE sce_sys/manual/017.png sce_sys/manual/017.png FILE sce_sys/manual/018.png sce_sys/manual/018.png FILE sce_sys/manual/019.png sce_sys/manual/019.png
   FILE sce_sys/icon0.png sce_sys/icon0.png FILE sce_sys/pic0.png sce_sys/pic0.png
   FILE sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png FILE sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
   FILE sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml

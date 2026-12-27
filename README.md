@@ -22,7 +22,11 @@ Reproductor, conversor y editor de música y video para PS Vita.
 
 ![Elegir idioma](docs/idiomas.png)
 
-![Ecualizador por canción](docs/ecualizador.png)
+| Color del video | Portada para toda una carpeta |
+|---|---|
+| ![Color del video](docs/color-video.png) | ![Portadas](docs/portadas.png) |
+| **La Vita como servidor FTP** | **Ecualizador por canción** |
+| ![FTP](docs/ftp.png) | ![Ecualizador](docs/ecualizador.png) |
 
 ## Qué hace
 
@@ -32,7 +36,9 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Convierte** a 23 opciones de audio y 12 de video, nunca arriba de 960x544.
 - **Edita audio:** recorta sobre la onda, inserta silencio, fundidos y volumen.
 - **Edita video:** corta, alarga con negro o imagen congelada, une otro video y reemplaza o mezcla el audio.
-- **Portadas y etiquetas**, listas M3U8, favoritos, ecualizador de 10 bandas y temporizador.
+- **Música por wifi:** cliente y servidor FTP.
+- **Filtros de color** para el video.
+- **Portadas y etiquetas**, también para carpetas completas, listas M3U8, favoritos, ecualizador de 10 bandas y temporizador.
 - **Cinco fondos** que reaccionan a la música y un modo para ver solo el fondo.
 - **Ocho temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
@@ -69,7 +75,7 @@ El instructivo completo está en el librito de LiveArea.
 | Solo fondo | X, Cuadrado, Izq / Der | Pausa, cambiar fondo, cambiar pista |
 | Solo fondo | O | Volver a los controles |
 | Pantalla apagada | L / R o Izq / Der | Pista anterior / siguiente |
-| Fuera de la app | Volumen + + / - - | Pista siguiente / anterior |
+| Fuera de la app | O + Der / Izq | Pista siguiente / anterior |
 | Pantalla apagada | Cualquier otro botón | Encender la pantalla |
 | Formularios | Izq / Der, L / R | Cambio fino, cambio grande |
 
@@ -84,12 +90,25 @@ También funciona con la pantalla táctil.
 
 ## Limitaciones
 
-- Fuera de la app, con el volumen al máximo + + no cambia de canción, y al mínimo tampoco - -.
-- El botón de encendido suspende la consola y detiene la música. Para seguir oyendo, usa la opción de apagar pantalla.
+- Fuera de la app, el juego también recibe O y las flechas. El cambio de canción se puede apagar en AJUSTES > SISTEMA.
+- El FTP no cifra: la clave viaja y se guarda como texto. Úsalo en tu red de casa.
+- En videos, WAV y WMA la portada queda como una imagen junto al archivo.
+- Para oír con la pantalla apagada, usa la opción de apagar pantalla en vez del botón de encendido.
 - Convertir o editar video tarda; "MP4 MPEG-4" y una resolución baja van más rápido.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**2.0**
+- **Música por wifi (FTP):** reproduce lo que está en tu PC o servidor sin copiarlo, o convierte la Vita en servidor FTP para pasarle música. Eliges la carpeta anfitriona; se puede leer, agregar y reemplazar, nunca borrar ni renombrar. Funciona solo dentro de la app y al volver pregunta si se reanuda.
+- **Seguir sonando fuera, automático:** opción en AJUSTES > REPRODUCCIÓN para que la música continúe al presionar PS.
+- **Aviso en LiveArea** con el logo de la app: "Cargando música..." y luego "Música sonando".
+- **O + derecha / izquierda** cambia de canción fuera de la app. Sustituye al gesto con el volumen.
+- **Color del video:** nueve filtros (Cine, Vivo, Película oscura, Noche, Sepia...) y ajuste de brillo, contraste, saturación, temperatura y tinte. No modifica el archivo.
+- **Portadas para muchos archivos:** pon la misma imagen a una carpeta completa, a los marcados o a uno solo.
+- **Pantalla de carga:** la app aparece cuando ya responde fluida. Solo carga los sonidos que usa.
+- Letras y números más gruesos y claros.
+- Corregido: parpadeos ocasionales al dibujar.
 
 **1.9**
 - **Volumen para cambiar de canción** con la música fuera de la app: + + pasa a la siguiente y - - a la anterior. Un toque, tres o más, o dejarlo presionado cambian el volumen como siempre. Se apaga en AJUSTES > SISTEMA.
@@ -141,5 +160,7 @@ Los textos están en `i18n/`, un archivo por idioma y la misma línea en todos; 
 GPL v3 (ver `LICENSE`), porque incluye x264 y FFmpeg en modo GPL.
 
 El uso del servicio de música de la consola sigue a [playstation-shell-companion](https://github.com/Breezyslasher/playstation-shell-companion) (GPL v3) y libShellAudio.
+
+La foto de las capturas (taza de café) viene de scikit-image, de dominio público.
 
 Usa FFmpeg, x264, LAME, Opus, Vorbis, libopenmpt, game-music-emu, FreeType y vita2d. El soporte de FFmpeg para Vita viene del parche de [wiliwili](https://github.com/xfangfang/wiliwili). Tipografías: Chakra Petch, Orbitron, Share Tech Mono, Droid Sans Fallback, DejaVu, Hind y Noto Sans CJK; sus licencias están en `licencias/`.

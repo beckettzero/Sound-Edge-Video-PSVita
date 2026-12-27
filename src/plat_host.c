@@ -1,6 +1,7 @@
 // Backend de PC: rasteriza por software y se maneja con un guion (NW_SCRIPT)
 #include "plat.h"
 #include "lang.h"
+#include "vcolor.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -48,13 +49,13 @@ void gfx_tex(Tex*t,const VT*v,int n,uint32_t c){ if(!t||!draw)return; float cr=C
 void gfx_additive(int a){addm=a;} void gfx_clip(int x,int y,int w,int h){cx0=x<0?0:x;cy0=y<0?0:y;cx1=x+w>SW?SW:x+w;cy1=y+h>SH?SH:y+h;} void gfx_noclip(void){cx0=cy0=0;cx1=SW;cy1=SH;}
 Tex*tex_new(int w,int h,int f){Tex*t=calloc(1,sizeof*t);if(f>=TF_YUV601){w=(w+31)&~31;h=(h+15)&~15;}t->w=w;t->h=h;t->fmt=f;t->d=calloc(1,w*h*4);return t;}
 void tex_free(Tex*t){if(t){free(t->d);free(t);}} uint8_t*tex_data(Tex*t){return t->d;} int tex_stride(Tex*t){return t->fmt==TF_RGBA?t->w*4:t->w;} int tex_w(Tex*t){return t->w;} int tex_h(Tex*t){return t->h;}
-void tex_yuv(Tex*t,uint8_t*const d[3],const int l[3],int w,int h){ uint8_t*U=t->d+t->w*t->h,*V=U+t->w*t->h/4; for(int y=0;y<h;y++)memcpy(t->d+y*t->w,d[0]+y*l[0],w); for(int y=0;y<h/2;y++){memcpy(U+y*t->w/2,d[1]+y*l[1],w/2);memcpy(V+y*t->w/2,d[2]+y*l[2],w/2);} }
+void tex_yuv(Tex*t,uint8_t*const d[3],const int l[3],int w,int h){ uint8_t*U=t->d+t->w*t->h,*V=U+t->w*t->h/4; for(int y=0;y<h;y++)vc_row(t->d+y*t->w,d[0]+y*l[0],w,0); for(int y=0;y<h/2;y++){vc_row(U+y*t->w/2,d[1]+y*l[1],w/2,1);vc_row(V+y*t->w/2,d[2]+y*l[2],w/2,2);} }
 void plat_input(RawIn*r){*r=in;}
-struct PF{FILE*f;}; PF*pf_open(const char*p,int w){FILE*f=fopen(p,w?"w+b":"rb");if(!f)return NULL;PF*x=malloc(sizeof*x);x->f=f;return x;}
-int pf_read(PF*p,void*b,int n){return fread(b,1,n,p->f);} int pf_write(PF*p,const void*b,int n){return fwrite(b,1,n,p->f);} int64_t pf_seek(PF*p,int64_t o,int w){fseeko(p->f,o,w);return ftello(p->f);}
-int64_t pf_size(PF*p){struct stat s;fstat(fileno(p->f),&s);return s.st_size;} void pf_close(PF*p){if(p){fclose(p->f);free(p);}}
-int plat_list(const char*d,ListCb cb,void*u){DIR*D=opendir(d);if(!D)return-1;struct dirent*e;while((e=readdir(D))){if(e->d_name[0]=='.')continue;char b[1200];snprintf(b,1200,"%s/%s",d,e->d_name);struct stat s;if(stat(b,&s))continue;cb(u,e->d_name,S_ISDIR(s.st_mode),s.st_size);}closedir(D);return 0;}
-int plat_mkdir(const char*p){return mkdir(p,0777);} int plat_remove(const char*p){return remove(p);} int plat_rename(const char*a,const char*b){return rename(a,b);} int plat_exists(const char*p){return access(p,0)==0;}
+struct FS{FILE*f;}; FS*fs_open(const char*p,int w){FILE*f=fopen(p,w?"w+b":"rb");if(!f)return NULL;FS*x=malloc(sizeof*x);x->f=f;return x;}
+int fs_read(FS*p,void*b,int n){return fread(b,1,n,p->f);} int fs_write(FS*p,const void*b,int n){return fwrite(b,1,n,p->f);} int64_t fs_seek(FS*p,int64_t o,int w){fseeko(p->f,o,w);return ftello(p->f);}
+int64_t fs_size(FS*p){struct stat s;fstat(fileno(p->f),&s);return s.st_size;} void fs_close(FS*p){if(p){fclose(p->f);free(p);}}
+int fs_list(const char*d,ListCb cb,void*u){DIR*D=opendir(d);if(!D)return-1;struct dirent*e;while((e=readdir(D))){if(e->d_name[0]=='.')continue;char b[1200];snprintf(b,1200,"%s/%s",d,e->d_name);struct stat s;if(stat(b,&s))continue;cb(u,e->d_name,S_ISDIR(s.st_mode),s.st_size);}closedir(D);return 0;}
+int fs_mkdir(const char*p){return mkdir(p,0777);} int fs_rmdir(const char*p){return rmdir(p);} int fs_remove(const char*p){return remove(p);} int fs_rename(const char*a,const char*b){return rename(a,b);} int fs_exists(const char*p){return access(p,0)==0;}
 const char*plat_root(void){return "/tmp/sedata";} const char*plat_asset(const char*n,char*b,int s){const char*d=getenv("NW_DATA");snprintf(b,s,"%s/%s",d?d:"data",n);return b;}
 const char*const*plat_drives(void){static const char*const d[]={"/tmp/vita/ux0:","/tmp/vita/uma0:",NULL};return d;} int64_t plat_free_space(const char*p){return 23456789012LL;}
 static int fr; int plat_audio_start(int f){fr=f;return 0;} static int64_t nx; void plat_audio_out(const int16_t*p){ if(pcmf)fwrite(p,4,fr,pcmf); int64_t n=plat_us(); if(nx<n-100000)nx=n; if(nx>n)usleep(nx-n); nx+=fr*1000000LL/48000; } void plat_audio_stop(void){}
@@ -64,3 +65,8 @@ int plat_thread(pthread_t*t,void*(*f)(void*),void*a,int s){return pthread_create
 void plat_ime_open(const char*t,const char*i){imeo=3; if(!ime_txt[0])strncpy(ime_txt,i?i:"",255);} int plat_ime_poll(char*o,int n){if(--imeo>0)return 0;snprintf(o,n,"%s",ime_txt);ime_txt[0]=0;return 1;}
 void plat_clock(int m){} static int dk;void plat_screen(int on){dk=!on;fprintf(stderr,"[%lld] pantalla %d\n",(long long)plat_us()/1000,on);} void plat_screen_sleep(void){dk=0;fprintf(stderr,"[%lld] pantalla sistema\n",(long long)plat_us()/1000);} int plat_screen_woken(void){return 0;} void plat_keepalive(int p,int s){} void plat_bgm(int p){} int plat_battery(int*c){if(c)*c=0;return 87;} void plat_clocktime(int*h,int*m){*h=20;*m=20;} int plat_hwdec(void){return getenv("NW_HW")!=NULL;}
 int plat_syslang(void){ const char*l=getenv("NW_LANG"); int i=l?lang_find(l):-1; return i<0?lang_find("es"):i; }
+int plat_front(void){ const char*f=getenv("NW_BG"); int a,b; double t=plat_us()/1e6; static double t0; if(!t0)t0=t; return !(f&&sscanf(f,"%d-%d",&a,&b)==2&&t-t0>a&&t-t0<b); }
+void plat_idle(int busy){} int plat_resumed(void){return 0;}
+#include <stdarg.h>
+void plat_exit_now(void){ plat_log("cierre"); _exit(0); } void plat_log(const char*f,...){ va_list a; va_start(a,f); fprintf(stderr,"[salida] "); vfprintf(stderr,f,a); fputc(10,stderr); va_end(a); }
+void plat_notify(const char*s){ fprintf(stderr,"[aviso] %s\n",s); }

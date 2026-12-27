@@ -435,4 +435,101 @@ Seguir sonando fuera de la app
 Desde aquí no hay canciones MP3, M4A, AAC o WAV
 No se pudo dejar la música fuera de la app
 Espera a que terminen las tareas
-Fuera de la app, volumen + + / − − cambia de canción
+Fuera de la app, O + ← / → cambia de canción
+Al salir, seguir sonando fuera de la app
+Cancelado
+Clave
+Conecta la Vita al wifi
+Conectarse a un servidor FTP...
+Conexiones: %d
+Convertir la Vita en servidor FTP...
+Dirección o IP
+El servidor no permite adelantar
+El servidor no responde
+Encendido
+Enviando:
+Ese servidor ya no está guardado
+Falta la dirección
+La PC, el celular o el servidor debe estar en la misma red wifi. La clave se guarda en la Vita sin cifrar.
+La Vita estaba como servidor FTP
+La música por FTP solo suena dentro de la app
+Listo:
+No se encontró esa dirección
+No se pudo abrir esa carpeta
+No se pudo encender el servidor
+Nombre para guardarlo
+Puerto
+Recibiendo:
+Servidor encendido
+Servidor quitado
+Sonaba por FTP: %.150s
+Usuario
+Usuario o clave incorrectos
+X  Reanudar
+O  No
+Ya hay 12 servidores guardados
+No se pudo conectar
+WIFI Y FTP
+CONECTARSE A UN FTP
+CONVERTIR LA VITA EN FTP
+LA VITA COMO SERVIDOR FTP
+CONECTAR
+BORRAR ESTE SERVIDOR
+¿REANUDAR LA CONEXIÓN?
+Conectando...
+En tu PC o celular abre:
+Reproduce música que está en otro equipo
+Pasa música a la Vita o escúchala desde otro equipo
+Pueden escuchar y subir o reemplazar, no borrar
+CARPETA: %.200s
+Carpeta anfitriona: %.150s
+Entra a la carpeta y presiona □ para usarla
+ELIGE LA CARPETA ANFITRIONA
+Elige una carpeta dentro de la memoria
+Usar esta carpeta
+Esa carpeta ya no existe
+Cargando música...
+Música sonando
+¿Ocultar?
+No se pudo cargar la música
+COLOR DEL VIDEO
+Color del video
+Color del video: %s
+Filtro
+Cine
+Vivo
+Película oscura
+Cálido
+Frío
+Noche
+Blanco y negro
+Sepia
+Neón
+Contraste
+Temperatura
+Tinte
+VOLVER AL ORIGINAL
+Portada en %d archivos, %d no se pudieron
+Portada guardada en %d archivos
+GUARDAR EN %d ARCHIVOS
+Imagen muy pequeña: mínimo 120x120
+Guardando portadas...
+Primero elige la imagen
+No hay archivos de ese tipo
+Se guardará en %d archivos y reemplaza la portada que tengan.
+¿CAMBIAR PORTADA?
+X  Cambiar
+Música
+Videos
+Música y videos
+%d archivos
+CAMBIAR PORTADA
+ELEGIR IMAGEN
+Aplicar a
+Incluir subcarpetas
+Cambiar portada de toda la carpeta
+Cambiar portada
+JPG, PNG, WEBP o BMP
+Se recorta al centro, a 600x600
+Se guarda dentro de cada canción (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+En videos y otros formatos queda como imagen junto al archivo.

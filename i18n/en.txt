@@ -435,4 +435,101 @@ Keep playing outside the app
 No MP3, M4A, AAC or WAV songs from here on
 Could not leave the music playing outside the app
 Wait for the tasks to finish
-Outside the app, volume + + / − − changes song
+Outside the app, O + ← / → changes song
+On exit, keep playing outside the app
+Cancelled
+Password
+Connect the Vita to Wi-Fi
+Connect to an FTP server...
+Connections: %d
+Turn the Vita into an FTP server...
+Address or IP
+The server does not allow seeking
+The server is not responding
+On
+Sending:
+That server is no longer saved
+The address is missing
+The PC, phone or server must be on the same Wi-Fi. The password is saved on the Vita unencrypted.
+The Vita was an FTP server
+Music over FTP only plays inside the app
+Done:
+That address was not found
+Could not open that folder
+Could not turn on the server
+Name to save it as
+Port
+Receiving:
+Server on
+Server removed
+Was playing over FTP: %.150s
+User
+Wrong user or password
+X  Resume
+O  No
+There are already 12 saved servers
+Could not connect
+WI-FI AND FTP
+CONNECT TO AN FTP
+TURN THE VITA INTO AN FTP
+THE VITA AS AN FTP SERVER
+CONNECT
+DELETE THIS SERVER
+RESUME THE CONNECTION?
+Connecting...
+On your PC or phone open:
+Play music stored on another device
+Copy music to the Vita or play it from another device
+Others can listen, upload or replace, not delete
+FOLDER: %.200s
+Host folder: %.150s
+Open the folder and press □ to use it
+CHOOSE THE HOST FOLDER
+Choose a folder inside the memory
+Use this folder
+That folder no longer exists
+Loading music...
+Music playing
+Hide?
+Could not load the music
+VIDEO COLOR
+Video color
+Video color: %s
+Filter
+Cinema
+Vivid
+Dark movie
+Warm
+Cool
+Night
+Black and white
+Sepia
+Neon
+Contrast
+Temperature
+Tint
+BACK TO ORIGINAL
+Cover saved to %d files, %d failed
+Cover saved to %d files
+SAVE TO %d FILES
+Image too small: minimum 120x120
+Saving covers...
+Choose the image first
+There are no files of that type
+It will be saved to %d files and replaces their current cover.
+CHANGE COVER?
+X  Change
+Music
+Videos
+Music and videos
+%d files
+CHANGE COVER
+CHOOSE IMAGE
+Apply to
+Include subfolders
+Change the cover of the whole folder
+Change cover
+JPG, PNG, WEBP or BMP
+Cropped to the center, 600x600
+Saved inside each song (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+For videos and other formats it is kept as an image next to the file.

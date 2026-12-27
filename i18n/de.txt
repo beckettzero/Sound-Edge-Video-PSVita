@@ -435,4 +435,101 @@ Außerhalb der App weiterspielen
 Ab hier keine Lieder in MP3, M4A, AAC oder WAV
 Musik konnte nicht außerhalb der App weiterlaufen
 Warte, bis die Aufgaben fertig sind
-Außerhalb der App: Lautstärke + + / − − wechselt den Titel
+Außerhalb der App: O + ← / → wechselt den Titel
+Beim Verlassen außerhalb der App weiterspielen
+Abgebrochen
+Passwort
+Verbinde die Vita mit dem WLAN
+Mit einem FTP-Server verbinden...
+Verbindungen: %d
+Vita als FTP-Server nutzen...
+Adresse oder IP
+Der Server erlaubt kein Spulen
+Der Server antwortet nicht
+Eingeschaltet
+Senden:
+Dieser Server ist nicht mehr gespeichert
+Die Adresse fehlt
+PC, Handy oder Server muss im selben WLAN sein. Das Passwort wird unverschlüsselt gespeichert.
+Die Vita war ein FTP-Server
+Musik über FTP spielt nur in der App
+Fertig:
+Adresse nicht gefunden
+Ordner konnte nicht geöffnet werden
+Server konnte nicht gestartet werden
+Name zum Speichern
+Port
+Empfangen:
+Server eingeschaltet
+Server entfernt
+Lief über FTP: %.150s
+Benutzer
+Benutzer oder Passwort falsch
+X  Fortsetzen
+O  Nein
+Es sind schon 12 Server gespeichert
+Verbindung fehlgeschlagen
+WLAN UND FTP
+MIT EINEM FTP VERBINDEN
+VITA ALS FTP NUTZEN
+VITA ALS FTP-SERVER
+VERBINDEN
+DIESEN SERVER LÖSCHEN
+VERBINDUNG FORTSETZEN?
+Verbinden...
+Am PC oder Handy öffnen:
+Musik von einem anderen Gerät abspielen
+Musik auf die Vita kopieren oder von anderen Geräten hören
+Anhören, Hochladen und Ersetzen möglich, kein Löschen
+ORDNER: %.200s
+Freigabeordner: %.150s
+Ordner öffnen und □ drücken
+FREIGABEORDNER WÄHLEN
+Wähle einen Ordner im Speicher
+Diesen Ordner nutzen
+Dieser Ordner existiert nicht mehr
+Musik wird geladen...
+Musik läuft
+Ausblenden?
+Musik konnte nicht geladen werden
+VIDEOFARBE
+Videofarbe
+Videofarbe: %s
+Filter
+Kino
+Lebendig
+Dunkler Film
+Warm
+Kühl
+Nacht
+Schwarzweiß
+Sepia
+Neon
+Kontrast
+Temperatur
+Farbton
+ZURÜCK ZUM ORIGINAL
+Cover in %d Dateien, %d fehlgeschlagen
+Cover in %d Dateien gespeichert
+IN %d DATEIEN SPEICHERN
+Bild zu klein: mindestens 120x120
+Cover werden gespeichert...
+Zuerst das Bild wählen
+Keine Dateien dieses Typs
+Wird in %d Dateien gespeichert und ersetzt das aktuelle Cover.
+COVER ÄNDERN?
+X  Ändern
+Musik
+Videos
+Musik und Videos
+%d Dateien
+COVER ÄNDERN
+BILD WÄHLEN
+Anwenden auf
+Unterordner einschließen
+Cover des ganzen Ordners ändern
+Cover ändern
+JPG, PNG, WEBP oder BMP
+Mittig zugeschnitten, 600x600
+Wird in jedem Titel gespeichert (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+Bei Videos und anderen Formaten liegt es als Bild neben der Datei.

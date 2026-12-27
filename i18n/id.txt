@@ -435,4 +435,101 @@ Tetap putar di luar aplikasi
 Mulai dari sini tidak ada lagu MP3, M4A, AAC, atau WAV
 Musik tidak bisa diputar di luar aplikasi
 Tunggu sampai tugas selesai
-Di luar aplikasi, volume + + / − − ganti lagu
+Di luar aplikasi, O + ← / → ganti lagu
+Saat keluar, tetap putar di luar aplikasi
+Dibatalkan
+Kata sandi
+Hubungkan Vita ke Wi-Fi
+Hubungkan ke server FTP...
+Koneksi: %d
+Jadikan Vita server FTP...
+Alamat atau IP
+Server tidak mengizinkan maju
+Server tidak merespons
+Aktif
+Mengirim:
+Server itu tidak lagi tersimpan
+Alamat belum diisi
+PC, ponsel, atau server harus di Wi-Fi yang sama. Kata sandi disimpan di Vita tanpa enkripsi.
+Vita sebelumnya menjadi server FTP
+Musik lewat FTP hanya diputar di dalam aplikasi
+Selesai:
+Alamat tidak ditemukan
+Tidak bisa membuka folder itu
+Tidak bisa menyalakan server
+Nama untuk disimpan
+Port
+Menerima:
+Server aktif
+Server dihapus
+Diputar lewat FTP: %.150s
+Pengguna
+Pengguna atau kata sandi salah
+X  Lanjutkan
+O  Tidak
+Sudah ada 12 server tersimpan
+Tidak bisa terhubung
+WI-FI DAN FTP
+HUBUNGKAN KE FTP
+JADIKAN VITA FTP
+VITA SEBAGAI SERVER FTP
+HUBUNGKAN
+HAPUS SERVER INI
+LANJUTKAN KONEKSI?
+Menghubungkan...
+Di PC atau ponsel buka:
+Putar musik dari perangkat lain
+Salin musik ke Vita atau dengarkan dari perangkat lain
+Bisa mendengar, mengunggah, atau mengganti, tidak bisa menghapus
+FOLDER: %.200s
+Folder host: %.150s
+Buka folder lalu tekan □
+PILIH FOLDER HOST
+Pilih folder di dalam memori
+Pakai folder ini
+Folder itu sudah tidak ada
+Memuat musik...
+Musik diputar
+Sembunyikan?
+Musik tidak bisa dimuat
+WARNA VIDEO
+Warna video
+Warna video: %s
+Filter
+Sinema
+Cerah
+Film gelap
+Hangat
+Sejuk
+Malam
+Hitam putih
+Sepia
+Neon
+Kontras
+Suhu
+Rona
+KEMBALI KE ASLI
+Sampul di %d file, %d gagal
+Sampul disimpan di %d file
+SIMPAN KE %d FILE
+Gambar terlalu kecil: minimal 120x120
+Menyimpan sampul...
+Pilih gambar dulu
+Tidak ada file jenis itu
+Akan disimpan ke %d file dan mengganti sampul yang ada.
+GANTI SAMPUL?
+X  Ganti
+Musik
+Video
+Musik dan video
+%d file
+GANTI SAMPUL
+PILIH GAMBAR
+Terapkan ke
+Sertakan subfolder
+Ganti sampul seluruh folder
+Ganti sampul
+JPG, PNG, WEBP, atau BMP
+Dipotong di tengah, 600x600
+Disimpan di dalam setiap lagu (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+Untuk video dan format lain, disimpan sebagai gambar di samping file.

@@ -1,6 +1,7 @@
 #include "gfx.h"
 #include <ft2build.h>
 #include FT_FREETYPE_H
+#include FT_OUTLINE_H
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,7 +16,7 @@ static const uint32_t D0[5]={0xFFFFF000u,0xFF0AEEFCu,0xFF6A2AFFu,0xFFFFF7EEu,0xF
 uint32_t bgc(uint32_t o){ if(PC[4]==D0[4]&&PC[0]==D0[0])return o; int d=0; for(int s=0;s<24;s+=8){int k=(int)(o>>s&255)-(int)(D0[4]>>s&255);if(k>d)d=k;} float k=d/255.f*1.15f; uint32_t r=o&0xFF000000u; for(int s=0;s<24;s+=8){int v=(PC[4]>>s&255)+(int)((PC[0]>>s&255)*k*.8f+255*k*.12f);r|=(uint32_t)(v>255?255:v)<<s;} return r; }
 static float lum(uint32_t c){return .299f*(c&255)+.587f*(c>>8&255)+.114f*(c>>16&255);}
 static uint32_t ink(uint32_t c){return lum(c)>115?(PC[4]|0xFF000000u):0xFFFFFFFFu;}
-void pal_set(const uint32_t c[5]){ for(int i=0;i<5;i++)PC[i]=c[i]|0xFF000000u; int def=PC[3]==D0[3]&&PC[4]==D0[4]; PX[0]=def?0xFFB59E86u:mix(PC[4],PC[3],.66f);PX[1]=def?0xFF6E5A48u:mix(PC[4],PC[3],.38f);PX[2]=bgc(0xE61A0F0Au);PX[3]=PC[4];PX[4]=ink(PC[1]);PX[5]=ink(PC[0]); }
+void pal_set(const uint32_t c[5]){ for(int i=0;i<5;i++)PC[i]=c[i]|0xFF000000u; int def=PC[3]==D0[3]&&PC[4]==D0[4]; PX[0]=def?0xFFD3C0ABu:mix(PC[4],PC[3],.76f);PX[1]=def?0xFF927C68u:mix(PC[4],PC[3],.52f);PX[2]=bgc(0xE61A0F0Au);PX[3]=PC[4];PX[4]=ink(PC[1]);PX[5]=ink(PC[0]); }
 uint32_t mix(uint32_t a,uint32_t b,float t){ uint32_t o=0; if(t<0)t=0;if(t>1)t=1; for(int s=0;s<32;s+=8){int p=a>>s&255,q=b>>s&255;o|=(uint32_t)(p+(q-p)*t)<<s;} return o; }
 int text_init(void){
   static const char*fn[]={"ui.ttf","bold.ttf","title.ttf","mono.ttf","dejavu.ttf","cjk.ttf","hindi.ttf","korean.otf"}; char b[256];
@@ -30,7 +31,11 @@ static G* glyph(int f,int sz,uint32_t cp){
   int ff=f; FT_UInt gi=0; int ord[5]={cp>=0xF0000?6:f,4,5,6,7};
   for(int i=0;i<5&&!gi;i++) if(face[ord[i]]){ gi=FT_Get_Char_Index(face[ord[i]],cp); if(gi)ff=ord[i]; }
   FT_Face F=face[ff]; if(!F)return NULL; if(fsz[ff]!=sz){FT_Set_Pixel_Sizes(F,0,sz);fsz[ff]=sz;}
-  if(FT_Load_Glyph(F,gi,FT_LOAD_RENDER|FT_LOAD_TARGET_LIGHT))return NULL;
+  if(FT_Load_Glyph(F,gi,FT_LOAD_TARGET_LIGHT))return NULL;
+  // trazo mas grueso: numeros y datos (MONO), texto normal un poco, y negritas en idiomas cuya tipografia no las trae
+  float em=f==F_MONO?.050f:f==F_UI?.022f:(f==F_BOLD||f==F_TITLE)&&ff>=4?.045f:0;
+  if(em>0&&F->glyph->format==FT_GLYPH_FORMAT_OUTLINE){ int e=(int)(sz*64*em); FT_Outline_EmboldenXY(&F->glyph->outline,e,e*6/10); FT_Outline_Translate(&F->glyph->outline,-e/2,-e*3/10); }
+  if(FT_Render_Glyph(F->glyph,FT_RENDER_MODE_LIGHT))return NULL;
   FT_Bitmap*b=&F->glyph->bitmap; if(ax+(int)b->width+1>=AT){ax=1;ay+=ah+1;ah=0;} if(ay+(int)b->rows+1>=AT){full=1;return NULL;}
   G*g=&gt[h]; g->key=k;g->x=ax;g->y=ay;g->w=b->width;g->h=b->rows;g->l=F->glyph->bitmap_left;g->t=F->glyph->bitmap_top;g->adv=F->glyph->advance.x/64.f;
   uint8_t*d=tex_data(atlas); int st=tex_stride(atlas); for(int y=0;y<(int)b->rows;y++)memcpy(d+(ay+y)*st+ax,b->buffer+y*b->pitch,b->width);

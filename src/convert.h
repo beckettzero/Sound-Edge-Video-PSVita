@@ -4,7 +4,7 @@ typedef struct { const char*name,*ext,*mux; enum AVCodecID id; int lossy; int co
 typedef struct { const char*name,*ext,*mux; enum AVCodecID v,a; } VFmt;
 extern const AFmt afmts[]; extern const int n_afmts;
 extern const VFmt vfmts[]; extern const int n_vfmts;
-enum { JK_AUDIO, JK_VIDEO, JK_TAGS };
+enum { JK_AUDIO, JK_VIDEO, JK_TAGS, JK_COVERS };   // COVERS: la misma portada a todos los archivos de list
 enum { JS_WAIT, JS_RUN, JS_OK, JS_ERR, JS_CANCEL };
 typedef struct Job {
   char in[PL],out[PL]; int kind,fmt;
@@ -18,6 +18,7 @@ typedef struct Job {
   int a2mode; char a2[PL]; float a2gain; int a2ext;   // 0 original, 1 otro audio, 2 mezcla; a2ext: alargar hasta que acabe
   int settags; char title[256],artist[256],album[256]; int cover_mode; char cover[PL];  // 0 conservar 1 poner 2 quitar
   volatile int state,cancel; volatile float prog; volatile double speed,eta; char err[160]; int64_t us0,us1; char note[96];
+  char**list; int nlist; struct Job*sub; AVPacket*cpk; int cpw,cph;
 } Job;
 #define MAXJ 64
 extern Job* jobs[MAXJ]; extern volatile int njobs;

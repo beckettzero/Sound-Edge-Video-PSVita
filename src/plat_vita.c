@@ -1,5 +1,6 @@
 #include "plat.h"
 #include "lang.h"
+#include "vcolor.h"
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
 #include <psp2/kernel/sysmem.h>
@@ -18,6 +19,7 @@
 #include <psp2/appmgr.h>
 #include <psp2/apputil.h>
 #include <psp2/sysmodule.h>
+#include <psp2/notificationutil.h>
 #include <psp2/common_dialog.h>
 #include <psp2/ime_dialog.h>
 #include <psp2/shellutil.h>
@@ -25,6 +27,7 @@
 #include <vita2d.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdarg.h>
 #include <stdio.h>
 
 unsigned int _newlib_heap_size_user = 176*1024*1024;
@@ -33,6 +36,8 @@ unsigned int sceUserMainThreadStackSize = 1024*1024;
 struct Tex { vita2d_texture*t; int w,h,fmt; };
 static vita2d_texture* dead[64]; static int ndead;
 static int g_bgm;
+// Memoria de vertices en tres partes, una por cuadro: asi no se pisa lo que la grafica aun esta leyendo (un cuadro usa menos de 1 MB)
+#define VPOOL (1700*1024)
 static const char* drives[12]={"ux0:","uma0:","imc0:","xmc0:","ur0:","grw0:"}; static int ndrv=6;
 
 static void pw_init(void);
@@ -43,7 +48,7 @@ int plat_init(void){
   sceSysmoduleLoadModule(SCE_SYSMODULE_AVCDEC);
   sceSysmoduleLoadModule(SCE_SYSMODULE_IME);
   plat_clock(CLK_MAX);
-  vita2d_init_advanced(4*1024*1024);
+  vita2d_init_advanced(3*VPOOL);
   vita2d_set_clear_color(RGBA8(4,6,12,255));
   vita2d_set_vblank_wait(1);
   SceAppUtilInitParam ip; SceAppUtilBootParam bp; memset(&ip,0,sizeof ip); memset(&bp,0,sizeof bp);
@@ -62,10 +67,26 @@ int plat_init(void){
   return 0;
 }
 void plat_exit(void){ plat_screen(1); vita2d_wait_rendering_done(); vita2d_fini(); sceKernelExitProcess(0); }
-int plat_running(void){ return 1; }
+void plat_exit_now(void){ plat_log("cierre"); sceKernelExitProcess(0); }
+void plat_log(const char*f,...){ char b[200]; int n=snprintf(b,40,"%7.2f ",sceKernelGetProcessTimeWide()/1e6); va_list a; va_start(a,f); n+=vsnprintf(b+n,sizeof b-n-3,f,a); va_end(a); if(n>(int)sizeof b-3)n=sizeof b-3; b[n++]='\r'; b[n++]='\n';
+  static const char*p="ux0:data/SOUNDEDGE/salida.txt"; SceIoStat s; memset(&s,0,sizeof s); int big=sceIoGetstat(p,&s)>=0&&s.st_size>20000; SceUID h=sceIoOpen(p,SCE_O_WRONLY|SCE_O_CREAT|(big?SCE_O_TRUNC:SCE_O_APPEND),0666); if(h>=0){ sceIoWrite(h,b,n); sceIoClose(h); } }
+// Eventos del sistema: salir a LiveArea, volver y cerrar. La app no se congela (ATTRIBUTE en param.sfo).
+int sceAppMgrReceiveEventNum(int*n); int sceAppMgrReceiveEvent(void*e);
+static int g_front=1,g_quit;
+static void sys_ev(int e){ plat_log("evento %08X",(unsigned)e); if(e==0x20000001)g_quit=1; else if(e==0x10000002)g_front=0; else if(e==0x10000001||e==0x10000003)g_front=1; }
+int plat_running(void){
+  static int64_t nx; int64_t t=plat_us(); if(t<nx)return !g_quit; nx=t+100000;
+  int k=0; struct { int event; SceUID app; char param[56]; } e; if(sceAppMgrReceiveEventNum(&k)==0)while(k-->0){ memset(&e,0,sizeof e); if(sceAppMgrReceiveEvent(&e)<0)break; sys_ev(e.event); }
+  SceAppMgrAppState st; memset(&st,0,sizeof st);
+  if(_sceAppMgrGetAppState(&st,sizeof st,0x03570011)>=0) for(int n=st.systemEventNum;n>0;n--){ SceAppMgrSystemEvent ev; memset(&ev,0,sizeof ev); if(sceAppMgrReceiveSystemEvent(&ev)<0)break; sys_ev(ev.systemEvent); }
+  return !g_quit;
+}
+int plat_front(void){ return g_front; }
+void plat_idle(int busy){ static int64_t t0; int64_t t=plat_us(); if(busy||!t0)t0=t; if(t-t0>(g_front?300LL:600LL)*1000000){ t0=t; scePowerRequestSuspend(); } }
 void plat_frame_begin(void){
   if(ndead){ vita2d_wait_rendering_done(); for(int i=0;i<ndead;i++) vita2d_free_texture(dead[i]); ndead=0; }
-  vita2d_start_drawing(); vita2d_clear_screen(); gfx_additive(0);
+  vita2d_start_drawing(); static int part; part=(part+1)%3; if(part)vita2d_pool_malloc(part*VPOOL);
+  vita2d_clear_screen(); gfx_additive(0);
 }
 void plat_frame_end(void){ vita2d_disable_clipping(); vita2d_end_drawing(); vita2d_common_dialog_update(); vita2d_swap_buffers(); }
 static int addm;
@@ -111,9 +132,9 @@ int tex_stride(Tex*t){ return t->fmt>=TF_YUV601?t->w:(int)vita2d_texture_get_str
 int tex_w(Tex*t){return t->w;} int tex_h(Tex*t){return t->h;}
 void tex_yuv(Tex*t,uint8_t*const d[3],const int ls[3],int w,int h){
   uint8_t*p=sceGxmTextureGetData(&t->t->gxm_tex); if(w>t->w)w=t->w; if(h>t->h)h=t->h;
-  for(int y=0;y<h;y++) memcpy(p+y*t->w,d[0]+y*ls[0],w);
+  for(int y=0;y<h;y++) vc_row(p+y*t->w,d[0]+y*ls[0],w,0);
   uint8_t*u=p+t->w*t->h,*v=u+t->w*t->h/4; int cw=(w+1)/2,ch=(h+1)/2,cs=t->w/2;
-  for(int y=0;y<ch;y++){ memcpy(u+y*cs,d[1]+y*ls[1],cw); memcpy(v+y*cs,d[2]+y*ls[2],cw); }
+  for(int y=0;y<ch;y++){ vc_row(u+y*cs,d[1]+y*ls[1],cw,1); vc_row(v+y*cs,d[2]+y*ls[2],cw,2); }
 }
 void plat_input(RawIn*r){
   SceCtrlData c; memset(&c,0,sizeof c); sceCtrlPeekBufferPositive(0,&c,1); uint32_t b=c.buttons,k=0;
@@ -125,23 +146,24 @@ void plat_input(RawIn*r){
   SceTouchData t; memset(&t,0,sizeof t); sceTouchPeek(SCE_TOUCH_PORT_FRONT,&t,1);
   r->touch=t.reportNum>0; if(r->touch){ r->tx=t.report[0].x/2.f; r->ty=t.report[0].y/2.f; }
 }
-struct PF { SceUID f; };
-PF* pf_open(const char*p,int w){ SceUID f=sceIoOpen(p,w?(SCE_O_RDWR|SCE_O_CREAT|SCE_O_TRUNC):SCE_O_RDONLY,0777); if(f<0) return NULL; PF*x=malloc(sizeof*x); x->f=f; return x; }
-int pf_read(PF*p,void*b,int n){ return sceIoRead(p->f,b,n); }
-int pf_write(PF*p,const void*b,int n){ return sceIoWrite(p->f,b,n); }
-int64_t pf_seek(PF*p,int64_t o,int w){ return sceIoLseek(p->f,o,w); }
-int64_t pf_size(PF*p){ SceIoStat s; memset(&s,0,sizeof s); return sceIoGetstatByFd(p->f,&s)<0?-1:s.st_size; }
-void pf_close(PF*p){ if(p){ sceIoClose(p->f); free(p);} }
-int plat_list(const char*dir,ListCb cb,void*u){
+struct FS { SceUID f; };
+FS* fs_open(const char*p,int w){ SceUID f=sceIoOpen(p,w?(SCE_O_RDWR|SCE_O_CREAT|SCE_O_TRUNC):SCE_O_RDONLY,0777); if(f<0) return NULL; FS*x=malloc(sizeof*x); x->f=f; return x; }
+int fs_read(FS*p,void*b,int n){ return sceIoRead(p->f,b,n); }
+int fs_write(FS*p,const void*b,int n){ return sceIoWrite(p->f,b,n); }
+int64_t fs_seek(FS*p,int64_t o,int w){ return sceIoLseek(p->f,o,w); }
+int64_t fs_size(FS*p){ SceIoStat s; memset(&s,0,sizeof s); return sceIoGetstatByFd(p->f,&s)<0?-1:s.st_size; }
+void fs_close(FS*p){ if(p){ sceIoClose(p->f); free(p);} }
+int fs_list(const char*dir,ListCb cb,void*u){
   SceUID d=sceIoDopen(dir); if(d<0) return d; SceIoDirent e;
   for(;;){ memset(&e,0,sizeof e); if(sceIoDread(d,&e)<=0) break; if(!strcmp(e.d_name,".")||!strcmp(e.d_name,"..")) continue;
     cb(u,e.d_name,SCE_S_ISDIR(e.d_stat.st_mode)?1:0,e.d_stat.st_size); }
   sceIoDclose(d); return 0;
 }
-int plat_mkdir(const char*p){ return sceIoMkdir(p,0777); }
-int plat_remove(const char*p){ return sceIoRemove(p); }
-int plat_rename(const char*a,const char*b){ return sceIoRename(a,b); }
-int plat_exists(const char*p){ SceIoStat s; return sceIoGetstat(p,&s)>=0; }
+int fs_mkdir(const char*p){ return sceIoMkdir(p,0777); }
+int fs_rmdir(const char*p){ return sceIoRmdir(p); }
+int fs_remove(const char*p){ return sceIoRemove(p); }
+int fs_rename(const char*a,const char*b){ return sceIoRename(a,b); }
+int fs_exists(const char*p){ SceIoStat s; return sceIoGetstat(p,&s)>=0; }
 const char* plat_root(void){ return "ux0:data/SOUNDEDGE"; }
 const char* plat_asset(const char*n,char*b,int s){ snprintf(b,s,"app0:data/%s",n); return b; }
 const char*const* plat_drives(void){ return drives; }
@@ -176,6 +198,7 @@ static void u8to16(const char*s,uint16_t*o,int n){ int k=0; const uint8_t*p=(con
     if(c>=0x10000){c-=0x10000;o[k++]=0xD800|(c>>10);o[k++]=0xDC00|(c&1023);} else o[k++]=c; } o[k]=0; }
 static void u16to8(const uint16_t*s,char*o,int n){ int k=0; while(*s&&k<n-5){ uint32_t c=*s++; if(c>=0xD800&&c<0xDC00&&*s){c=0x10000+((c-0xD800)<<10)+(*s++-0xDC00);}
     if(c<0x80)o[k++]=c; else if(c<0x800){o[k++]=0xC0|c>>6;o[k++]=0x80|(c&63);} else if(c<0x10000){o[k++]=0xE0|c>>12;o[k++]=0x80|(c>>6&63);o[k++]=0x80|(c&63);} else {o[k++]=0xF0|c>>18;o[k++]=0x80|(c>>12&63);o[k++]=0x80|(c>>6&63);o[k++]=0x80|(c&63);} } o[k]=0; }
+void plat_notify(const char*s){ static uint16_t b[0x410]; memset(b,0,sizeof b); u8to16(s,b,120); if(sceSysmoduleLoadModule(SCE_SYSMODULE_NOTIFICATION_UTIL)>=0)sceNotificationUtilSendNotification(b); }
 void plat_ime_open(const char*title,const char*init){
   if(ime_on) return; u8to16(title,ime_t,64); u8to16(init?init:"",ime_i,200); memset(ime_b,0,sizeof ime_b);
   SceImeDialogParam p; sceImeDialogParamInit(&p);
@@ -206,7 +229,8 @@ int plat_screen_woken(void){ if(!woken)return 0; woken=0; return 1; }
 // Al salir con PS o al suspender nadie mas devolveria el brillo: se restaura en cuanto avisa el sistema.
 #define WAKE_EV (SCE_POWER_CB_BUTTON_PS_PRESS|SCE_POWER_CB_BUTTON_PS_HOLD|SCE_POWER_CB_BUTTON_PS_START_PRESS|SCE_POWER_CB_BUTTON_PS_POWER_PRESS|SCE_POWER_CB_BUTTON_POWER_PRESS|SCE_POWER_CB_BUTTON_POWER_HOLD| \
   SCE_POWER_CB_APP_SUSPEND|SCE_POWER_CB_SYSTEM_SUSPEND|SCE_POWER_CB_APP_RESUME|SCE_POWER_CB_APP_RESUMING|SCE_POWER_CB_SYSTEM_RESUMING|SCE_POWER_CB_SYSTEM_RESUME)
-static int pw_cb(int id,int n,int ev,void*u){ if((ev&WAKE_EV)&&dark){ plat_screen(1); woken=1; } return 0; }
+static volatile int resumed; int plat_resumed(void){ if(!resumed)return 0; resumed=0; return 1; }
+static int pw_cb(int id,int n,int ev,void*u){ if(ev&SCE_POWER_CB_SYSTEM_RESUME)resumed=1; if((ev&WAKE_EV)&&dark){ plat_screen(1); woken=1; } return 0; }
 static int pw_th(SceSize n,void*a){ SceUID c=sceKernelCreateCallback("se_power",0,pw_cb,NULL); if(c<0||scePowerRegisterCallback(c)<0)return 0; for(;;)sceKernelDelayThreadCB(60*1000*1000); return 0; }
 static void pw_init(void){ SceUID t=sceKernelCreateThread("se_power",pw_th,90,0x4000,0,0,NULL); if(t>=0)sceKernelStartThread(t,0,NULL); }
 void plat_keepalive(int playing,int scr){

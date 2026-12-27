@@ -14,7 +14,7 @@ static PQ qa,qv; static volatile int ab,serial,eofd,paused,want_seek,adone,vdone
 static AVFormatContext*F; static AVCodecContext*da,*dv; static int ia,iv,is_,reqa; static pthread_t td,ta,tv; static int hd,ha,hv; static AVCodecContext*ds;
 static volatile double aclk; static volatile int64_t aclk_us; static double wall0; static int64_t wallus; static double t_off;
 static float ring[RING][2]; static volatile uint32_t rpos;
-static struct{AVFrame*f;double t;int hw;}vq[VQ]; static int vh,vn; static Tex*vt[3]; static int vti; static int vw,vh_,vfmt=-1,shown; static double vsar; static int ndrop;
+static struct{AVFrame*f;double t;int hw;}vq[VQ]; static int vh,vn; static Tex*vt[3]; static int vti; static int vw,vh_,vfmt=-1,shown; static double vsar; static int ndrop; static AVFrame*lastf; static volatile int redo; void player_recolor(void){redo=1;}
 static Sub*subs; static int nsub,csub;
 void player_init(void){ P.state=PS_IDLE; plat_audio_start(GR); }
 static int pq_put(PQ*q,AVPacket*p){ if(q->n==q->cap){int c=q->cap?q->cap*2:256;AVPacket**a=malloc(c*sizeof*a);for(int i=0;i<q->n;i++)a[i]=q->a[(q->h+i)%q->cap];free(q->a);q->a=a;q->cap=c;q->h=0;} q->a[(q->h+q->n++)%q->cap]=p;q->bytes+=p->size;return 0; }
@@ -120,7 +120,7 @@ static void* th_demux(void*u){
 void player_stop(void){
   lk();ab=1;bc();ul(); if(hd){ // despertar repetidamente por si un hilo entra a esperar tarde
     pthread_join(td,NULL);hd=0;} if(ha){lk();bc();ul();pthread_join(ta,NULL);ha=0;} if(hv){lk();bc();ul();pthread_join(tv,NULL);hv=0;}
-  pq_clear(&qa);pq_clear(&qv);vq_clear();avcodec_free_context(&da);avcodec_free_context(&dv);avcodec_free_context(&ds);if(P.hw){hw_release();P.hw=0;}m_close(&F);nsub=0;shown=0;P.state=PS_IDLE;stopat=-1;want_seek=0; }
+  pq_clear(&qa);pq_clear(&qv);vq_clear();av_frame_free(&lastf);avcodec_free_context(&da);avcodec_free_context(&dv);avcodec_free_context(&ds);if(P.hw){hw_release();P.hw=0;}m_close(&F);nsub=0;shown=0;P.state=PS_IDLE;stopat=-1;want_seek=0; }
 void player_open(const char*path,double st,int ao,int at){
   player_stop(); if(path!=P.path)snprintf(P.path,PL,"%s",path); P.err[0]=0;P.audio_only=ao;P.atrack=at;P.has_video=0;memset(&P.info,0,sizeof P.info);stem_of(path,P.info.title,256); startt=seekt=st;reqa=at;ab=0;paused=0;eofd=adone=vdone=flusha=flushv=want_seek=0;ia=iv=-1;ndrop=0;serial++;aclk=st;aclk_us=0;P.state=PS_OPENING;
   memset(bz,0,sizeof bz); if(!plat_thread(&td,th_demux,NULL,1024*1024))hd=1; else P.state=PS_ERROR; }
@@ -133,8 +133,9 @@ int player_frame(Tex**T,float*u,float*v,int*w,int*h,double*sar){
   if(stopat>0&&P.state==PS_PLAY&&player_pos()>=stopat){stopat=-1;player_pause(1);}
   if(P.state<PS_PLAY||!hv)return 0; double t=player_pos(); AVFrame*f=NULL;
   lk(); while(vn&&(vq[vh].t<=t+.008||(!shown&&vq[vh].t<t+1))){av_frame_free(&f);f=vq[vh].f;vq[vh].f=NULL;vh=(vh+1)%VQ;vn--;if(!shown)break;} if(f)bc(); ul();
+  int again=!f&&redo&&lastf&&shown; if(f||again)redo=0; if(again)f=lastf;
   if(f){ int fm=f->height>=720?TF_YUV709:TF_YUV601; if(f->colorspace==AVCOL_SPC_BT709)fm=TF_YUV709; int tw=(f->width+31)&~31,th=(f->height+15)&~15; 
     if(!vt[0]||tex_w(vt[0])!=tw||tex_h(vt[0])!=th||fm!=vfmt){for(int i=0;i<3;i++){tex_free(vt[i]);vt[i]=tex_new(f->width,f->height,fm);}vfmt=fm;}
-    vti=(vti+1)%3; if(vt[vti])tex_yuv(vt[vti],f->data,f->linesize,f->width,f->height); vw=f->width;vh_=f->height;vsar=f->sample_aspect_ratio.num>0?av_q2d(f->sample_aspect_ratio):1; if(vsar<.3||vsar>3.5)vsar=1; shown=1; av_frame_free(&f); }
+    vti=(vti+1)%3; if(vt[vti])tex_yuv(vt[vti],f->data,f->linesize,f->width,f->height); vw=f->width;vh_=f->height;vsar=f->sample_aspect_ratio.num>0?av_q2d(f->sample_aspect_ratio):1; if(vsar<.3||vsar>3.5)vsar=1; shown=1; if(!again){av_frame_free(&lastf);lastf=f;} }
   if(!shown||!vt[vti])return 0; *T=vt[vti];*u=(vw-.5f)/tex_w(vt[vti]);*v=(vh_-.5f)/tex_h(vt[vti]);*w=vw;*h=vh_;*sar=vsar;return 1; }
 void player_wave(float*l,float*r,int n){ uint32_t e=rpos-GR; double el=(plat_us()-aclk_us)*48000/1e6; if(el>0&&el<GR)e+=(int)el; e-=n; if(P.state!=PS_PLAY){for(int i=0;i<n;i++)l[i]=r[i]=0;return;} for(int i=0;i<n;i++){l[i]=ring[(e+i)&(RING-1)][0];r[i]=ring[(e+i)&(RING-1)][1];} }

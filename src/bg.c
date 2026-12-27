@@ -5,12 +5,14 @@
 #include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
-int bg_plays(const char*p){ const char*e=strrchr(p,'.'); static const char*const k[]={"mp3","m4a","aac","wav"}; if(e&&strlen(p)<sizeof(((FuTrack*)0)->path))for(int i=0;i<4;i++)if(!strcasecmp(e+1,k[i]))return 1; return 0; }
+int bg_plays(const char*p){ if(!strncmp(p,"ftp://",6))return 0; const char*e=strrchr(p,'.'); static const char*const k[]={"mp3","m4a","aac","wav"}; if(e&&strlen(p)<sizeof(((FuTrack*)0)->path))for(int i=0;i<4;i++)if(!strcasecmp(e+1,k[i]))return 1; return 0; }
 static int queue(const char*p,const BgTrack*t,int n,int start,double pos,int repeat,int vol){
   FILE*f=fopen(p,"wb"); if(!f)return -1; FuHead h={FU_MAGIC,n,start,(uint32_t)(pos*1000),repeat,{vol}}; int ok=fwrite(&h,sizeof h,1,f)==1;
   for(int i=0;i<n&&ok;i++){ FuTrack k; memset(&k,0,sizeof k); k.id=t[i].id; k.durMs=(uint32_t)(t[i].dur*1000); snprintf(k.path,sizeof k.path,"%s",t[i].path); ok=fwrite(&k,sizeof k,1,f)==1; }
   return fclose(f)==0&&ok?0:-1;
 }
+static void u16(const char*s,uint16_t*o,int m){ const uint8_t*p=(const uint8_t*)s; int n=0; while(*p&&n<m-2){ uint32_t c=*p++; int k=c>=0xF0?3:c>=0xE0?2:c>=0xC0?1:0; if(k)c&=0x3F>>k; while(k--&&*p)c=c<<6|(*p++&63); if(c>=0x10000){ c-=0x10000; o[n++]=0xD800|c>>10; c=0xDC00|(c&1023); } o[n++]=c; } o[n]=0; }
+void bg_texts(const char*a,const char*b,const char*c,const char*d,const char*e){ FuText t; memset(&t,0,sizeof t); u16(a,t.load,64); u16(b,t.play,64); u16(c,t.fail,64); u16(d,t.hide,64); u16(e,t.name,64); char p[300]; snprintf(p,300,"%s/fuera.textos",plat_root()); FILE*f=fopen(p,"wb"); if(f){ fwrite(&t,sizeof t,1,f); fclose(f); } }
 #ifdef __vita__
 #include <psp2/appmgr.h>
 #include <psp2/kernel/threadmgr.h>

@@ -435,4 +435,101 @@ Continuar tocando fora do app
 Daqui em diante não há músicas MP3, M4A, AAC ou WAV
 Não foi possível deixar a música fora do app
 Espere as tarefas terminarem
-Fora do app, volume + + / − − troca de música
+Fora do app, O + ← / → troca de música
+Ao sair, continuar tocando fora do app
+Cancelado
+Senha
+Conecte a Vita ao Wi-Fi
+Conectar a um servidor FTP...
+Conexões: %d
+Transformar a Vita em servidor FTP...
+Endereço ou IP
+O servidor não permite avançar
+O servidor não responde
+Ligado
+Enviando:
+Esse servidor não está mais salvo
+Falta o endereço
+O PC, celular ou servidor deve estar no mesmo Wi-Fi. A senha é salva na Vita sem criptografia.
+A Vita estava como servidor FTP
+A música por FTP só toca dentro do app
+Pronto:
+Endereço não encontrado
+Não foi possível abrir essa pasta
+Não foi possível ligar o servidor
+Nome para salvar
+Porta
+Recebendo:
+Servidor ligado
+Servidor removido
+Tocava por FTP: %.150s
+Usuário
+Usuário ou senha incorretos
+X  Retomar
+O  Não
+Já há 12 servidores salvos
+Não foi possível conectar
+WI-FI E FTP
+CONECTAR A UM FTP
+TRANSFORMAR A VITA EM FTP
+A VITA COMO SERVIDOR FTP
+CONECTAR
+APAGAR ESTE SERVIDOR
+RETOMAR A CONEXÃO?
+Conectando...
+No seu PC ou celular abra:
+Toque música que está em outro aparelho
+Passe música para a Vita ou ouça de outro aparelho
+Podem ouvir, enviar ou substituir, não apagar
+PASTA: %.200s
+Pasta anfitriã: %.150s
+Abra a pasta e pressione □ para usá-la
+ESCOLHA A PASTA ANFITRIÃ
+Escolha uma pasta dentro da memória
+Usar esta pasta
+Essa pasta não existe mais
+Carregando música...
+Música tocando
+Ocultar?
+Não foi possível carregar a música
+COR DO VÍDEO
+Cor do vídeo
+Cor do vídeo: %s
+Filtro
+Cinema
+Vívido
+Filme escuro
+Quente
+Frio
+Noite
+Preto e branco
+Sépia
+Neon
+Contraste
+Temperatura
+Matiz
+VOLTAR AO ORIGINAL
+Capa em %d arquivos, %d falharam
+Capa salva em %d arquivos
+SALVAR EM %d ARQUIVOS
+Imagem muito pequena: mínimo 120x120
+Salvando capas...
+Primeiro escolha a imagem
+Não há arquivos desse tipo
+Será salva em %d arquivos e substitui a capa atual.
+MUDAR A CAPA?
+X  Mudar
+Música
+Vídeos
+Música e vídeos
+%d arquivos
+MUDAR A CAPA
+ESCOLHER IMAGEM
+Aplicar a
+Incluir subpastas
+Mudar a capa da pasta inteira
+Mudar a capa
+JPG, PNG, WEBP ou BMP
+Recortada no centro, 600x600
+Salva dentro de cada música (MP3, M4A, FLAC, OGG, OPUS, AIFF).
+Em vídeos e outros formatos fica como imagem ao lado do arquivo.

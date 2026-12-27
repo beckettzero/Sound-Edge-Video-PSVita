@@ -1,4 +1,5 @@
 #include "convert.h"
+#include "lang.h"
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
@@ -65,7 +66,7 @@ static void tagsout(Job*j,AVFormatContext*in,AVFormatContext*of,int ia){
   static const char*rm[]={"encoder","major_brand","minor_version","compatible_brands","iTunSMPB","METADATA_BLOCK_PICTURE","creation_time","language","handler_name","vendor_id",NULL}; for(int i=0;rm[i];i++)av_dict_set(&of->metadata,rm[i],NULL,0);
   if(j->settags){av_dict_set(&of->metadata,"title",j->title[0]?j->title:NULL,0);av_dict_set(&of->metadata,"artist",j->artist[0]?j->artist:NULL,0);av_dict_set(&of->metadata,"album",j->album[0]?j->album:NULL,0);} }
 static AVPacket* coverpk(Job*j,AVFormatContext*in,int*w,int*h,enum AVCodecID*id){
-  if(j->cover_mode==2)return NULL; if(j->cover_mode==1){*id=AV_CODEC_ID_MJPEG;return m_cover_jpeg(j->cover,600,w,h);}
+  if(j->cover_mode==2)return NULL; if(j->cover_mode==1){*id=AV_CODEC_ID_MJPEG;if(j->cpk){*w=j->cpw;*h=j->cph;return av_packet_clone(j->cpk);}return m_cover_jpeg(j->cover,600,w,h);}
   for(unsigned i=0;i<in->nb_streams;i++){AVStream*s=in->streams[i];if((s->disposition&AV_DISPOSITION_ATTACHED_PIC)&&s->attached_pic.size>0&&(s->codecpar->codec_id==AV_CODEC_ID_MJPEG||s->codecpar->codec_id==AV_CODEC_ID_PNG)){*id=s->codecpar->codec_id;*w=s->codecpar->width;*h=s->codecpar->height;return av_packet_clone(&s->attached_pic);}} return NULL; }
 static AVStream* coverst(AVFormatContext*of,int w,int h,enum AVCodecID id){ AVStream*s=avformat_new_stream(of,NULL); s->codecpar->codec_type=AVMEDIA_TYPE_VIDEO;s->codecpar->codec_id=id;s->codecpar->width=w;s->codecpar->height=h;s->codecpar->format=id==AV_CODEC_ID_PNG?AV_PIX_FMT_RGB24:AV_PIX_FMT_YUVJ420P;s->disposition=AV_DISPOSITION_ATTACHED_PIC;s->time_base=(AVRational){1,90000};av_dict_set(&s->metadata,"title","Cover",0);av_dict_set(&s->metadata,"comment","Cover (front)",0);return s; }
 static void b64(const uint8_t*d,int n,char*o){static const char*t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";int i=0;for(;i+2<n;i+=3){uint32_t v=d[i]<<16|d[i+1]<<8|d[i+2];*o++=t[v>>18];*o++=t[v>>12&63];*o++=t[v>>6&63];*o++=t[v&63];}if(i<n){uint32_t v=d[i]<<16|(i+1<n?d[i+1]<<8:0);*o++=t[v>>18];*o++=t[v>>12&63];*o++=i+1<n?t[v>>6&63]:'=';*o++='=';}*o=0;}
@@ -164,7 +165,9 @@ end: m_close(&in);avcodec_free_context(&fake);avcodec_free_context(&v.xv);av_pac
 static int run_tags(Job*j){ // copia sin recodificar y sustituye el original al terminar bien
   const char*e=ext_of(j->in); static const struct{const char*e,*m;int c;}T[]={{"mp3","mp3",1},{"m4a","ipod",1},{"m4b","ipod",1},{"flac","flac",1},{"ogg","ogg",2},{"oga","oga",2},{"opus","opus",2},{"wav","wav",0},{"aiff","aiff",1},{"aif","aiff",1},{"wma","asf",0},{"wv","wv",0},{"tta","tta",0},{"mka","matroska",0},{"mp2","mp2",0},{"caf","caf",0},{"mp4","mp4",0},{"mkv","matroska",0},{"mov","mov",0},{"avi","avi",0},{"webm","webm",0}};
   int k=-1,r=0,ok=0; char lo[16]; snprintf(lo,16,"%s",e);for(char*c=lo;*c;c++)if(*c>='A'&&*c<='Z')*c+=32; for(unsigned i=0;i<sizeof T/sizeof*T;i++)if(!strcmp(lo,T[i].e))k=i;
-  if(k<0){ if(j->cover_mode==1){int w,h;AVPacket*c=m_cover_jpeg(j->cover,600,&w,&h);if(!c)return fail(j,0,"No se pudo leer la imagen");strcpy(j->out,j->in);cover_side(j,c,AV_CODEC_ID_MJPEG);av_packet_free(&c);return 0;} return fail(j,0,"Este formato no admite etiquetas"); }
+  // sin etiquetas que cambiar, y donde no cabe una portada (WAV, videos...), basta una imagen junto al archivo: no se copia todo
+  int side=k>=0&&j->cover_mode==1&&!j->settags&&(!T[k].c||is_video(j->in));
+  if(k<0||side){ if(j->cover_mode==1){int w,h;enum AVCodecID id;AVPacket*c=coverpk(j,NULL,&w,&h,&id);if(!c)return fail(j,0,"No se pudo leer la imagen");strcpy(j->out,j->in);cover_side(j,c,AV_CODEC_ID_MJPEG);av_packet_free(&c);return 0;} return fail(j,0,"Este formato no admite etiquetas"); }
   char tmp[PL+16]; snprintf(tmp,sizeof tmp,"%s.nwtmp",j->in); AVFormatContext*in=m_open(j->in,&j->cancel,j->err,sizeof j->err),*of=NULL; if(!in)return -1; AVPacket*p=av_packet_alloc(),*cv=NULL; int map[64]; AVStream*cs=NULL; int cw=0,ch=0;enum AVCodecID ci=AV_CODEC_ID_NONE; int ia=m_astream(in,-1); int isv=m_vstream(in)>=0;
   if((r=m_create(&of,T[k].m,tmp))<0){r=fail(j,r,"No se pudo escribir en la carpeta");goto end;}
   for(unsigned i=0;i<in->nb_streams;i++){ if(i<64)map[i]=-1; AVStream*s=in->streams[i]; if(i>=64||(s->disposition&AV_DISPOSITION_ATTACHED_PIC)||(!isv&&(int)i!=ia)||(s->codecpar->codec_type!=AVMEDIA_TYPE_AUDIO&&s->codecpar->codec_type!=AVMEDIA_TYPE_VIDEO&&s->codecpar->codec_type!=AVMEDIA_TYPE_SUBTITLE)){s->discard=AVDISCARD_ALL;continue;} AVStream*o=avformat_new_stream(of,NULL);avcodec_parameters_copy(o->codecpar,s->codecpar);o->codecpar->codec_tag=0;o->time_base=s->time_base;o->avg_frame_rate=s->avg_frame_rate;o->disposition=s->disposition;map[i]=o->index; if(isv)av_dict_copy(&o->metadata,s->metadata,0); }
@@ -177,12 +180,19 @@ static int run_tags(Job*j){ // copia sin recodificar y sustituye el original al 
 end: av_packet_free(&p);av_packet_free(&cv);m_close(&in);if(of)m_create_end(of);
   if(ok){ char bak[PL+16];snprintf(bak,sizeof bak,"%s.nwbak",j->in); plat_remove(bak); if(plat_rename(j->in,bak)<0){plat_remove(tmp);return fail(j,0,"El archivo está en uso; detén la reproducción");} if(plat_rename(tmp,j->in)<0){plat_rename(bak,j->in);return fail(j,0,"No se pudo reemplazar el original");} plat_remove(bak);return 0; }
   plat_remove(tmp);return r<0?r:-1; }
-int conv_run(Job*j){ j->us0=plat_us(); int r=j->kind==JK_TAGS?run_tags(j):j->kind==JK_AUDIO?run_audio(j):run_video(j,0); if(r==NOHW&&!j->cancel){ j->err[0]=0; r=run_video(j,1); } j->us1=plat_us(); return r; }
+static int run_covers(Job*j){ int ok=0,bad=0; char e1[160]=""; j->cpk=m_cover_jpeg(j->cover,600,&j->cpw,&j->cph); if(!j->cpk)return fail(j,0,"No se pudo leer la imagen");
+  for(int i=0;i<j->nlist&&!j->cancel;i++){ Job*s=calloc(1,sizeof*s); if(!s)break; snprintf(s->in,PL,"%s",j->list[i]); s->kind=JK_TAGS; s->cover_mode=1; s->cpk=j->cpk; s->cpw=j->cpw; s->cph=j->cph; pthread_mutex_lock(&JM); s->cancel=j->cancel; j->sub=s; pthread_mutex_unlock(&JM);
+    if(run_tags(s)>=0)ok++; else if(!j->cancel){ bad++; if(!e1[0])snprintf(e1,160,"%s",s->err); } pthread_mutex_lock(&JM); j->sub=NULL; pthread_mutex_unlock(&JM); free(s);
+    j->prog=(float)(i+1)/j->nlist; double el=(plat_us()-j->us0)/1e6; j->speed=1; j->eta=el*(j->nlist-i-1)/(i+1); }
+  av_packet_free(&j->cpk); if(j->cancel)return -1; if(!ok)return fail(j,0,e1[0]?e1:"No se pudo guardar la portada");
+  if(bad)snprintf(j->note,96,tr("Portada en %d archivos, %d no se pudieron"),ok,bad); else snprintf(j->note,96,tr("Portada guardada en %d archivos"),ok); return 0; }
+static void job_free(Job*j){ for(int i=0;i<j->nlist;i++)free(j->list[i]); free(j->list); free(j); }
+int conv_run(Job*j){ j->us0=plat_us(); int r=j->kind==JK_COVERS?run_covers(j):j->kind==JK_TAGS?run_tags(j):j->kind==JK_AUDIO?run_audio(j):run_video(j,0); if(r==NOHW&&!j->cancel){ j->err[0]=0; r=run_video(j,1); } j->us1=plat_us(); return r; }
 static void* worker(void*u){ plat_thread_prio(PR_BG); for(;;){ Job*j=NULL; pthread_mutex_lock(&JM); for(;;){for(int i=0;i<njobs;i++)if(jobs[i]->state==JS_WAIT){j=jobs[i];break;}if(j)break;pthread_cond_wait(&JC,&JM);} j->state=JS_RUN; pthread_mutex_unlock(&JM); int r=conv_run(j); if(r==0)j->prog=1; j->state=r==0?JS_OK:j->cancel?JS_CANCEL:JS_ERR; } return NULL; }
 void conv_init(void){ plat_thread(&JT,worker,NULL,1024*1024); }
 int conv_add(const Job*j){ pthread_mutex_lock(&JM); int r=-1; if(njobs<MAXJ){Job*n=malloc(sizeof*n);*n=*j;n->state=JS_WAIT;n->cancel=0;n->prog=0;n->err[0]=n->note[0]=0;n->speed=n->eta=0;jobs[njobs++]=n;r=0;pthread_cond_signal(&JC);} pthread_mutex_unlock(&JM); return r; }
-void conv_cancel(int i){ pthread_mutex_lock(&JM); if(i>=0&&i<njobs){jobs[i]->cancel=1;if(jobs[i]->state==JS_WAIT)jobs[i]->state=JS_CANCEL;} pthread_mutex_unlock(&JM); }
-void conv_clear_done(void){ pthread_mutex_lock(&JM); int k=0;for(int i=0;i<njobs;i++){if(jobs[i]->state>JS_RUN)free(jobs[i]);else jobs[k++]=jobs[i];} njobs=k; pthread_mutex_unlock(&JM); }
+void conv_cancel(int i){ pthread_mutex_lock(&JM); if(i>=0&&i<njobs){jobs[i]->cancel=1;if(jobs[i]->sub)jobs[i]->sub->cancel=1;if(jobs[i]->state==JS_WAIT)jobs[i]->state=JS_CANCEL;} pthread_mutex_unlock(&JM); }
+void conv_clear_done(void){ pthread_mutex_lock(&JM); int k=0;for(int i=0;i<njobs;i++){if(jobs[i]->state>JS_RUN)job_free(jobs[i]);else jobs[k++]=jobs[i];} njobs=k; pthread_mutex_unlock(&JM); }
 int conv_busy(void){ int n=0;for(int i=0;i<njobs;i++)n+=jobs[i]->state<=JS_RUN;return n; }
 
 Wave W; static pthread_t WT; static int won;

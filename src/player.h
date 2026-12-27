@@ -20,3 +20,4 @@ const char* player_sub(double t);
 void player_wave(float*l,float*r,int n);   // ultimas n muestras que se oyen
 void player_set_audio_only(int on);
 int  player_dropped(void);
+void player_recolor(void);                 // vuelve a pintar el cuadro actual (en pausa) con el color nuevo

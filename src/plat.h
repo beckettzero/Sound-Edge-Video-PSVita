@@ -12,7 +12,13 @@ enum { TF_RGBA, TF_A8, TF_YUV601, TF_YUV709 };
 typedef struct Tex Tex;
 int  plat_init(void);
 void plat_exit(void);
-int  plat_running(void);
+void plat_exit_now(void);              // salir estando fuera de pantalla: sin tocar graficos ni audio
+void plat_notify(const char*s);        // aviso del sistema, visible en LiveArea
+void plat_log(const char*f,...);       // salida.txt: que paso al salir y volver
+int  plat_running(void);              // 0 cuando el usuario cierra la app desde LiveArea
+int  plat_front(void);                // 0 mientras se esta fuera de la app
+int  plat_resumed(void);              // 1 una vez tras volver de la suspension
+void plat_idle(int busy);             // con busy=0 mucho rato, pide suspender
 void plat_frame_begin(void);
 void plat_frame_end(void);
 void gfx_col(const VC*v,int n);
@@ -38,11 +44,25 @@ int  pf_write(PF*,const void*,int);
 int64_t pf_seek(PF*,int64_t,int whence);
 int64_t pf_size(PF*);
 void pf_close(PF*);
+// Archivos del sistema; lo demas usa pf_* y plat_list/plat_exists (net.c), que tambien leen "ftp://"
+typedef struct FS FS;
+FS*  fs_open(const char*p,int write);
+int  fs_read(FS*,void*,int);
+int  fs_write(FS*,const void*,int);
+int64_t fs_seek(FS*,int64_t,int whence);
+int64_t fs_size(FS*);
+void fs_close(FS*);
+int  fs_exists(const char*p);
+int  fs_mkdir(const char*p);
+int  fs_rmdir(const char*p);
+int  fs_remove(const char*p);
+int  fs_rename(const char*a,const char*b);
 typedef void(*ListCb)(void*u,const char*name,int dir,int64_t size);
+int  fs_list(const char*dir,ListCb cb,void*u);
 int  plat_list(const char*dir,ListCb cb,void*u);  // <0 si falla
-int  plat_mkdir(const char*p);
-int  plat_remove(const char*p);
-int  plat_rename(const char*a,const char*b);
+#define plat_mkdir fs_mkdir
+#define plat_remove fs_remove
+#define plat_rename fs_rename
 int  plat_exists(const char*p);
 const char* plat_root(void);     // carpeta de datos de la app
 const char* plat_asset(const char*name,char*buf,int n);

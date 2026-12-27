@@ -1,4 +1,5 @@
 #include "media.h"
+#include "net.h"
 #include "lang.h"
 #include <string.h>
 #include <strings.h>
@@ -25,7 +26,7 @@ static int64_t io_s(void*u,int64_t o,int w){ if(w&AVSEEK_SIZE)return pf_size(u);
 static int abort_cb(void*u){ return u?*(volatile int*)u:0; }
 static AVIOContext* mkio(PF*f,int wr){ int sz=wr?256*1024:128*1024; uint8_t*b=av_malloc(sz); return b?avio_alloc_context(b,sz,wr,f,io_r,io_w,io_s):NULL; }
 AVFormatContext* m_open(const char*path,volatile int*ab,char*err,int en){
-  PF*p=pf_open(path,0); if(!p){ if(err)snprintf(err,en,"No se pudo abrir el archivo"); return NULL; }
+  PF*p=pf_open_ab(path,ab); if(!p){ if(err)snprintf(err,en,"%s",is_ftp(path)?net_err():"No se pudo abrir el archivo"); return NULL; }
   AVFormatContext*f=avformat_alloc_context(); f->pb=mkio(p,0); f->flags|=AVFMT_FLAG_CUSTOM_IO|AVFMT_FLAG_GENPTS; f->interrupt_callback.callback=abort_cb; f->interrupt_callback.opaque=(void*)ab;
   f->probesize=2*1024*1024; f->max_analyze_duration=3*AV_TIME_BASE;
   AVIOContext*io=f->pb; int r=avformat_open_input(&f,base_of(path),NULL,NULL);
