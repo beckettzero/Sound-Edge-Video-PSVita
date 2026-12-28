@@ -12,7 +12,7 @@
 #include <strings.h>
 #include <stdlib.h>
 #include <math.h>
-#define VERSION "2.0"
+#define VERSION "2.0.2"
 static uint32_t held,down,rep; static int64_t rt; static RawIn in; static int tp,tdn,tap,drag; static float tx0,ty0,dy; static double T; static float dt=1/60.f;
 #define D(k) (down&(k))
 #define R(k) (rep&(k))
@@ -183,7 +183,7 @@ static void go_out(void){
   if(st<0){toast(MAG,"%s",tr("Desde aquí no hay canciones MP3, M4A, AAC o WAV"));free(t);return;}
   double pos=0;if(t[st].id==iQ){pos=player_pos();t[st].dur=P.info.dur;}
   char p[PL];outside_path(p);SL l={0};for(int i=0;i<nQ;i++)sl_add(&l,Q[i]);m3u_save(p,&l);sl_clear(&l);free(l.a);
-  int was=P.state==PS_PLAY;player_pause(1);plat_bgm(0);{char nm[600]="";if(t[st].id==iQ)snprintf(nm,600,P.info.artist[0]?"%s · %s":"%s",P.info.title,P.info.artist);bg_texts(tr("Cargando música..."),tr("Música sonando"),tr("No se pudo cargar la música"),tr("¿Ocultar?"),nm);}if(bg_hand(t,n,st,pos,cfg.repeat,cfg.volkey)<0){if(was)player_pause(0);toast(MAG,"%s",tr("No se pudo dejar la música fuera de la app"));}else leave=1;free(t);}
+  int was=P.state==PS_PLAY;player_pause(1);plat_bgm(0);{char nm[600]="";if(t[st].id==iQ)snprintf(nm,600,P.info.artist[0]?"%s · %s":"%s",P.info.title,P.info.artist);bg_texts(tr("Cargando música..."),tr("Música sonando"),tr("No se pudo cargar la música"),tr("¿Ocultar?"),nm);}if(bg_hand(t,n,st,pos,cfg.repeat,cfg.volkey)<0){if(was)player_pause(0);toast(MAG,"%s (%s)",tr("No se pudo dejar la música fuera de la app"),bg_why());}else leave=1;free(t);}
 // Al abrir: si el sistema tenia nuestra cola, la detiene y seguimos donde iba
 static void come_back(void){int id=0;double pos=0;if(!bg_take(&id,&pos))return;char p[PL];outside_path(p);SL l={0};m3u_load(p,&l);if(id>=0&&id<l.n){q_clear();for(int i=0;i<l.n;i++)q_add(l.a[i]);iQ=id;q_order();pendk=id;pendpos=pos;}sl_clear(&l);free(l.a);}
 enum{A_PLAY=1,A_MUSIC,A_ADDPL,A_FAV,A_CAUD,A_CVID,A_EDIT,A_TAGS,A_INFO,A_REN,A_DEL,A_MARKALL,A_PLFOLDER,A_SCREEN,A_VIZ,A_SLEEP,A_ATRACK,A_AVIDEO,A_ASPECT,A_UP,A_DOWN,A_RMPL,A_DELPL,A_NEWPL,A_RENPL,A_SUFFLE,A_REPEAT,A_BARE,A_VEDIT,A_EQ,A_DIRPLAY,A_ADDDIR,A_ADDCWD,A_OUT,A_VCOL,A_COVER,A_COVDIR};
@@ -402,7 +402,7 @@ static void fields(Fld*F_,int n,int*s,float*sc,float x,float y,float w,float h,i
     if(act&&tapd(x,yy,w,rh)&&ty0>=y&&ty0<y+pg*rh){tap=0;int was=e;*s=i;if(f->t==FT_BTN||f->t==FT_TXT||f->t==FT_TOG)down|=K_X;else if(was||1){if(tx0>x+w*.75f)fstep(f,1,0);else if(tx0>x+w*.4f)fstep(f,-1,0);}}}gfx_noclip();sbar(x+w+4,y,pg*rh,*sc,n,pg);
   if(act&&D(K_X)){Fld*f=&F_[*s];if(f->t==FT_BTN)f->act();else if(f->t==FT_TXT){txtp=f->p;ime(trk(f->l),f->p,txt_cb);}else if(f->t==FT_TOG||f->t==FT_ENUM)fstep(f,1,0);}}
 static Fld S_[60];static int nS,sS=1;static float scS; static void sh(const char*l){Fld f={l,FT_HEAD,0};S_[nS++]=f;} static void se(const char*l,int*p,const char*const*o,int n){Fld f={l,FT_ENUM,p,0,n-1,1,3,o,n};S_[nS++]=f;} static void sb_(const char*l,void(*a)(void)){Fld f={l,FT_BTN,0};f.act=a;S_[nS++]=f;}
-static int seton;static int lastpre; static void set_changed(void){vcol_apply();if(langix!=lang){lang_set(langix);cfg_save();seton=1;}sfx_level=cfg.sfx;if(sfx_style!=cfg.sfxst){sfx_style=cfg.sfxst;sxp=SX_SELECT;}if(strcmp(cfg.pal,pals[palix].n))pal_use(palix);if(cfg.eq_preset!=lastpre){lastpre=cfg.eq_preset;if(cfg.eq_preset<8)memcpy(cfg.eq,eqp[cfg.eq_preset],sizeof cfg.eq);}else if(cfg.eq_preset<8&&memcmp(cfg.eq,eqp[cfg.eq_preset],sizeof cfg.eq)){cfg.eq_preset=lastpre=8;}eq_apply();seton=1;}
+static int seton;static int lastpre; static void set_changed(void){{static int pa=-1;if(cfg.autoout&&!pa)bg_ready();pa=cfg.autoout;}vcol_apply();if(langix!=lang){lang_set(langix);cfg_save();seton=1;}sfx_level=cfg.sfx;if(sfx_style!=cfg.sfxst){sfx_style=cfg.sfxst;sxp=SX_SELECT;}if(strcmp(cfg.pal,pals[palix].n))pal_use(palix);if(cfg.eq_preset!=lastpre){lastpre=cfg.eq_preset;if(cfg.eq_preset<8)memcpy(cfg.eq,eqp[cfg.eq_preset],sizeof cfg.eq);}else if(cfg.eq_preset<8&&memcmp(cfg.eq,eqp[cfg.eq_preset],sizeof cfg.eq)){cfg.eq_preset=lastpre=8;}eq_apply();seton=1;}
 static void act_sleep(void){ctx_cb(A_SLEEP);}
 static const char*const thn[]={"Pulso","Cristal","Aire","Distopía","Órbita","Terminal","Holograma","Nébula"}; static const char*const thm[]={"El del tema","Pulso","Cristal","Aire","Distopía","Órbita","Terminal","Holograma","Nébula","Ninguno"};
 static const int sx_o[]={SX_MOVE,SX_VALUE,SX_SELECT,SX_BACK,SX_TAB,SX_OPEN,SX_OK,SX_ERROR,SX_BOOT};
@@ -471,7 +471,7 @@ static volatile int bt_n,bt_done;enum{BT=6};static float bt_k;static int64_t bt_
 static void boot_draw(float goal){float t=(plat_us()-bt_t0)/1e6f,a=fminf(1,t*4);rect(0,0,SW,SH,bgc(0xFF0C0604));bt_k+=(goal-bt_k)*.22f;if(goal>=1&&bt_k>.985f)bt_k=1;ph=t*3;
   emblem(SW/2,190,74,a*(.62f+.18f*sinf(t*4)));float w=340,x=(SW-w)/2,y=318;cut(x,y,w,12,4,al(CYAN,.14f*a));cut_line(x,y,w,12,4,1.2f,al(CYAN,.6f*a));float f=(w-6)*bt_k;if(f>3){grad_h(x+3,y+3,f,6,al(CYAN,a),al(mix(CYAN,YEL,bt_k),a));gfx_additive(1);disc(x+3+f,y+6,9,al(YEL,.28f*a));gfx_additive(0);}
   text_c(F_BOLD,18,SW/2,y+44,al(WHITE,a),tr("Cargando..."));char b[8];snprintf(b,8,"%d%%",(int)(bt_k*100+.5f));text_r(F_MONO,16,x+w,y-10,al(YEL,a),b);}
-static void*boot_th(void*u){eq_load();net_load();bt_n++;pl_scan();bt_n++;if(cfg.dir[0]&&plat_exists(cfg.dir))browse(cfg.dir);else{char d[PL];join(d,PL,plat_drives()[0],"music");browse(plat_exists(d)?d:plat_drives()[0]);}bt_n++;come_back();plat_log("retomar %d",pendk);bt_n++;ses_load();if(pendk>=0)Ses.cli=0;bt_n++;bt_done=1;return NULL;}
+static void*boot_th(void*u){eq_load();net_load();bt_n++;pl_scan();bt_n++;if(cfg.dir[0]&&plat_exists(cfg.dir))browse(cfg.dir);else{char d[PL];join(d,PL,plat_drives()[0],"music");browse(plat_exists(d)?d:plat_drives()[0]);}bt_n++;come_back();plat_log("retomar %d",pendk);if(cfg.autoout)plat_log("externo %d %s",bg_ready(),bg_why());bt_n++;ses_load();if(pendk>=0)Ses.cli=0;bt_n++;bt_done=1;return NULL;}
 static void intro(void){if(in_st>1)return;int64_t n=plat_us();
   if(!in_st){float bw=by(0,0,25,0);by((SW-bw)/2,380,25,1);word(38,(SW-word_w(38))/2,335,1,0);emblem(SW/2,190,78,1); // letras de la intro, tapadas por la pantalla de carga
     in_ok=in_n>=NTB&&n-in_last<24000?in_ok+1:0;in_last=n;if(!in_n++)in_t0=n;int go=(in_ok>=6&&sfx_ready())||n-in_t0>4000000;boot_draw(go||bt_k>.97f?1:.8f+.1f*sfx_progress()+.1f*fminf(1,in_ok/6.f));if(!go||(bt_k<1&&n-in_t0<5000000))return;
@@ -507,7 +507,7 @@ int main(int c,char**v){
     // Fuera de la app: con el ajuste puesto se entrega la musica y se cierra; si no, queda en pausa. El FTP se desconecta.
     int back=plat_resumed()&&plat_front()&&(ftp_now()||ftpd_on());if(!plat_front()||back){
       if(!bgd){if(!bgt)bgt=T;if(T-bgt<.6&&!back){plat_sleep_us(10000);continue;}bgd=1;bgt=0;screen_off=0;bgplay=P.state==PS_PLAY||P.state==PS_OPENING;if(asked&&modal!=MO_CONFIRM)ses_save();if(modal==MO_CONFIRM&&Cf.no)asked=0;int net=ftp_now();if(net||ftpd_on()){asked=0;if(net){player_stop();q_clear();bgplay=0;}ftpd_stop();fd_on=0;if(modal!=MO_LANG)modal=MO_NONE;}
-        else if(cfg.autoout&&bgplay&&!kbd&&!conv_busy()&&is_audio(P.path)){plat_log("entregar");go_out();plat_log("entregada %d",leave);if(leave){cfg_save();plat_exit_now();}plat_notify(tr("No se pudo cargar la música"));}
+        else if(cfg.autoout&&bgplay&&!kbd&&!conv_busy()&&is_audio(P.path)){plat_log("entregar");go_out();plat_log("entregada %d",leave);if(leave){cfg_save();plat_exit_now();}{char m[200];snprintf(m,200,"%s (%s)",tr("No se pudo cargar la música"),bg_why());plat_notify(m);}}
         if(bgplay)player_pause(1);plat_bgm(0);}
       if(!plat_front()){if(!conv_busy()&&clk!=CLK_LOW){clk=CLK_LOW;clkt=T+5;plat_clock(clk);}plat_sleep_us(50000);continue;}}
     bgt=0;if(bgd){plat_log("de vuelta");bgd=0;boost=T+3;clkt=0;idle_t=T;if(bgplay&&P.state==PS_PAUSE)player_pause(0);bgplay=0;down=rep=0;tap=0;ftp_forget();}

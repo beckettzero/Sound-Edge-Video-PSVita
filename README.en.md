@@ -49,3 +49,4 @@ It installs over previous versions and keeps playlists and settings.
 - FTP is not encrypted. Use it on your home network.
 - Texts live in `i18n/`, one file per language, same line in every file. The translations were made by an AI, so corrections from native speakers are welcome.
 - Controls, build steps and credits are in the [Spanish README](README.md). License: GPL v3.
+- Restart the console after updating. If music cannot continue outside the app, the message shows a code: `A4` means LiveArea is low on memory (with the free KB), `A5` a resource the console refused. With little free memory the music plays without the loading notice.

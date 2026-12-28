@@ -1,7 +1,7 @@
 #pragma once
 // Lo que comparten la app y el plugin "fuera" (reproductor minimo dentro de SceShell)
 #include <stdint.h>
-#define FU_PIPE "SoundEdgeFuera5"
+#define FU_PIPE "SoundEdgeFuera7"
 #define FU_DIR "ux0:data/SOUNDEDGE"
 #define FU_QUEUE FU_DIR "/fuera.cola"
 #define FU_STATE FU_DIR "/fuera.estado"

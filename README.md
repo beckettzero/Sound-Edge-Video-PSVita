@@ -95,9 +95,17 @@ También funciona con la pantalla táctil.
 - En videos, WAV y WMA la portada queda como una imagen junto al archivo.
 - Para oír con la pantalla apagada, usa la opción de apagar pantalla en vez del botón de encendido.
 - Convertir o editar video tarda; "MP4 MPEG-4" y una resolución baja van más rápido.
+- Si LiveArea tiene muy poca memoria libre, la música suena fuera de la app sin mostrar el aviso de carga.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**2.0.2**
+- Corregido: "No se pudo cargar la música" al salir de la app. El reproductor externo se negaba a quedarse cuando LiveArea tenía poca memoria libre; ahora necesita menos y vuelve a intentarlo varios segundos.
+- Con poca memoria, la música tiene prioridad y se omite el aviso de carga.
+- Con la salida automática activada, el reproductor externo se prepara al abrir la app.
+- Si algo falla, el mensaje incluye un código para saber la causa: `A4` es poca memoria en LiveArea (con los KB libres) y `A5`, un recurso que la consola negó.
+- Reinicia la consola después de actualizar.
 
 **2.0**
 - **Música por wifi (FTP):** reproduce lo que está en tu PC o servidor sin copiarlo, o convierte la Vita en servidor FTP para pasarle música. Eliges la carpeta anfitriona; se puede leer, agregar y reemplazar, nunca borrar ni renombrar. Funciona solo dentro de la app y al volver pregunta si se reanuda.
