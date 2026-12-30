@@ -533,3 +533,6 @@ JPG, PNG, WEBP ou BMP
 Recadrée au centre, 600x600
 Enregistrée dans chaque chanson (MP3, M4A, FLAC, OGG, OPUS, AIFF).
 Pour les vidéos et autres formats, elle reste comme image à côté du fichier.
+Après 2 minutes
+Après 5 minutes
+Éteindre l'écran pendant la musique

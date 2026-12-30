@@ -533,3 +533,6 @@ JPG, PNG, WEBP, atau BMP
 Dipotong di tengah, 600x600
 Disimpan di dalam setiap lagu (MP3, M4A, FLAC, OGG, OPUS, AIFF).
 Untuk video dan format lain, disimpan sebagai gambar di samping file.
+Setelah 2 menit
+Setelah 5 menit
+Matikan layar saat memutar musik

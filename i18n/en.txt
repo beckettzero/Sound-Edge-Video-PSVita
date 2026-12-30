@@ -533,3 +533,6 @@ JPG, PNG, WEBP or BMP
 Cropped to the center, 600x600
 Saved inside each song (MP3, M4A, FLAC, OGG, OPUS, AIFF).
 For videos and other formats it is kept as an image next to the file.
+After 2 minutes
+After 5 minutes
+Turn the screen off during music

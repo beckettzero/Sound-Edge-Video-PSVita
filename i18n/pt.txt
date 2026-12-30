@@ -533,3 +533,6 @@ JPG, PNG, WEBP ou BMP
 Recortada no centro, 600x600
 Salva dentro de cada música (MP3, M4A, FLAC, OGG, OPUS, AIFF).
 Em vídeos e outros formatos fica como imagem ao lado do arquivo.
+Após 2 minutos
+Após 5 minutos
+Desligar a tela durante a música

@@ -44,7 +44,7 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
 - **12 idiomas:** English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Bahasa Indonesia, Deutsch, 日本語 y 한국어. Se elige al abrir la app por primera vez y se cambia en AJUSTES.
 - **Música fuera de la app:** la lista sigue en LiveArea o con un juego abierto.
-- Sigue sonando con la pantalla apagada, y L / R cambian de pista sin encenderla.
+- Sigue sonando con la pantalla apagada, y L / R cambian de pista sin encenderla. Puede apagarse sola después del tiempo que elijas.
 
 ## Instalar
 
@@ -76,7 +76,7 @@ El instructivo completo está en el librito de LiveArea.
 | Solo fondo | O | Volver a los controles |
 | Pantalla apagada | L / R o Izq / Der | Pista anterior / siguiente |
 | Fuera de la app | O + Der / Izq | Pista siguiente / anterior |
-| Pantalla apagada | Cualquier otro botón | Encender la pantalla |
+| Pantalla apagada | SELECT o START | Encender la pantalla |
 | Formularios | Izq / Der, L / R | Cambio fino, cambio grande |
 
 También funciona con la pantalla táctil.
@@ -99,6 +99,10 @@ También funciona con la pantalla táctil.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**2.1**
+- **La pantalla se apaga sola con música:** en AJUSTES > REPRODUCCIÓN elige 15 o 30 segundos, 1, 2 o 5 minutos. La consola no se suspende, y no se apaga en pausa ni con video. Viene desactivado.
+- Con la pantalla apagada, solo SELECT o START la encienden, para que no se prenda por accidente.
 
 **2.0.2**
 - Corregido: "No se pudo cargar la música" al salir de la app. El reproductor externo se negaba a quedarse cuando LiveArea tenía poca memoria libre; ahora necesita menos y vuelve a intentarlo varios segundos.

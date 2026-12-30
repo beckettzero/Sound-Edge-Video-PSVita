@@ -533,3 +533,6 @@ JPG, PNG, WEBP oder BMP
 Mittig zugeschnitten, 600x600
 Wird in jedem Titel gespeichert (MP3, M4A, FLAC, OGG, OPUS, AIFF).
 Bei Videos und anderen Formaten liegt es als Bild neben der Datei.
+Nach 2 Minuten
+Nach 5 Minuten
+Bildschirm bei Musik ausschalten
