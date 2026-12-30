@@ -10,7 +10,7 @@ static int plat_sfx_ok=-1;
 #define NV 6
 static const char*const fn[]={"move1","move2","move3","value","back","select","tab","open","ok","error","boot"};
 enum{NF=sizeof fn/sizeof*fn}; static const int first[SX_N]={[SX_MOVE]=0,[SX_VALUE]=3,[SX_BACK]=4,[SX_SELECT]=5,[SX_TAB]=6,[SX_OPEN]=7,[SX_OK]=8,[SX_ERROR]=9,[SX_BOOT]=10};
-enum{NS=8}; static const char sd[NS]={'b','a','c','d','e','f','g','h'}; volatile int sfx_map[SX_N]; volatile int sfx_level=2,sfx_style=3; static int16_t*buf[NS*NF]; static int len[NS*NF];
+enum{NS=13}; static const char sd[NS]={'b','a','c','d','e','f','g','h','i','j','k','l','m'}; volatile int sfx_map[SX_N]; volatile int sfx_level=2,sfx_style=3; static int16_t*buf[NS*NF]; static int len[NS*NF];
 static pthread_mutex_t M=PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t C=PTHREAD_COND_INITIALIZER; static struct{int on,f,pos,rel;}v[NV];
 static void* th(void*u){ plat_thread_prio(PR_AUDIO); static int16_t o[FR*2]; for(;;){
     pthread_mutex_lock(&M); int on; for(;;){ on=0; for(int i=0;i<NV;i++)on|=v[i].on; if(on)break; pthread_cond_wait(&C,&M); }
@@ -22,7 +22,7 @@ static void* th(void*u){ plat_thread_prio(PR_AUDIO); static int16_t o[FR*2]; for
     for(int k=0;k<FR*2;k++){ int s=m[k]*g/256; o[k]=s>32767?32767:s<-32768?-32768:s; }
     plat_sfx_out(o); } return NULL; }
 static void load(int i){ if(buf[i])return; char n[64],p[300]; snprintf(n,64,"sfx/%c/%s.pcm",sd[i/NF],fn[i%NF]); PF*f=pf_open(plat_asset(n,p,300),0); if(!f)return; int64_t z=pf_size(f); int16_t*b; if(z>0&&z<4*1024*1024&&(b=malloc(z))){ int r=pf_read(f,b,z); buf[i]=b; __sync_synchronize(); len[i]=r>0?r/4:0; } pf_close(f); }
-static int theme(int id){ int m=sfx_map[id]; if(m==9)return -1; m=m>0?m-1:sfx_style; return m<0||m>=NS?0:m; }
+static int theme(int id){ int m=sfx_map[id]; if(m==NS+1)return -1; m=m>0?m-1:sfx_style; return m<0||m>=NS?0:m; }
 static volatile int ready,want; static volatile int prog;
 static int need(void){ for(int id=1;id<SX_N;id++){ int t=theme(id); if(t<0)continue; int k=t*NF+first[id],m=id==SX_MOVE?3:1; for(int j=0;j<m;j++)if(!buf[k+j])return k+j; } return -1; }
 static void* loader(void*u){ plat_thread_prio(PR_BG); static char tried[NS*NF]; for(;;){ int k; while((k=need())>=0&&!tried[k]){ load(k); if(!buf[k])tried[k]=1; prog++; } ready=1; int w=want; if(w){ want=0; sfx_play(w); } plat_sleep_us(k>=0&&!tried[k]?1000:30000); } return NULL; }

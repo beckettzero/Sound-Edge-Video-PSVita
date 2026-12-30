@@ -30,7 +30,7 @@ Music and video player, converter and editor for PS Vita.
 - **Video color:** nine filters plus brightness, contrast, saturation, temperature and tint.
 - **Covers for many files:** one image for a whole folder, the selected files or a single one.
 - **Manual** in the LiveArea booklet, in Spanish and English.
-- **Five backgrounds** that react to the music, eight sound themes and ten color palettes plus your own.
+- **Five backgrounds** that react to the music, thirteen sound themes and ten color palettes plus your own.
 - **12 languages**, chosen on first launch and changed in SETTINGS.
 - Keeps playing with the screen off; L / R change tracks without turning it on.
 
@@ -45,6 +45,7 @@ It installs over previous versions and keeps playlists and settings.
 
 ## Notes
 
+- Bluetooth: the app can reconnect your headphones or speaker each time it opens, in the order you choose (SETTINGS > BLUETOOTH). New devices are paired in the console Settings. If the console does not let the app use Bluetooth, a minimal kernel module is loaded until the next restart; `config.txt` is not touched.
 - The screen can turn itself off during music: SETTINGS > SCREEN OFF, from 15 seconds to 5 minutes. There you can also choose L / R or the left / right arrows to change songs, and up / down to change playlist. SELECT or START turn it back on.
 - To listen with the screen off, use the screen-off option instead of the power button.
 - FTP is not encrypted. Use it on your home network.

@@ -541,3 +541,42 @@ Trocar de música com
 Gatilhos L / R
 Setas ← / →
 Trocar de lista com ↑ / ↓
+Tático
+Radar
+Bunker
+Furtivo
+BLUETOOTH
+Só o primeiro
+Na ordem da lista
+Reconectar Bluetooth ao abrir
+DISPOSITIVOS BLUETOOTH
+Bluetooth desligado: ative no menu rápido
+Procurando %.60s...
+Conectado a %.60s
+Nenhum dispositivo respondeu
+Bluetooth indisponível
+BLUETOOTH DESLIGADO
+Segure o botão PS e ative no menu rápido. O app se conectará sozinho.
+X  Entendi
+O  Não procurar
+Bluetooth desligado: segure PS e ative no menu rápido
+Bluetooth ligado. A busca ao abrir está em Não
+Bluetooth ligado. Ao abrir procura só o número 1
+Bluetooth ligado. Ao abrir procura nesta ordem
+Ligue o Bluetooth para ver seus dispositivos
+Nenhum dispositivo pareado
+Conectado
+Não procurado
+Outro
+PROCURAR AGORA
+CANCELAR BUSCA
+Conectar ou desconectar
+Procurar ou não
+Subir ou descer
+COMO ADICIONAR UM DISPOSITIVO
+Pressione PS e abra Configurações.
+Entre em Dispositivos > Dispositivos Bluetooth.
+Coloque seu aparelho em modo de pareamento e escolha-o.
+Volte ao app: ele estará na lista.
+Só é preciso fazer uma vez por dispositivo.
+Entendi

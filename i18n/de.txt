@@ -541,3 +541,42 @@ Titel wechseln mit
 Tasten L / R
 Pfeile ← / →
 Liste wechseln mit ↑ / ↓
+Taktisch
+Radar
+Bunker
+Lautlos
+BLUETOOTH
+Nur das erste
+In Listenreihenfolge
+Bluetooth beim Start verbinden
+BLUETOOTH-GERÄTE
+Bluetooth ist aus: im Schnellmenü einschalten
+Suche %.60s...
+Verbunden mit %.60s
+Kein Gerät hat geantwortet
+Bluetooth nicht verfügbar
+BLUETOOTH IST AUS
+Halte PS gedrückt und schalte es im Schnellmenü ein. Die App verbindet sich selbst.
+X  Verstanden
+O  Nicht suchen
+Bluetooth ist aus: PS gedrückt halten und im Schnellmenü einschalten
+Bluetooth ist an. Die Suche beim Start ist aus
+Bluetooth ist an. Beim Start wird nur Nummer 1 gesucht
+Bluetooth ist an. Beim Start wird in dieser Reihenfolge gesucht
+Schalte Bluetooth ein, um deine Geräte zu sehen
+Keine gekoppelten Geräte
+Verbunden
+Nicht gesucht
+Andere
+JETZT SUCHEN
+SUCHE ABBRECHEN
+Verbinden/trennen
+Suchen oder nicht
+Hoch oder runter
+GERÄT HINZUFÜGEN
+Drücke PS und öffne die Einstellungen.
+Gehe zu Geräte > Bluetooth-Geräte.
+Aktiviere den Kopplungsmodus und wähle dein Gerät aus.
+Zurück in der App steht es in der Liste.
+Nur einmal pro Gerät nötig.
+Verstanden

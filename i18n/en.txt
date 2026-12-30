@@ -541,3 +541,42 @@ Change songs with
 L / R triggers
 ← / → arrows
 Change playlist with ↑ / ↓
+Tactical
+Radar
+Bunker
+Stealth
+BLUETOOTH
+Only the first
+In list order
+Reconnect Bluetooth on launch
+BLUETOOTH DEVICES
+Bluetooth is off: turn it on in the quick menu
+Looking for %.60s...
+Connected to %.60s
+No device answered
+Bluetooth not available
+BLUETOOTH IS OFF
+Hold the PS button and turn it on in the quick menu. The app will connect by itself.
+X  Got it
+O  Do not search
+Bluetooth is off: hold the PS button and turn it on in the quick menu
+Bluetooth is on. Searching on launch is set to No
+Bluetooth is on. On launch it looks only for number 1
+Bluetooth is on. On launch it searches in this order
+Turn Bluetooth on to see your devices
+No paired devices
+Connected
+Not searched
+Other
+SEARCH NOW
+CANCEL SEARCH
+Connect or disconnect
+Search it or not
+Move up or down
+HOW TO ADD A DEVICE
+Press the PS button and open Settings.
+Go to Devices > Bluetooth Devices.
+Put your device in pairing mode and choose it when it appears.
+Return to the app: it will be in the list.
+You only do this once per device.
+Got it

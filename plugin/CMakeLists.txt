@@ -9,3 +9,26 @@ target_compile_options(fuera PRIVATE $<$<COMPILE_LANGUAGE:C>:-Os -std=gnu11 -Wal
 target_link_options(fuera PRIVATE -nostartfiles -nostdlib -Wl,--gc-sections,-e,module_start,-u,module_stop)
 target_link_libraries(fuera -Wl,--no-warnings SceLibKernel_stub SceIofilemgr_stub SceCtrl_stub SceSysmodule_stub SceKernelThreadMgr_stub SceSysmem_stub gcc)
 vita_create_self(fuera.suprx fuera CONFIG ${CMAKE_SOURCE_DIR}/exports.yml UNSAFE STRIPPED)
+
+# vita_create_self acumula sus opciones en variables: la funcion evita que se mezclen entre modulos
+function(modulo salida elf conf)
+  set(VITA_ELF_CREATE_FLAGS "")
+  set(VITA_MAKE_FSELF_FLAGS "")
+  vita_create_self(${salida} ${elf} CONFIG ${CMAKE_SOURCE_DIR}/${conf} UNSAFE)
+endfunction()
+
+# Bluetooth: ayudante de nucleo y su puente, solo para consolas que no dejan que la app llame a SceBt
+add_executable(btnucleo btnucleo.c)
+target_compile_options(btnucleo PRIVATE -Os -std=gnu11 -Wall -Wno-unused-parameter -fno-builtin)
+target_compile_definitions(btnucleo PRIVATE __VITA_KERNEL__)
+target_link_options(btnucleo PRIVATE -nostartfiles -nostdlib -Wl,-e,module_start,-u,module_stop)
+target_link_libraries(btnucleo SceBtForDriver_stub SceSysmemForDriver_stub gcc)
+modulo(btnucleo.skprx btnucleo btnucleo.yml)
+vita_create_stubs(btstubs btnucleo ${CMAKE_SOURCE_DIR}/btnucleo.yml KERNEL)
+add_executable(btapp btapp.c)
+target_compile_options(btapp PRIVATE -Os -std=gnu11 -Wall -Wno-unused-parameter -fno-builtin)
+target_link_options(btapp PRIVATE -nostartfiles -nostdlib -Wl,-e,module_start,-u,module_stop)
+target_link_directories(btapp PRIVATE ${CMAKE_BINARY_DIR}/btstubs)
+target_link_libraries(btapp SoundEdgeBtNucleo_stub)
+add_dependencies(btapp btstubs)
+modulo(btapp.suprx btapp btapp.yml)

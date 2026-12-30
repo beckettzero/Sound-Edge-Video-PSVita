@@ -541,3 +541,42 @@ Ganti lagu dengan
 Tombol L / R
 Panah ← / →
 Ganti daftar dengan ↑ / ↓
+Taktis
+Radar
+Bunker
+Senyap
+BLUETOOTH
+Hanya yang pertama
+Sesuai urutan daftar
+Sambungkan Bluetooth saat dibuka
+PERANGKAT BLUETOOTH
+Bluetooth mati: nyalakan di menu cepat
+Mencari %.60s...
+Tersambung ke %.60s
+Tidak ada perangkat yang merespons
+Bluetooth tidak tersedia
+BLUETOOTH MATI
+Tahan tombol PS dan nyalakan di menu cepat. Aplikasi akan tersambung sendiri.
+X  Mengerti
+O  Jangan cari
+Bluetooth mati: tahan tombol PS dan nyalakan di menu cepat
+Bluetooth menyala. Pencarian saat dibuka mati
+Bluetooth menyala. Saat dibuka hanya mencari nomor 1
+Bluetooth menyala. Saat dibuka mencari sesuai urutan ini
+Nyalakan Bluetooth untuk melihat perangkatmu
+Tidak ada perangkat terpasang
+Tersambung
+Tidak dicari
+Lainnya
+CARI SEKARANG
+BATALKAN PENCARIAN
+Sambung atau putus
+Cari atau tidak
+Naik atau turun
+CARA MENAMBAH PERANGKAT
+Tekan PS dan buka Pengaturan.
+Masuk ke Perangkat > Perangkat Bluetooth.
+Aktifkan mode pemasangan di perangkatmu lalu pilih saat muncul.
+Kembali ke aplikasi: sudah ada di daftar.
+Cukup sekali untuk setiap perangkat.
+Mengerti

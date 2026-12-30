@@ -541,3 +541,42 @@ Changer de chanson avec
 Gâchettes L / R
 Flèches ← / →
 Changer de liste avec ↑ / ↓
+Tactique
+Radar
+Bunker
+Furtif
+BLUETOOTH
+Seulement le premier
+Dans l'ordre de la liste
+Reconnecter le Bluetooth à l'ouverture
+APPAREILS BLUETOOTH
+Bluetooth désactivé : activez-le dans le menu rapide
+Recherche de %.60s...
+Connecté à %.60s
+Aucun appareil n'a répondu
+Bluetooth indisponible
+BLUETOOTH DÉSACTIVÉ
+Maintenez la touche PS et activez-le dans le menu rapide. L'app se connectera seule.
+X  Compris
+O  Ne pas chercher
+Bluetooth désactivé : maintenez PS et activez-le dans le menu rapide
+Bluetooth activé. La recherche à l'ouverture est sur Non
+Bluetooth activé. À l'ouverture, cherche seulement le numéro 1
+Bluetooth activé. À l'ouverture, cherche dans cet ordre
+Activez le Bluetooth pour voir vos appareils
+Aucun appareil associé
+Connecté
+Non recherché
+Autre
+CHERCHER MAINTENANT
+ANNULER LA RECHERCHE
+Connecter ou déconnecter
+Chercher ou non
+Monter ou descendre
+COMMENT AJOUTER UN APPAREIL
+Appuyez sur PS et ouvrez Paramètres.
+Allez dans Périphériques > Périphériques Bluetooth.
+Mettez votre appareil en mode association et choisissez-le.
+Revenez dans l'app : il sera dans la liste.
+À faire une seule fois par appareil.
+Compris

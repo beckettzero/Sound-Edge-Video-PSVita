@@ -40,7 +40,8 @@ Reproductor, conversor y editor de música y video para PS Vita.
 - **Filtros de color** para el video.
 - **Portadas y etiquetas**, también para carpetas completas, listas M3U8, favoritos, ecualizador de 10 bandas y temporizador.
 - **Cinco fondos** que reaccionan a la música y un modo para ver solo el fondo.
-- **Ocho temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
+- **Bluetooth:** reconecta tus audífonos o bocina al abrir la app, en el orden que elijas.
+- **Trece temas de sonido** para los menús, y puedes elegir un sonido distinto para cada acción.
 - **Diez paletas de color** y un editor para crear las tuyas y guardarlas con nombre.
 - **12 idiomas:** English, 中文, हिन्दी, Español, العربية, Français, Português, Русский, Bahasa Indonesia, Deutsch, 日本語 y 한국어. Se elige al abrir la app por primera vez y se cambia en AJUSTES.
 - **Música fuera de la app:** la lista sigue en LiveArea o con un juego abierto.
@@ -93,6 +94,8 @@ También funciona con la pantalla táctil.
 
 - Fuera de la app, el juego también recibe O y las flechas. El cambio de canción se puede apagar en AJUSTES > SISTEMA.
 - El FTP no cifra: la clave viaja y se guarda como texto. Úsalo en tu red de casa.
+- Un dispositivo Bluetooth nuevo se vincula en Ajustes de la consola; la app muestra los pasos. Algunos audífonos solo aceptan conectarse desde ellos mismos.
+- Si la consola no deja que la app use el Bluetooth, se carga un módulo de kernel mínimo (`plugin/btnucleo.c`) que desaparece al reiniciar y no toca `config.txt`.
 - En videos, WAV y WMA la portada queda como una imagen junto al archivo.
 - Para oír con la pantalla apagada, usa la opción de apagar pantalla en vez del botón de encendido.
 - Convertir o editar video tarda; "MP4 MPEG-4" y una resolución baja van más rápido.
@@ -100,6 +103,13 @@ También funciona con la pantalla táctil.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**2.3**
+- **Reconexión Bluetooth al abrir la app:** en AJUSTES > BLUETOOTH elige "Solo el primero" o "En orden de la lista". Viene desactivado.
+- **Lista de dispositivos:** L / R cambian el orden, □ decide si se busca y X conecta o desconecta.
+- Si el Bluetooth está apagado, la app avisa cómo activarlo en el menú rápido y se conecta sola en cuanto lo enciendes.
+- Pasos para agregar un dispositivo nuevo, dentro de la app y en el instructivo.
+- **Cinco temas de sonido nuevos:** Táctico, Frecuencia, Radar, Búnker y Sigilo. Ya son trece, todos de síntesis original.
 
 **2.2**
 - **Elige cómo cambiar de canción con la pantalla apagada:** gatillos L / R o flechas izquierda / derecha, uno u otro. De inicio son los gatillos. Las palancas ya no cambian de canción.

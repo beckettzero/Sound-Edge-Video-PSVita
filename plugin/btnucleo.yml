@@ -1,0 +1,17 @@
+SoundEdgeBtNucleo:
+  attributes: 0
+  version:
+    major: 1
+    minor: 0
+  main:
+    start: module_start
+    stop: module_stop
+  libraries:
+    SoundEdgeBt:
+      syscall: true
+      functions:
+        - seBtCfg
+        - seBtState
+        - seBtReg
+        - seBtConn
+        - seBtDrop

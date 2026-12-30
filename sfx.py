@@ -92,7 +92,60 @@ def style(k):
       'tab':(air(3000,.17,.75,.5,1,-.9,.9),.26),'open':(mix((0,air(1900,.26,.8,.72)),(.16,pulse(A4,.055,.012,0,.45))),.32),
       'ok':(mix((0,air(2600,.26,.7,.3,.45)),(.03,pad([D5,A5],.6,.05,.12,.75))),.36),'error':(mix((0,air(620,.09,.6,.2)),(.13,air(520,.14,.6,.2)),(0,pulse(196,.05,.006,0,.5)),(.13,pulse(185,.07,.006,0,.5))),.44),
       'boot':(mix((0,air(900,1.5,.9,.72,.55,-.4,.4)),(0,air(4200,1.3,.8,.85,.22,.5,-.5)),(.45,pad([D4,A4,E5],1.9,.65,.36,.75))),.46)}
-if __name__=='__main__':
+# --- i Tactico: equipo de campo, tonos secos | j Frecuencia: radio militar | k Radar: barrido y eco | l Bunker: metal y puertas pesadas | m Sigilo: casi nada, golpes sordos
+def dev(f,s,g=1,p=0,h=(1,.0,.30,0,.14),r=.004): # tono de aparato portatil: armonicos impares, altavoz pequeno
+    t=T(s); y=sum(a*np.sin(2*np.pi*f*(k+1)*t) for k,a in enumerate(h) if a); e=np.clip(t/r,0,1)*np.clip((s-t)/r,0,1); return g*st(F(y*e,[420,3600],'band',1),p)
+def hiss(s,g=1,lo=600,hi=3200,r=.004,p=0): # estatica de radio
+    t=T(s); y=F(rng.standard_normal(len(t)),[lo,hi],'band',2); y*=1+.5*F(rng.standard_normal(len(t)),40,'low',1)*8; return g*st(y/np.abs(y).max()*np.clip(t/r,0,1)*np.clip((s-t)/(r*3),0,1),p)
+def glide(f0,f1,s,d,g=1,p=0): # tono que se desliza
+    t=T(s); f=f1+(f0-f1)*np.exp(-t/(s*.25)); y=np.sin(2*np.pi*np.cumsum(f)/SR); return g*st(y*np.clip(t/.004,0,1)*np.exp(-t/d)*np.clip((s-t)/.01,0,1),p)
+def metal(f,d,g=1,p=0,m=(1,1.483,1.932,2.546,2.630,3.897)): # chapa golpeada: modos que no son armonicos
+    t=T(d*6); y=sum(np.sin(2*np.pi*f*r*t+i)*np.exp(-t/(d/(1+.55*i)))/(1+.45*i) for i,r in enumerate(m)); y+=F(rng.standard_normal(len(t)),[300,2500],'band',1)*np.exp(-t/.004)*.8; return g*st(y*np.clip(t/.0012,0,1)/2.2,p)
+def thud(f,d,g=1,p=0): # golpe sordo
+    t=T(d*7); y=np.sin(2*np.pi*(f*t+f*.5*.02*(1-np.exp(-t/.02))*1.6))*np.exp(-t/d); y+=(.34*np.sin(2*np.pi*f*3.02*t)+.16*np.sin(2*np.pi*f*5.1*t))*np.exp(-t/(d*.55)); y+=.32*F(rng.standard_normal(len(t)),1700,'low',2)*np.exp(-t/.012); return g*st(y*np.clip(t/.003,0,1),p)
+def rumble(s,a,d,cut=170,g=1):
+    t=T(s); y=F(rng.standard_normal((len(t),2)),[45,cut],'band',2); return g*y/np.abs(y).max()*env(t,a,d)[:,None]
+def style2(k):
+    if k=='i': return {
+      'move1':(mix((0,relay(1700,0,.8)),(.004,dev(1180,.014,.5))),.20),'move2':(mix((0,relay(1780,-.1,.8)),(.004,dev(1210,.014,.5,-.1))),.20),'move3':(mix((0,relay(1620,.1,.8)),(.004,dev(1150,.014,.5,.1))),.20),'value':(dev(1560,.012,.8),.15),
+      'select':(mix((0,relay(1200,0,.7)),(.008,dev(830,.045)),(.066,dev(1245,.075,.9))),.34),'back':(mix((0,relay(900,0,.7)),(.008,dev(932,.045)),(.066,dev(622,.080,.95))),.33),
+      'tab':(mix((0,relay(1300,-.5,.8)),(.035,dev(988,.022,.8,.4)),(.075,dev(988,.022,.5,.6))),.27),'open':(mix((0,relay(700)),(.03,dev(554,.03,.8)),(.075,dev(740,.03,.8)),(.12,dev(1109,.06,.8))),.32),
+      'ok':(mix((0,dev(740,.06)),(.09,dev(740,.06)),(.18,dev(1109,.20,.9,0,(1,0,.18,0,.06),.012))),.36),'error':(mix((0,dev(233,.11,1,0,(1,.0,.7,0,.5))),(.17,dev(220,.17,1,0,(1,.0,.7,0,.5)))),.42),
+      'boot':(mix((0,rumble(2.6,.8,.6,240,.5)),*[(.10+.085*i,dev((554,740,988,740,1109)[i%5],.03,.38,(-1)**i*.4)) for i in range(9)],(.95,dev(554,.09,.8,-.3)),(1.08,dev(831,.09,.8,.3)),(1.21,dev(1109,.42,.85,0,(1,0,.16,0,.05),.03)),(1.21,pad([277.2,415.3,554.4],1.6,.03,.4,.7))),.50)}
+    if k=='j': return {
+      'move1':(mix((0,hiss(.018,.7)),(.002,dev(1000,.012,.35))),.17),'move2':(mix((0,hiss(.018,.7,800,3600)),(.002,dev(1040,.012,.35,-.1))),.17),'move3':(mix((0,hiss(.018,.7,500,2800)),(.002,dev(960,.012,.35,.1))),.17),'value':(hiss(.012,1,1200,4200),.14),
+      'select':(mix((0,hiss(.03,.55)),(.028,dev(1050,.085,.9)),(.118,hiss(.055,.45))),.34),'back':(mix((0,dev(700,.05,.8)),(.05,hiss(.10,.6,400,2400))),.33),
+      'tab':(mix((0,hiss(.16,.5,500,2600,.02,-.4)),(.03,glide(520,1500,.13,.2,.35,.3))),.26),'open':(mix((0,hiss(.26,.6,500,3000,.03)),(.12,dev(880,.05,.7)),(.19,dev(880,.05,.7))),.32),
+      'ok':(mix((0,hiss(.04,.5)),(.04,dev(784,.09,.8)),(.15,dev(1175,.16,.8)),(.32,hiss(.09,.4))),.36),'error':(mix((0,hiss(.32,.8,300,1800)),(.02,dev(311,.12,.8,0,(1,0,.8,0,.6))),(.17,dev(311,.12,.8,0,(1,0,.8,0,.6)))),.42),
+      'boot':(mix((0,hiss(1.35,.55,400,3000,.25)),(.10,glide(2600,640,.75,.9,.30,-.5)),(.55,glide(420,1320,.6,.8,.26,.5)),(1.25,hiss(.05,.9)),(1.32,dev(660,.10,.8)),(1.46,dev(990,.30,.8,0,(1,0,.2,0,.06),.02)),(1.40,pad([220,330,440],1.7,.15,.42,.6)),(1.80,hiss(.12,.28))),.50)}
+    if k=='k': return {
+      'move1':(glide(1500,1150,.05,.014),.18),'move2':(glide(1560,1190,.05,.014,1,-.2),.18),'move3':(glide(1440,1110,.05,.014,1,.2),.18),'value':(glide(2100,1700,.03,.009),.14),
+      'select':(mix((0,thud(150,.03,.5)),(.004,ping(932,.085,0,.9))),.36),'back':(mix((0,thud(120,.03,.6)),(.004,ping(554,.085,0,.9))),.35),
+      'tab':(mix((0,air(900,.34,.9,.5,.5,-.9,.9)),(.15,glide(1300,1000,.08,.025,.7))),.27),'open':(mix((0,air(600,.42,.9,.6,.45,.8,-.8)),(.12,ping(698,.10,.2,.7))),.33),
+      'ok':(mix((0,ping(932,.12,-.4,.8)),(.16,ping(932,.12,.4,.6)),(.32,ping(1397,.20,0,.6))),.38),'error':(mix((0,thud(98,.09,1)),(0,glide(520,310,.22,.08,.7)),(.20,thud(98,.09,.9)),(.20,glide(520,310,.24,.09,.7))),.44),
+      'boot':(mix((0,rumble(3.0,1.0,.7,200,.6)),(.1,air(700,1.1,.9,.55,.45,-.9,.9)),(1.0,air(700,1.1,.9,.55,.32,.9,-.9)),(.62,ping(932,.22,-.5,.45)),(1.12,ping(932,.30,.1,.75)),(1.12,pad([233.1,349.2,466.2],1.9,.05,.45,.6)),(1.72,ping(1397,.26,.5,.30))),.52)}
+    if k=='l': return {
+      'move1':(metal(780,.010),.18),'move2':(metal(820,.010,1,-.15),.18),'move3':(metal(745,.010,1,.15),.18),'value':(metal(1250,.006),.14),
+      'select':(mix((0,metal(310,.035,.8)),(.05,metal(520,.030,.7)),(0,thud(95,.05,.7))),.40),'back':(mix((0,metal(420,.030,.7)),(.055,metal(250,.045,.8)),(.055,thud(80,.05,.7))),.40),
+      'tab':(mix((0,air(1500,.20,.8,.6,.4,-.7,.7)),(.15,metal(600,.018,.7,.3))),.29),'open':(mix((0,rumble(.5,.12,.12,420,.8)),(0,air(480,.42,.8,.7,.4)),(.30,metal(190,.07,.9)),(.30,thud(62,.10,.9))),.42),
+      'ok':(mix((0,metal(300,.05,.7,-.2)),(.12,metal(452,.09,.7,.2)),(.12,pad([220,329.6],1.0,.05,.22,.5))),.42),'error':(mix((0,metal(118,.12,1)),(0,thud(58,.14,1)),(.24,metal(111,.16,1)),(.24,thud(55,.16,1))),.50),
+      'boot':(mix((0,rumble(3.4,1.0,.9,260,.8)),(.05,air(420,1.0,.9,.8,.4)),(.35,metal(520,.02,.3,-.6)),(.62,metal(470,.02,.35,.6)),(1.10,metal(96,.34,.9)),(1.10,thud(48,.30,1)),(1.18,pad([110,164.8,220],2.4,.10,.6,.6))),.58)}
+    return {
+      'move1':(thud(210,.011),.20),'move2':(thud(222,.011,1,-.1),.20),'move3':(thud(200,.011,1,.1),.20),'value':(thud(320,.007),.15),
+      'select':(mix((0,thud(130,.030)),(.075,thud(174.6,.045,.8))),.38),'back':(mix((0,thud(165,.030,.8)),(.075,thud(110,.050))),.38),
+      'tab':(mix((0,air(1100,.22,.8,.45,.45,-.8,.8)),(.09,thud(196,.018,.5))),.24),'open':(mix((0,air(800,.36,.8,.65,.40)),(.18,thud(147,.05,.7)),(.10,pad([146.8,220],.6,.10,.13,.35))),.34),
+      'ok':(mix((0,thud(147,.05,.8)),(.12,thud(220,.06,.6)),(.12,pad([293.7,440],.9,.06,.20,.35))),.38),'error':(mix((0,thud(87,.07)),(.15,thud(82,.09)),(0,pad([174.6,185],.7,.03,.14,.35))),.46),
+      'boot':(mix((.15,thud(65,.10,.8)),(.42,thud(60,.12,.6)),(1.15,thud(65,.10,.9)),(1.42,thud(60,.12,.7)),(0,air(650,2.4,.9,.6,.22)),(.95,pad([146.8,220,349.2],2.3,.55,.5,.5))),.54)}
+def cola2(k,n): # largo de sala, cantidad y brillo de cada tema
+    a={'i':(.30,.05,5200),'j':(.28,.04,4200),'k':(1.3,.30,3600),'l':(1.5,.34,3000),'m':(.9,.16,2200)}[k]; q=n in('move1','move2','move3','value'); return (a[0]*(.4 if q else 1.8 if n=='boot' else 1.25 if n=='ok' else 1),a[1]*(.5 if q else 1.25 if n in('boot','ok') else 1),a[2])
+import sys
+if __name__=='__main__' and len(sys.argv)>1: # python3 sfx.py ijklm : solo los temas nuevos, cada uno con su semilla
+    for k in sys.argv[1]:
+        rng=np.random.default_rng(100+ord(k)); os.makedirs(f'{R}/data/sfx/{k}',exist_ok=True)
+        for n,(x,p) in style2(k).items():
+            y=fin(x,p,*cola2(k,n)); d=rng.random(y.shape)-rng.random(y.shape); np.clip(y*32767+d*.5,-32768,32767).astype('<i2').tofile(f'{R}/data/sfx/{k}/{n}.pcm')
+            m=y.mean(1);P=np.abs(np.fft.rfft(m))**2;q=np.fft.rfftfreq(len(m),1/SR);print(k,f'{n:7}{len(y)/48:6.0f}ms pico {np.abs(y).max():.2f} rms {np.sqrt((y**2).mean()):.3f} centro {(P*q).sum()/P.sum():5.0f}Hz inicio {np.abs(y[0]).max():.4f} salto {np.abs(np.diff(m)).max():.3f}')
+elif __name__=='__main__':
     for k in 'abcdefgh':
         os.makedirs(f'{R}/data/sfx/{k}',exist_ok=True)
         for n,(x,p) in style(k).items():

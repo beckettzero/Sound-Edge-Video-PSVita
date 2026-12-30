@@ -541,3 +541,42 @@ Cambiar de canción con
 Gatillos L / R
 Flechas ← / →
 Cambiar de lista con ↑ / ↓
+Táctico
+Radar
+Búnker
+Sigilo
+BLUETOOTH
+Solo el primero
+En orden de la lista
+Reconectar Bluetooth al abrir
+DISPOSITIVOS BLUETOOTH
+Bluetooth apagado: actívalo en el menú rápido
+Buscando %.60s...
+Conectado a %.60s
+Ningún dispositivo respondió
+Bluetooth no disponible
+BLUETOOTH APAGADO
+Mantén presionado PS y actívalo en el menú rápido. La app se conectará sola.
+X  Entendido
+O  No buscar
+Bluetooth apagado: mantén presionado PS y actívalo en el menú rápido
+Bluetooth encendido. La búsqueda al abrir está en No
+Bluetooth encendido. Al abrir busca solo el número 1
+Bluetooth encendido. Al abrir busca en este orden
+Enciende el Bluetooth para ver tus dispositivos
+No hay dispositivos vinculados
+Conectado
+No se busca
+Otro
+BUSCAR AHORA
+CANCELAR BÚSQUEDA
+Conectar o desconectar
+Buscarlo o no
+Subir o bajar
+CÓMO AGREGAR UN DISPOSITIVO
+Presiona PS y abre Ajustes.
+Entra a Dispositivos > Dispositivos Bluetooth.
+Pon tu aparato en modo de vinculación y elígelo cuando aparezca.
+Regresa a la app: ya estará en la lista.
+Solo se hace una vez por dispositivo.
+Entendido
