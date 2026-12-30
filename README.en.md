@@ -45,7 +45,7 @@ It installs over previous versions and keeps playlists and settings.
 
 ## Notes
 
-- The screen can turn itself off during music: SETTINGS > PLAYBACK, from 15 seconds to 5 minutes. SELECT or START turn it back on.
+- The screen can turn itself off during music: SETTINGS > SCREEN OFF, from 15 seconds to 5 minutes. There you can also choose L / R or the left / right arrows to change songs, and up / down to change playlist. SELECT or START turn it back on.
 - To listen with the screen off, use the screen-off option instead of the power button.
 - FTP is not encrypted. Use it on your home network.
 - Texts live in `i18n/`, one file per language, same line in every file. The translations were made by an AI, so corrections from native speakers are welcome.

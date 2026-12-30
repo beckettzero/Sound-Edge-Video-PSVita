@@ -536,3 +536,8 @@ For videos and other formats it is kept as an image next to the file.
 After 2 minutes
 After 5 minutes
 Turn the screen off during music
+SCREEN OFF
+Change songs with
+L / R triggers
+← / → arrows
+Change playlist with ↑ / ↓

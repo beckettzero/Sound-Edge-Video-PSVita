@@ -536,3 +536,8 @@ En videos y otros formatos queda como imagen junto al archivo.
 A los 2 minutos
 A los 5 minutos
 Apagar la pantalla con música
+PANTALLA APAGADA
+Cambiar de canción con
+Gatillos L / R
+Flechas ← / →
+Cambiar de lista con ↑ / ↓

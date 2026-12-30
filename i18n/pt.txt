@@ -536,3 +536,8 @@ Em vídeos e outros formatos fica como imagem ao lado do arquivo.
 Após 2 minutos
 Após 5 minutos
 Desligar a tela durante a música
+TELA DESLIGADA
+Trocar de música com
+Gatilhos L / R
+Setas ← / →
+Trocar de lista com ↑ / ↓

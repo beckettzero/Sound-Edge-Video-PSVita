@@ -536,3 +536,8 @@ Untuk video dan format lain, disimpan sebagai gambar di samping file.
 Setelah 2 menit
 Setelah 5 menit
 Matikan layar saat memutar musik
+LAYAR MATI
+Ganti lagu dengan
+Tombol L / R
+Panah ← / →
+Ganti daftar dengan ↑ / ↓

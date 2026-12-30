@@ -74,7 +74,8 @@ El instructivo completo está en el librito de LiveArea.
 | Sonando | SELECT | Apagar la pantalla y seguir sonando |
 | Solo fondo | X, Cuadrado, Izq / Der | Pausa, cambiar fondo, cambiar pista |
 | Solo fondo | O | Volver a los controles |
-| Pantalla apagada | L / R o Izq / Der | Pista anterior / siguiente |
+| Pantalla apagada | L / R, o Izq / Der si lo eliges en AJUSTES | Pista anterior / siguiente |
+| Pantalla apagada | Arriba / Abajo (opcional) | Lista anterior / siguiente |
 | Fuera de la app | O + Der / Izq | Pista siguiente / anterior |
 | Pantalla apagada | SELECT o START | Encender la pantalla |
 | Formularios | Izq / Der, L / R | Cambio fino, cambio grande |
@@ -99,6 +100,11 @@ También funciona con la pantalla táctil.
 - Guardar etiquetas o portada reemplaza el archivo original. Los editores siempre guardan una copia.
 
 ## Cambios
+
+**2.2**
+- **Elige cómo cambiar de canción con la pantalla apagada:** gatillos L / R o flechas izquierda / derecha, uno u otro. De inicio son los gatillos. Las palancas ya no cambian de canción.
+- **Cambiar de lista sin encender la pantalla (opcional):** arriba pasa a la lista anterior y abajo a la siguiente. Salta las vacías.
+- Todo lo de la pantalla apagada está junto en AJUSTES > PANTALLA APAGADA.
 
 **2.1**
 - **La pantalla se apaga sola con música:** en AJUSTES > REPRODUCCIÓN elige 15 o 30 segundos, 1, 2 o 5 minutos. La consola no se suspende, y no se apaga en pausa ni con video. Viene desactivado.

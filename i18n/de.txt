@@ -536,3 +536,8 @@ Bei Videos und anderen Formaten liegt es als Bild neben der Datei.
 Nach 2 Minuten
 Nach 5 Minuten
 Bildschirm bei Musik ausschalten
+BILDSCHIRM AUS
+Titel wechseln mit
+Tasten L / R
+Pfeile ← / →
+Liste wechseln mit ↑ / ↓
